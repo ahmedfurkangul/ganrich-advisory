@@ -1958,7 +1958,10 @@ test("publishes the DPP Registry guide in both languages with FAQ markup, sitema
     assert.match(text, citation, `${path} citation`);
     assert.match(text, nextStep, `${path} next step`);
     assert.match(text, /30 (November|Kasım) 2026/, `${path} checked date`);
-    assert.doesNotMatch(html, /Birincil sorgu|Primary query|Title etiketi|Title tag|Red Team/i, `${path} has no internal notes`);
+    assert.doesNotMatch(html, /Birincil sorgu|Primary query|Title etiketi|Title tag|Red Team|sources_v2/i, `${path} has no internal notes`);
+    assert.match(html, /href="https:\/\/eur-lex\.europa\.eu\/eli\/reg_impl\/2026\/1778\/oj\/eng"/, `${path} links 2026/1778`);
+    assert.match(html, /href="https:\/\/ec\.europa\.eu\/info\/law\/better-regulation\/have-your-say\/initiatives\/16473"/, `${path} links Have Your Say`);
+    assert.match(html, /class="guide-sources"/, `${path} sources list`);
     const block = sitemap.split("<url>").find(part => part.includes(`https://ganrichadvisory.com${path}</loc>`));
     assert.ok(block, `${path} in sitemap`);
     assert.equal(block.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1], "2026-12-02", `${path} lastmod`);

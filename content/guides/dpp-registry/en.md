@@ -81,5 +81,24 @@ For ESPR products, Article 15 of 2024/1781 requires it to be provided to customs
 :::
 
 :::sources Sources
-- Primary sources, all accessed on 30 November 2026 (Istanbul time), are listed with dates and URLs in sources_v2.md.
+- Commission Implementing Regulation (EU) 2026/1778 of 16 July 2026, OJ L, 2026/1778, 17 July 2026: https://eur-lex.europa.eu/eli/reg_impl/2026/1778/oj/eng (accessed 30 Nov 2026)
+- European Commission, DG GROW, "The Digital Product Passport Registry is now live", 20 July 2026: https://single-market-economy.ec.europa.eu/news/digital-product-passport-registry-now-live-2026-07-20_en (accessed 30 Nov 2026)
+- Regulation (EU) 2024/1781 of 13 June 2024 (ESPR), Arts 2, 10, 12, 13 and 15: https://eur-lex.europa.eu/eli/reg/2024/1781/2024-06-28/eng (accessed 30 Nov 2026)
+- Regulation (EU) 2023/1542 of 12 July 2023 (Batteries Regulation), Art. 77: https://eur-lex.europa.eu/eli/reg/2023/1542/oj (accessed 30 Nov 2026)
+- European Commission, Digital Product Passport hub (accessed 30 Nov 2026): https://single-market-economy.ec.europa.eu/single-market/digital-product-passport_en
+- European Commission, "The DPP Registry" (accessed 30 Nov 2026): https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/dpp-registry_en
+- European Commission, "Resources & documentation Digital Product Passport (DPP)" (accessed 30 Nov 2026): https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/resources-documentation_en
+- European Commission, DG GROW Digital Solutions, "DPP Registry User Guide for Economic Operators", 16 Sep 2026: https://single-market-economy.ec.europa.eu/document/download/a71b5d30-ed8b-4c27-809d-757cf5e6030f_en?filename=dpp_registry_user_guide_for_economic_operators.pdf (accessed 30 Nov 2026)
+- European Commission, "Commission publishes technical guidance to support implementation of the Digital Product Passport Registry", 16 Nov 2026: https://single-market-economy.ec.europa.eu/news/digital-product-passport-registry-technical-guidance-available-2026-11-16_en (accessed 30 Nov 2026)
+- European Commission, technical guidelines dated 30 Oct 2026 (API integration guide, semantic data guide, service-account guide and self-hosted authentication guide), resources page (accessed 30 Nov 2026): https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/resources-documentation_en
+- European Commission, "Guidance Document: Digital Batteries Passport – data points by category", version 4, 19 Nov 2026: https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en?filename=Digital%20Batteries%20Passport%20-%20data%20point%20by%20category.pdf (accessed 30 Nov 2026)
+- European Commission, "EU Digital Product Passport FAQ for Batteries", manuscript completed September 2026 (accessed 30 Nov 2026): https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/eu-digital-product-passport-faq-batteries_en
+- European Commission, Have Your Say, initiative 16473, "Commission Implementing Regulation on access rights to certain parts of the battery passport", draft published 19 Oct 2026, feedback closed 16 Nov 2026: https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/16473 (accessed 30 Nov 2026)
+- European Commission, "EU Digital Product Passport for Batteries – fourth webinar", 26 Nov 2026: https://single-market-economy.ec.europa.eu/events/eu-digital-product-passport-batteries-fourth-webinar-2026-11-26_en (accessed 30 Nov 2026)
+- T.C. Ticaret Bakanlığı, "AB Dijital Ürün Pasaportu Kayıt Sistemi (DPP Registry)", 21 July 2026: https://ticaret.gov.tr/urun-guvenligi/duyurular/ab-dijital-urun-pasaportu-kayit-sistemi-dpp-registry (accessed 30 Nov 2026)
+- T.C. Ticaret Bakanlığı, "AB Dijital Ürün Pasaportu Kayıt Sistemi Uygulama Tüzüğü (AB/2026/1778)", 22 July 2026: https://ticaret.gov.tr/urun-guvenligi/duyurular/ab-dijital-urun-pasaportu-kayit-sistemi-uygulama-tuzugu-ab-2026-1778 (accessed 30 Nov 2026)
+- T.C. Ticaret Bakanlığı, "Dijital Ürün Pasaportu (Digital Product Passport – DPP) Kayıt Sistemi'nin Kullanıma Açılmasına İlişkin Açıklama", 1 Sep 2026: https://ticaret.gov.tr/dis-iliskiler/yesil-mutabakat/duyurular/dijital-urun-pasaportu-digital-product-passport-dpp-kayit-sisteminin-kullanima-acilmasina-iliskin-aciklama (accessed 30 Nov 2026)
+- T.C. Ticaret Bakanlığı, "Dijital Ürün Pasaportu" (accessed 30 Nov 2026): https://ticaret.gov.tr/urun-guvenligi/ab-teknik-mevzuat-uyumu/dijital-urun-pasaportu
+- CEN and CENELEC, "Digital Product Passport, the cornerstone for the implementation of sustainability and circularity on the European Single Market", 15 July 2026: https://www.cencenelec.eu/news-events/news/2026/en-in-the-spotlight/2026-07-15-dpp/ (accessed 30 Nov 2026)
+- Regulation (EU) No 910/2014 (eIDAS): https://eur-lex.europa.eu/eli/reg/2014/910/oj (accessed 30 Nov 2026)
 :::
