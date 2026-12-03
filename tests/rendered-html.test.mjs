@@ -1366,8 +1366,8 @@ function feedItems(xml) {
 
 test("publishes the CBAM downstream 2028 guide in both languages with FAQ markup, sitemap entries and library cards", async () => {
   const pages = [
-    ["/en/insights/cbam-downstream-extension-2028-turkish-manufacturers", "CBAM Downstream Extension 2028: Turkish Manufacturers", "From 2028, CBAM may reach steel- and aluminium-intensive goods. What is still open before the 30 Nov trilogue, and what Turkish makers should prepare.", "/tr/icgoruler/skdm-kapsam-genislemesi-2028-mamul-urun", "CBAM's planned 2028 extension to downstream goods: what Turkish makers of machinery, parts and appliances should prepare", /href="\/en\/insights\/cbam-default-values-2026-turkish-steel-aluminium"/, /Facts as of 19 November 2026\. This article is not legal advice; for your product's scope, the reference is the final adopted text and your customs adviser(?:'|&#x27;)s view\. Ganrich Advisory is not a law firm or a CBAM verification body\./, /on 30 November or later/, /Status \(19 November 2026\)/],
-    ["/tr/icgoruler/skdm-kapsam-genislemesi-2028-mamul-urun", "SKDM Kapsam Genişlemesi 2028: Mamul Ürün İhracatçısı", "SKDM 2028'den itibaren çelik ve alüminyum içeren mamul ürünlere genişleyebilir. 30 Kasım üçlü görüşmesi öncesi makine ve parça üreticisi neyi hazırlamalı?", "/en/insights/cbam-downstream-extension-2028-turkish-manufacturers", "SKDM'nin 2028'de aşağı akış ürünlere genişlemesi: makine, parça ve beyaz eşya üreticisi neyi hazırlamalı?", /href="\/tr\/icgoruler\/skdm-varsayilan-degerler-2026-gercek-emisyon"/, /Bilgiler 19 Kasım 2026 itibarıyladır\. Bu yazı hukuki danışmanlık değildir; ürün bazında kapsam için esas alınacak olan, kabul edilen nihai metin ve gümrük müşavirinizin görüşüdür\. Ganrich Advisory bir hukuk bürosu ya da SKDM doğrulama kuruluşu değildir\./, /30 Kasım 2026&#x27;daki üçlü görüşmede ya da daha sonra|30 Kasım 2026'daki üçlü görüşmede ya da daha sonra/, /Durum \(19 Kasım 2026\)/],
+    ["/en/insights/cbam-downstream-extension-2028-turkish-manufacturers", "CBAM 2028: 417 Downstream Goods in Provisional Deal", "The EU's 1 December provisional deal extends CBAM to 417 downstream goods from 2028. The CN list is not yet published: what Turkish makers should prepare.", "/tr/icgoruler/skdm-kapsam-genislemesi-2028-mamul-urun", "CBAM's 2028 extension to downstream goods after the provisional deal: what Turkish makers of machinery, parts and appliances should prepare", /href="\/en\/insights\/cbam-default-values-2026-turkish-steel-aluminium"/, /Facts as of 2 December 2026; dates and sources last checked the same day\. This article is not legal advice; for your product's scope, the reference is the final adopted text and your customs adviser's view\. Ganrich Advisory is not a law firm or a CBAM verification body\./, /provisional political agreement/, /Updated 2 December 2026\. First published 20 November 2026\./, ["What was agreed on 1 December?", "Is the deal final? Is it in force?", "Has the CBAM 417 product list been published? Is my product on it?", "Will I pay CBAM?", "Will default values apply to my product?", "Does the 50-tonne threshold protect small exporters?", "Does anything change in 2026 or 2027?", "Are passenger cars covered?"]],
+    ["/tr/icgoruler/skdm-kapsam-genislemesi-2028-mamul-urun", "SKDM 2028: 417 Aşağı Akış Ürün İçin Geçici Uzlaşma", "1 Aralık geçici siyasi uzlaşması: SKDM, 1 Ocak 2028'den itibaren 417 ürüne genişliyor. KN listesi henüz yayımlanmadı; makine ve parça üreticisi ne yapmalı?", "/en/insights/cbam-downstream-extension-2028-turkish-manufacturers", "SKDM'nin 2028'de aşağı akış ürünlere genişlemesi: geçici uzlaşmadan sonra makine, parça ve beyaz eşya üreticisi neyi hazırlamalı?", /href="\/tr\/icgoruler\/skdm-varsayilan-degerler-2026-gercek-emisyon"/, /Bilgiler 2 Aralık 2026 itibarıyladır; tarihler ve kaynaklar aynı gün kontrol edildi\. Bu yazı hukuki danışmanlık değildir; ürün bazında kapsam için esas alınacak olan, kabul edilen nihai metin ve gümrük müşavirinizin görüşüdür\. Ganrich Advisory bir hukuk bürosu ya da SKDM doğrulama kuruluşu değildir\./, /geçici siyasi uzlaşmaya/, /Güncelleme: 2 Aralık 2026\. İlk yayın: 20 Kasım 2026\./, ["1 Aralık'ta SKDM için ne kararlaştırıldı?", "Uzlaşma kesin mi, yürürlüğe girdi mi?", "SKDM 417 ürün listesi 2028 için yayımlandı mı? Ürünüm listede mi?", "SKDM bedelini ben mi ödeyeceğim?", "Ürünüme varsayılan değer mi uygulanacak?", "50 tonluk eşik küçük ihracatçıyı korur mu?", "2026 ve 2027'de bir şey değişiyor mu?", "Binek otomobiller kapsama giriyor mu?"]],
   ];
   const [sitemap, enFeed, trFeed, llms] = await Promise.all([
     render("/sitemap.xml").then(response => response.text()),
@@ -1377,7 +1377,7 @@ test("publishes the CBAM downstream 2028 guide in both languages with FAQ markup
   ]);
   const shown = (html) => html.replace(/&#x27;|&apos;|&#39;/g, "'");
   const internal = new Set();
-  for (const [path, title, description, pair, h1, link, footer, kept, statusLine] of pages) {
+  for (const [path, title, description, pair, h1, link, footer, deal, updated, questions] of pages) {
     const response = await render(path);
     assert.equal(response.status, 200, path);
     const html = await response.text();
@@ -1389,19 +1389,29 @@ test("publishes the CBAM downstream 2028 guide in both languages with FAQ markup
     assert.match(html, new RegExp(`rel="canonical" href="https://ganrichadvisory\\.com${path.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
     assert.match(html, /"@type":"Article"/);
     assert.match(html, /"datePublished":"2026-11-20"/);
-    assert.match(html, /"dateModified":"2026-11-20"/);
+    assert.match(html, /"dateModified":"2026-12-02"/);
+    assert.match(html, /<time dateTime="2026-11-20">/);
     assert.match(html, /"@type":"FAQPage"/);
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1].replace(/\\u003c/g, "<"))["@graph"];
+    const articleNode = graph.find(node => node["@type"] === "Article");
+    const faq = graph.find(node => node["@type"] === "FAQPage");
+    assert.equal(articleNode.headline, h1, `${path} JSON-LD headline`);
+    assert.equal(articleNode.datePublished, "2026-11-20", `${path} JSON-LD datePublished`);
+    assert.equal(articleNode.dateModified, "2026-12-02", `${path} JSON-LD dateModified`);
+    assert.deepEqual(faq.mainEntity.map(item => item.name), questions, `${path} JSON-LD FAQ`);
     assert.match(html, /\/og\/(en|tr)\/guideCbamDownstream\.png/);
     assert.match(html, /\/guides\/guideCbamDownstream-(en|tr)\.webp/);
     assert.match(html, link, `${path} internal link`);
     assert.match(text, footer, `${path} footer`);
-    assert.match(text, kept, `${path} keeps the open date wording`);
-    assert.match(text, statusLine, `${path} keeps the in-body status line`);
+    assert.match(text, deal, `${path} states the provisional deal`);
+    assert.match(text, updated, `${path} states the update`);
+    assert.match(text, /QANDA_25_3089/, `${path} restores the Commission Q&A source`);
+    assert.doesNotMatch(text, /30 November|30 Kasım|Mayer Brown|cbam\.news|cbamguide|by weight|ağırlık bazında|uzaktan satış/, `${path} drops superseded wording`);
     assert.doesNotMatch(html, /Yayın öncesi editör notları|Editor notes before go-live|Durum: TASLAK|Status: DRAFT|TASLAK v|DRAFT v|Birincil sorgu|Primary query|Red Team|brief_v3|not part of the article/i, `${path} has no editor notes`);
     assert.doesNotMatch(html, /\*?(Taslak|Draft)\. /, `${path} has no draft label`);
     const block = sitemap.split("<url>").find(part => part.includes(`https://ganrichadvisory.com${path}</loc>`));
     assert.ok(block, `${path} in sitemap`);
-    assert.equal(block.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1], "2026-11-20", `${path} lastmod`);
+    assert.equal(block.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1], "2026-12-02", `${path} lastmod`);
     const feed = path.startsWith("/en/") ? enFeed : trFeed;
     assert.ok(feed.includes(`<link>https://ganrichadvisory.com${path}</link>`), `${path} in feed`);
     assert.ok(feed.includes(`<title>${escapeFeedXml(title)}</title>`), `${path} feed title`);
@@ -1428,8 +1438,8 @@ test("publishes the CBAM downstream 2028 guide in both languages with FAQ markup
   ]) assert.ok(internal.has(link), `article links ${link}`);
   const enLibrary = shown(await (await render("/en/insights")).text());
   const trLibrary = shown(await (await render("/tr/icgoruler")).text());
-  assert.match(enLibrary, /CBAM's planned 2028 extension to downstream goods/);
-  assert.match(trLibrary, /SKDM'nin 2028'de aşağı akış ürünlere genişlemesi/);
+  assert.match(enLibrary, /CBAM's 2028 extension to downstream goods after the provisional deal/);
+  assert.match(trLibrary, /geçici uzlaşmadan sonra makine, parça ve beyaz eşya üreticisi neyi hazırlamalı\?/);
 });
 
 test("publishes the CBAM verifier 2026 guide in both languages with FAQ markup, sitemap entries and library cards", async () => {
