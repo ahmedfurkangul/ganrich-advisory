@@ -1,0 +1,19 @@
+{
+  "key": "guideDppRegistry",
+  "solution": "solutionBattery",
+  "date": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "checked": {
+    "en": "30 November 2026",
+    "tr": "30 Kasım 2026"
+  },
+  "image": "guideDppRegistry",
+  "readingTime": {
+    "en": "10 min",
+    "tr": "10 dk"
+  },
+  "topic": {
+    "en": "Digital Product Passport",
+    "tr": "Dijital Ürün Pasaportu"
+  }
+}

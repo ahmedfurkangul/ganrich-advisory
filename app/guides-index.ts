@@ -4,6 +4,22 @@ import type { Lang } from "./content";
 export type GuideIndexEntry = { key: string; solution: string; group?: "strategy"; topic: Record<Lang, string> } & Record<Lang, { h1: string; description: string }>;
 export const guideIndex: GuideIndexEntry[] = [
  {
+  "key": "guideDppRegistry",
+  "solution": "solutionBattery",
+  "topic": {
+   "en": "Digital Product Passport",
+   "tr": "Dijital Ürün Pasaportu"
+  },
+  "en": {
+   "h1": "The EU DPP Registry is live: what Turkish exporters should prepare before 18 February 2027",
+   "description": "The EU DPP Registry is live; batteries first on 18 Feb 2027. Who registers, when an eIDAS e-seal is needed, and what Turkish exporters should prepare."
+  },
+  "tr": {
+   "h1": "DPP Kayıt Sistemi açıldı: Türk ihracatçı 18 Şubat 2027 öncesinde neyi hazırlamalı?",
+   "description": "DPP Kayıt Sistemi açıldı; batarya pasaportu 18 Şubat 2027'de başlıyor. Kaydı kim yapar, eIDAS e-mühür ne zaman gerekir, Türk ihracatçı neyi hazırlamalı?"
+  }
+ },
+ {
   "key": "guideCbamDeclaration",
   "solution": "solutionCbam",
   "topic": {
