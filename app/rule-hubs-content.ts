@@ -137,7 +137,7 @@ export const ruleHubs: RuleHub[] = [
   {
     key: "hubTrEts",
     solution: "solutionTrEts",
-    guides: ["guideTrEtsMarket", "guideCbam2026", "guideGreenDeal"],
+    guides: ["guideTrEtsAllocation", "guideTrEtsMarket", "guideCbam2026", "guideGreenDeal"],
     reports: {
       en: [{ slug: "turkiye-ets-pilot-monitoring-plan-8fa4535e", title: "The Türkiye ETS pilot: what the January 2027 monitoring plan deadline asks of your plant" }, { slug: "turkiye-ets-monitoring-before-money-d75e501c", title: "Monitoring before money: getting ready for Türkiye's emissions trading system" }],
       tr: [{ slug: "turkiye-ets-pilotu-izleme-plani-98334c09", title: "Türkiye ETS pilotu: Ocak 2027 izleme planı son tarihi tesisinizden ne istiyor?" }, { slug: "turkiye-ets-paradan-once-olcum-000f6369", title: "Paradan önce ölçüm: Türkiye Emisyon Ticaret Sistemine hazırlık" }],

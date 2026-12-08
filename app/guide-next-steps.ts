@@ -6,6 +6,9 @@ import type { Lang } from "./content";
 export type GuideNextStep = { target: string } & Record<Lang, { title: string; body: string }>;
 
 export const guideNextSteps: Record<string, GuideNextStep> = {
+  guideTrEtsAllocation: { target: "solutionTrEts",
+    en: { title: "Draft the sub-installations before the İMP is due.", body: "We map your product lines to the Annex 1 list, draft the sub-installations in priority order and set the internal timeline to 27 January 2027." },
+    tr: { title: "İMP son tarihinden önce alt tesis taslağını çıkarın.", body: "Ürün hatlarınızı Ek-1 listesiyle eşleştirir, alt tesis taslağını öncelik sırasına göre çıkarır ve 27 Ocak 2027'ye giden iç takvimi kurarız." } },
   guideDppRegistry: { target: "solutionBattery",
     en: { title: "Prepare the battery passport registration.", body: "We agree with your EU importer who hosts the data, who enrols and who submits, and line up the item-level identifiers and February 2027 data points your shipments need." },
     tr: { title: "Batarya pasaportu kaydını hazırlayın.", body: "AB'li ithalatçınızla veriyi kimin barındıracağını, sisteme kimin kaydolacağını ve kaydı kimin göndereceğini netleştirir, sevkiyatlarınız için kalem düzeyinde tanımlayıcıları ve Şubat 2027 veri noktalarını hazırlarız." } },

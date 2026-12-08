@@ -4,6 +4,22 @@ import type { Lang } from "./content";
 export type GuideIndexEntry = { key: string; solution: string; group?: "strategy"; topic: Record<Lang, string> } & Record<Lang, { h1: string; description: string }>;
 export const guideIndex: GuideIndexEntry[] = [
  {
+  "key": "guideTrEtsAllocation",
+  "solution": "solutionTrEts",
+  "topic": {
+   "en": "Türkiye ETS",
+   "tr": "TR ETS"
+  },
+  "en": {
+   "h1": "Türkiye ETS free allocation guides: how to build sub-installations and fill in the İMP",
+   "description": "Türkiye ETS free allocation guides published 2 Dec 2026: sub-installation types, six iron-steel benchmarks, İMP due 27 Jan 2027, first FSR due 30 Apr 2027."
+  },
+  "tr": {
+   "h1": "TR ETS ücretsiz tahsisat kılavuzları: alt tesislerinizi nasıl kurarsınız, İMP'ye ne yazarsınız?",
+   "description": "TR ETS kılavuzları yayımlandı: alt tesis türleri, demir-çelikte 6 ürün kıyası, İMP için 27 Ocak 2027 ve FSR için 30 Nisan 2027 tarihleri. Tesis ne yapmalı?"
+  }
+ },
+ {
   "key": "guideDppRegistry",
   "solution": "solutionBattery",
   "topic": {
