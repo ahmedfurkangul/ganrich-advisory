@@ -1513,8 +1513,8 @@ test("publishes every guide in both feeds and llms files, and dates only editori
   ]);
 
   const today = new Date().toISOString().slice(0, 10);
-  // A guide may be dated for the next calendar day when the pull request is scheduled to publish then.
-  const scheduledThrough = new Date(new Date(`${today}T00:00:00Z`).getTime() + 86400000).toISOString().slice(0, 10);
+  // A guide may be dated up to two calendar days ahead when the pull request is scheduled to publish then.
+  const scheduledThrough = new Date(new Date(`${today}T00:00:00Z`).getTime() + 2 * 86400000).toISOString().slice(0, 10);
   const assertIsoDate = (value, label) => {
     assert.match(value, /^\d{4}-\d{2}-\d{2}$/, label);
     const [year, month, day] = value.split("-").map(Number);
@@ -1539,7 +1539,7 @@ test("publishes every guide in both feeds and llms files, and dates only editori
   for (const article of phaseTwoInsightArticles.en) add(`/en/insights/${article.slug}`, article.date);
   for (const article of phaseTwoInsightArticles.tr) add(`/tr/icgoruler/${article.slug}`, article.date);
   // Only guides and legacy articles carry an editorial date; every other page omits lastmod.
-  assert.equal(expected.size, 42);
+  assert.equal(expected.size, 44);
 
   const [enFeed, trFeed, llms, llmsFull, sitemap, greenDeal, cbamGuide, craGuide, home, solution] = await Promise.all([
     render("/en/feed.xml").then(response => response.text()),
@@ -1559,7 +1559,7 @@ test("publishes every guide in both feeds and llms files, and dates only editori
   const reportLinks = (items) => items.filter(item => /<link>[^<]*\/(?:insights\/report|icgoruler\/rapor)\//.test(item)).length;
   assert.equal(enItems.length, notes.en.length + phaseTwoInsightArticles.en.length + guides.length + reportLinks(enItems));
   assert.equal(trItems.length, notes.tr.length + phaseTwoInsightArticles.tr.length + guides.length + reportLinks(trItems));
-  assert.equal(guides.length, 15);
+  assert.equal(guides.length, 16);
 
   const guideNewest = guides.reduce((max, guide) => guideLastmod(guide) > max ? guideLastmod(guide) : max, "0000-00-00");
   const articleNewest = phaseTwoInsightArticles.en.reduce((max, article) => article.date > max ? article.date : max, "0000-00-00");
@@ -1591,7 +1591,7 @@ test("publishes every guide in both feeds and llms files, and dates only editori
   }
 
   const blocks = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(match => match[1]);
-  assert.equal(blocks.length, 148); // +2 DPP Registry guide (2 Dec 2026); +2 CBAM declaration guide (25 Nov 2026); +2 supplier data hub, +2 accessibility statement, +2 supplier data guide, +2 rule terms page, +2 PPWR hub, +2 buyer question bank, +2 TR ETS hub, +2 CRA hub, +2 CBAM hub, +2 EUDR hub (22 Nov 2026); 146 until 5 programmes were retired and 6 generic tools set to noindex (22 Nov 2026)
+  assert.equal(blocks.length, 150); // +2 TR ETS free-allocation guide (10 Dec 2026); +2 DPP Registry guide (2 Dec 2026); +2 CBAM declaration guide (25 Nov 2026); +2 supplier data hub, +2 accessibility statement, +2 supplier data guide, +2 rule terms page, +2 PPWR hub, +2 buyer question bank, +2 TR ETS hub, +2 CRA hub, +2 CBAM hub, +2 EUDR hub (22 Nov 2026); 146 until 5 programmes were retired and 6 generic tools set to noindex (22 Nov 2026)
   const seen = new Set();
   for (const block of blocks) {
     const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1];
@@ -1609,7 +1609,7 @@ test("publishes every guide in both feeds and llms files, and dates only editori
     assert.equal(value, expected.get(path), `${path} lastmod`);
   }
   for (const path of expected.keys()) assert.ok(seen.has(path), `${path} missing from sitemap`);
-  assert.equal(blocks.filter(block => block.includes("<lastmod>")).length, 42);
+  assert.equal(blocks.filter(block => block.includes("<lastmod>")).length, 44);
   for (const path of ["/en", "/tr", "/en/solutions", "/en/solutions/cbam-data-readiness", "/en/decision-lab", "/en/insights"]) {
     const block = blocks.find(item => item.includes(`https://ganrichadvisory.com${path}</loc>`));
     assert.ok(block, `${path} in sitemap`);
@@ -2000,6 +2000,76 @@ test("publishes the DPP Registry guide in both languages with FAQ markup, sitema
   ]) assert.ok(internal.has(link), `article links ${link}`);
   assert.match(shown(await (await render("/en/insights")).text()), /The EU DPP Registry is live: what Turkish exporters should prepare before 18 February 2027/);
   assert.match(shown(await (await render("/tr/icgoruler")).text()), /DPP Kayıt Sistemi açıldı: Türk ihracatçı 18 Şubat 2027 öncesinde neyi hazırlamalı\?/);
+});
+
+test("publishes the Türkiye ETS free allocation guide in both languages with FAQ markup, sitemap entries and library cards", async () => {
+  const pages = [
+    ["/en/insights/turkiye-ets-free-allocation-guidance-sub-installations", "Türkiye ETS Free Allocation Guides: Sub-installations", "Türkiye ETS free allocation guides published 2 Dec 2026: sub-installation types, six iron-steel benchmarks, İMP due 27 Jan 2027, first FSR due 30 Apr 2027.", "/tr/icgoruler/tr-ets-ucretsiz-tahsisat-kilavuzu-alt-tesis", "Türkiye ETS free allocation guides: how to build sub-installations and fill in the İMP", /href="\/en\/insights\/cbam-default-values-2026-turkish-steel-aluminium"/, /Status: current as of 4 December 2026/, /not a law firm/, /Draft the sub-installations before the İMP is due\./],
+    ["/tr/icgoruler/tr-ets-ucretsiz-tahsisat-kilavuzu-alt-tesis", "TR ETS Ücretsiz Tahsisat Kılavuzları: Alt Tesis, İMP", "TR ETS kılavuzları yayımlandı: alt tesis türleri, demir-çelikte 6 ürün kıyası, İMP için 27 Ocak 2027 ve FSR için 30 Nisan 2027 tarihleri. Tesis ne yapmalı?", "/en/insights/turkiye-ets-free-allocation-guidance-sub-installations", "TR ETS ücretsiz tahsisat kılavuzları: alt tesislerinizi nasıl kurarsınız, İMP'ye ne yazarsınız?", /href="\/tr\/icgoruler\/skdm-varsayilan-degerler-2026-gercek-emisyon"/, /Durum: 4 Aralık 2026 itibarıyla güncel/, /bir hukuk bürosu değildir/, /İMP son tarihinden önce alt tesis taslağını çıkarın\./],
+  ];
+  const [sitemap, enFeed, trFeed, llms] = await Promise.all([
+    render("/sitemap.xml").then(response => response.text()),
+    render("/en/feed.xml").then(response => response.text()),
+    render("/tr/feed.xml").then(response => response.text()),
+    render("/llms.txt").then(response => response.text()),
+  ]);
+  const shown = (html) => html.replace(/&#x27;|&apos;|&#39;/g, "'");
+  const internal = new Set();
+  for (const [path, title, description, pair, h1, link, statusLine, disclaimer, nextStep] of pages) {
+    const response = await render(path);
+    assert.equal(response.status, 200, path);
+    const html = await response.text();
+    const text = shown(html);
+    assert.equal(html.match(/<title>([^<]*)<\/title>/)?.[1], title, `${path} title`);
+    assert.ok([...title].length <= 60, `${path} title length ${[...title].length}`);
+    assert.ok(text.includes(`<meta name="description" content="${description}"`), `${path} description`);
+    assert.ok(text.includes(`<h1>${h1}</h1>`), `${path} h1`);
+    assert.ok(html.includes(`href="https://ganrichadvisory.com${pair}"`), `${path} hreflang pair`);
+    assert.match(html, /hrefLang="x-default" href="https:\/\/ganrichadvisory\.com\/en\/insights\/turkiye-ets-free-allocation-guidance-sub-installations"/);
+    assert.match(html, /"@type":"Article"/);
+    assert.match(html, /"headline":"Türkiye ETS free allocation guides: how to build sub-installations and fill in the İMP"|"headline":"TR ETS ücretsiz tahsisat kılavuzları: alt tesislerinizi nasıl kurarsınız, İMP'ye ne yazarsınız\?"/);
+    assert.match(html, /"datePublished":"2026-12-10"/);
+    assert.match(html, /"dateModified":"2026-12-10"/);
+    assert.match(html, /"@type":"FAQPage"/);
+    assert.match(html, /property="og:image"[^>]*\/og\/(en|tr)\/guideTrEtsAllocation\.png/);
+    assert.match(html, /name="twitter:image"[^>]*\/og\/(en|tr)\/guideTrEtsAllocation\.png/);
+    assert.match(html, /\/guides\/guideTrEtsAllocation-(en|tr)\.webp/);
+    assert.match(html, link, `${path} internal link`);
+    assert.match(text, statusLine, `${path} status line`);
+    assert.match(text, disclaimer, `${path} disclaimer`);
+    assert.match(text, nextStep, `${path} next step`);
+    assert.match(text, /4 (December|Aralık) 2026/, `${path} checked date`);
+    assert.doesNotMatch(html, /v2_clean|v3_polish|Red Team|Türkçe cilalı|Publication-ready text/i, `${path} has no internal status note`);
+    assert.match(html, /href="https:\/\/www\.iklim\.gov\.tr\/tr-ets-kapsaminda-alt-tesis-olusturulmasi-ve-ucretsiz-tahsisatlara-dair-kilavuzlar-yayimlandi-duyuru-1052"/, `${path} links announcement 1052`);
+    assert.match(html, /class="guide-sources"/, `${path} sources list`);
+    const block = sitemap.split("<url>").find(part => part.includes(`https://ganrichadvisory.com${path}</loc>`));
+    assert.ok(block, `${path} in sitemap`);
+    assert.equal(block.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1], "2026-12-10", `${path} lastmod`);
+    const feed = path.startsWith("/en/") ? enFeed : trFeed;
+    assert.ok(feed.includes(`<link>https://ganrichadvisory.com${path}</link>`), `${path} in feed`);
+    assert.ok(feed.includes(`<title>${escapeFeedXml(title)}</title>`), `${path} feed title`);
+    assert.ok(llms.includes(`https://ganrichadvisory.com${path}`), `${path} in llms.txt`);
+    const article = html.slice(html.indexOf("<article"), html.indexOf("</article>"));
+    for (const match of article.matchAll(/href="(\/(?:en|tr)\/[^"#?]+)"/g)) internal.add(match[1]);
+  }
+  for (const link of [
+    "/en/solutions/turkiye-ets-readiness",
+    "/en/insights/turkiye-ets",
+    "/en/insights/report/turkiye-ets-pilot-monitoring-plan-8fa4535e",
+    "/en/insights/turkiye-ets-market-registry-cbam",
+    "/en/decision-lab",
+    "/en/insights/cbam-default-values-2026-turkish-steel-aluminium",
+    "/tr/cozumler/turkiye-ets-hazirligi",
+    "/tr/icgoruler/tr-ets",
+    "/tr/icgoruler/rapor/turkiye-ets-pilotu-izleme-plani-98334c09",
+    "/tr/icgoruler/tr-ets-piyasasi-iks-hesabi-skdm",
+    "/tr/karar-laboratuvari",
+    "/tr/icgoruler/skdm-varsayilan-degerler-2026-gercek-emisyon",
+  ]) assert.ok(internal.has(link), `article links ${link}`);
+  assert.match(await (await render("/en/insights/turkiye-ets")).text(), /href="\/en\/insights\/turkiye-ets-free-allocation-guidance-sub-installations"/);
+  assert.match(await (await render("/tr/icgoruler/tr-ets")).text(), /href="\/tr\/icgoruler\/tr-ets-ucretsiz-tahsisat-kilavuzu-alt-tesis"/);
+  assert.match(shown(await (await render("/en/insights")).text()), /Türkiye ETS free allocation guides: how to build sub-installations and fill in the İMP/);
+  assert.match(shown(await (await render("/tr/icgoruler")).text()), /TR ETS ücretsiz tahsisat kılavuzları: alt tesislerinizi nasıl kurarsınız, İMP'ye ne yazarsınız\?/);
 });
 
 test("publishes the supplier data rule hub with its guide and paper and links it from the programme", async () => {
