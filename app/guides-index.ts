@@ -4,6 +4,22 @@ import type { Lang } from "./content";
 export type GuideIndexEntry = { key: string; solution: string; group?: "strategy"; topic: Record<Lang, string> } & Record<Lang, { h1: string; description: string }>;
 export const guideIndex: GuideIndexEntry[] = [
  {
+  "key": "guidePpwrRole",
+  "solution": "solutionPackaging",
+  "topic": {
+   "en": "PPWR",
+   "tr": "PPWR"
+  },
+  "en": {
+   "h1": "PPWR: manufacturer or supplier? How a Turkish exporter works out its role",
+   "description": "Under the EU packaging regulation, your role decides who signs the declaration of conformity and who pays EPR. Member State penalty rules are due 12 Feb 2027."
+  },
+  "tr": {
+   "h1": "PPWR'de üretici mi, tedarikçi mi? Türk ihracatçı rolünü nasıl belirler?",
+   "description": "AB ambalaj tüzüğünde uygunluk beyanını kimin imzalayacağını ve EPR (GÜS) bedelini kimin ödeyeceğini rolünüz belirler. Yaptırım kuralları 12 Şubat 2027'ye kadar."
+  }
+ },
+ {
   "key": "guideTrEtsAllocation",
   "solution": "solutionTrEts",
   "topic": {
