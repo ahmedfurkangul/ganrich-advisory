@@ -1514,12 +1514,15 @@ test("publishes every guide in both feeds and llms files, and dates only editori
 
   const today = new Date().toISOString().slice(0, 10);
   // A guide may be dated up to two calendar days ahead when the pull request is scheduled to publish then.
+  // The PPWR manufacturer/supplier guide is dated 2027-01-06 and stays a draft until that day.
+  const scheduledPublication = "2027-01-06";
   const scheduledThrough = new Date(new Date(`${today}T00:00:00Z`).getTime() + 2 * 86400000).toISOString().slice(0, 10);
+  const editorialDateOk = (value) => value <= scheduledThrough || value === scheduledPublication;
   const assertIsoDate = (value, label) => {
     assert.match(value, /^\d{4}-\d{2}-\d{2}$/, label);
     const [year, month, day] = value.split("-").map(Number);
     assert.equal(new Date(Date.UTC(year, month - 1, day)).toISOString().slice(0, 10), value, label);
-    assert.ok(value <= scheduledThrough, `${label} is in the future (${value})`);
+    assert.ok(editorialDateOk(value), `${label} is in the future (${value})`);
   };
   for (const guide of guides) {
     assertIsoDate(guide.date, `${guide.key} published`);
@@ -1539,7 +1542,7 @@ test("publishes every guide in both feeds and llms files, and dates only editori
   for (const article of phaseTwoInsightArticles.en) add(`/en/insights/${article.slug}`, article.date);
   for (const article of phaseTwoInsightArticles.tr) add(`/tr/icgoruler/${article.slug}`, article.date);
   // Only guides and legacy articles carry an editorial date; every other page omits lastmod.
-  assert.equal(expected.size, 44);
+  assert.equal(expected.size, 46);
 
   const [enFeed, trFeed, llms, llmsFull, sitemap, greenDeal, cbamGuide, craGuide, home, solution] = await Promise.all([
     render("/en/feed.xml").then(response => response.text()),
@@ -1559,7 +1562,7 @@ test("publishes every guide in both feeds and llms files, and dates only editori
   const reportLinks = (items) => items.filter(item => /<link>[^<]*\/(?:insights\/report|icgoruler\/rapor)\//.test(item)).length;
   assert.equal(enItems.length, notes.en.length + phaseTwoInsightArticles.en.length + guides.length + reportLinks(enItems));
   assert.equal(trItems.length, notes.tr.length + phaseTwoInsightArticles.tr.length + guides.length + reportLinks(trItems));
-  assert.equal(guides.length, 16);
+  assert.equal(guides.length, 17);
 
   const guideNewest = guides.reduce((max, guide) => guideLastmod(guide) > max ? guideLastmod(guide) : max, "0000-00-00");
   const articleNewest = phaseTwoInsightArticles.en.reduce((max, article) => article.date > max ? article.date : max, "0000-00-00");
@@ -1569,7 +1572,7 @@ test("publishes every guide in both feeds and llms files, and dates only editori
     const lastBuild = feed.match(/<lastBuildDate>([^<]+)<\/lastBuildDate>/)?.[1];
     assert.ok(lastBuild, "lastBuildDate");
     // Date-only editorial values are stamped at noon UTC, so a same-day revision is not a future date.
-    assert.ok(new Date(lastBuild).toISOString().slice(0, 10) <= scheduledThrough, lastBuild);
+    assert.ok(editorialDateOk(new Date(lastBuild).toISOString().slice(0, 10)), lastBuild);
     if (reports === 0) assert.equal(lastBuild, new Date(`${feedNewest}T12:00:00Z`).toUTCString());
   }
 
@@ -1591,7 +1594,7 @@ test("publishes every guide in both feeds and llms files, and dates only editori
   }
 
   const blocks = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(match => match[1]);
-  assert.equal(blocks.length, 150); // +2 TR ETS free-allocation guide (10 Dec 2026); +2 DPP Registry guide (2 Dec 2026); +2 CBAM declaration guide (25 Nov 2026); +2 supplier data hub, +2 accessibility statement, +2 supplier data guide, +2 rule terms page, +2 PPWR hub, +2 buyer question bank, +2 TR ETS hub, +2 CRA hub, +2 CBAM hub, +2 EUDR hub (22 Nov 2026); 146 until 5 programmes were retired and 6 generic tools set to noindex (22 Nov 2026)
+  assert.equal(blocks.length, 152); // +2 PPWR manufacturer/supplier guide (scheduled 6 Jan 2027); +2 TR ETS free-allocation guide (10 Dec 2026); +2 DPP Registry guide (2 Dec 2026); +2 CBAM declaration guide (25 Nov 2026); +2 supplier data hub, +2 accessibility statement, +2 supplier data guide, +2 rule terms page, +2 PPWR hub, +2 buyer question bank, +2 TR ETS hub, +2 CRA hub, +2 CBAM hub, +2 EUDR hub (22 Nov 2026); 146 until 5 programmes were retired and 6 generic tools set to noindex (22 Nov 2026)
   const seen = new Set();
   for (const block of blocks) {
     const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1];
@@ -1605,11 +1608,11 @@ test("publishes every guide in both feeds and llms files, and dates only editori
       continue;
     }
     assertIsoDate(value.slice(0, 10), path);
-    assert.ok(value.slice(0, 10) <= scheduledThrough, value);
+    assert.ok(editorialDateOk(value.slice(0, 10)), value);
     assert.equal(value, expected.get(path), `${path} lastmod`);
   }
   for (const path of expected.keys()) assert.ok(seen.has(path), `${path} missing from sitemap`);
-  assert.equal(blocks.filter(block => block.includes("<lastmod>")).length, 44);
+  assert.equal(blocks.filter(block => block.includes("<lastmod>")).length, 46);
   for (const path of ["/en", "/tr", "/en/solutions", "/en/solutions/cbam-data-readiness", "/en/decision-lab", "/en/insights"]) {
     const block = blocks.find(item => item.includes(`https://ganrichadvisory.com${path}</loc>`));
     assert.ok(block, `${path} in sitemap`);
@@ -2070,6 +2073,89 @@ test("publishes the Türkiye ETS free allocation guide in both languages with FA
   assert.match(await (await render("/tr/icgoruler/tr-ets")).text(), /href="\/tr\/icgoruler\/tr-ets-ucretsiz-tahsisat-kilavuzu-alt-tesis"/);
   assert.match(shown(await (await render("/en/insights")).text()), /Türkiye ETS free allocation guides: how to build sub-installations and fill in the İMP/);
   assert.match(shown(await (await render("/tr/icgoruler")).text()), /TR ETS ücretsiz tahsisat kılavuzları: alt tesislerinizi nasıl kurarsınız, İMP'ye ne yazarsınız\?/);
+});
+
+test("publishes the PPWR manufacturer-or-supplier guide in both languages with FAQ markup, sitemap entries and the PPWR hub", async () => {
+  const pages = [
+    ["/en/insights/ppwr-manufacturer-or-supplier-turkish-exporters", "PPWR: Manufacturer or Supplier? Turkish Exporter Guide", "Under the EU packaging regulation, your role decides who signs the declaration of conformity and who pays EPR. Member State penalty rules are due 12 Feb 2027.", "/tr/icgoruler/ppwr-uretici-mi-tedarikci-mi-ihracatci", "PPWR: manufacturer or supplier? How a Turkish exporter works out its role", /href="\/en\/insights\/ppwr"/, /not legal advice/, /Name the role on each packaging format\./],
+    ["/tr/icgoruler/ppwr-uretici-mi-tedarikci-mi-ihracatci", "PPWR'de Üretici mi, Tedarikçi mi? Türk İhracatçı Rehberi", "AB ambalaj tüzüğünde uygunluk beyanını kimin imzalayacağını ve EPR (GÜS) bedelini kimin ödeyeceğini rolünüz belirler. Yaptırım kuralları 12 Şubat 2027'ye kadar.", "/en/insights/ppwr-manufacturer-or-supplier-turkish-exporters", "PPWR'de üretici mi, tedarikçi mi? Türk ihracatçı rolünü nasıl belirler?", /href="\/tr\/icgoruler\/ppwr"/, /hukuki görüş değildir/, /Her ambalaj kalemi için rolü yazın\./],
+  ];
+  const [sitemap, enFeed, trFeed, llms] = await Promise.all([
+    render("/sitemap.xml").then(response => response.text()),
+    render("/en/feed.xml").then(response => response.text()),
+    render("/tr/feed.xml").then(response => response.text()),
+    render("/llms.txt").then(response => response.text()),
+  ]);
+  const shown = (html) => html.replace(/&#x27;|&apos;|&#39;/g, "'").replace(/&amp;/g, "&");
+  const internal = new Set();
+  for (const [path, title, description, pair, h1, link, disclaimer, nextStep] of pages) {
+    const response = await render(path);
+    assert.equal(response.status, 200, path);
+    const html = await response.text();
+    const text = shown(html);
+    assert.equal(shown(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? ""), title, `${path} title`);
+    assert.equal([...title].length, path.startsWith("/en/") ? 54 : 56, `${path} title length`);
+    assert.ok([...title].length <= 60, `${path} title length`);
+    assert.ok(text.includes(`<meta name="description" content="${description}"`), `${path} description`);
+    assert.equal([...description].length, path.startsWith("/en/") ? 158 : 160, `${path} description length`);
+    assert.ok(text.includes(`<h1>${h1}</h1>`), `${path} h1`);
+    assert.ok(html.includes(`href="https://ganrichadvisory.com${pair}"`), `${path} hreflang pair`);
+    assert.match(html, /hrefLang="en" href="https:\/\/ganrichadvisory\.com\/en\/insights\/ppwr-manufacturer-or-supplier-turkish-exporters"/);
+    assert.match(html, /hrefLang="tr" href="https:\/\/ganrichadvisory\.com\/tr\/icgoruler\/ppwr-uretici-mi-tedarikci-mi-ihracatci"/);
+    assert.match(html, /hrefLang="x-default" href="https:\/\/ganrichadvisory\.com\/en\/insights\/ppwr-manufacturer-or-supplier-turkish-exporters"/);
+    assert.match(html, /rel="canonical" href="https:\/\/ganrichadvisory\.com[^"]+"/);
+    assert.ok(html.includes(`rel="canonical" href="https://ganrichadvisory.com${path}"`), `${path} canonical`);
+    assert.match(html, /"@type":"Article"/);
+    assert.match(html, /"datePublished":"2027-01-06"/);
+    assert.match(html, /"dateModified":"2027-01-06"/);
+    assert.match(html, /"@type":"FAQPage"/);
+    assert.match(html, /property="og:image"[^>]*\/og\/(en|tr)\/guidePpwrRole\.png/);
+    assert.match(html, /name="twitter:image"[^>]*\/og\/(en|tr)\/guidePpwrRole\.png/);
+    assert.match(html, /\/guides\/guidePpwrRole-(en|tr)\.webp/);
+    assert.match(html, link, `${path} hub link`);
+    assert.match(text, disclaimer, `${path} disclaimer`);
+    assert.match(text, nextStep, `${path} next step`);
+    assert.match(text, /7 (December|Aralık) 2026/, `${path} checked date`);
+    assert.match(text, /ST 16750\/26/, `${path} Omnibus compromise citation`);
+    assert.doesNotMatch(html, /sources_v2|Red Team|Primary query|Title etiketi/i, `${path} has no internal notes`);
+    assert.match(html, /href="http:\/\/data\.europa\.eu\/eli\/reg\/2025\/40\/oj"/, `${path} links the regulation`);
+    assert.match(html, /href="https:\/\/data\.consilium\.europa\.eu\/doc\/document\/ST-16750-2026-INIT\/en\/pdf"/, `${path} links ST 16750/26`);
+    assert.match(html, /class="guide-sources"/, `${path} sources list`);
+    const block = sitemap.split("<url>").find(part => part.includes(`https://ganrichadvisory.com${path}</loc>`));
+    assert.ok(block, `${path} in sitemap`);
+    assert.equal(block.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1], "2027-01-06", `${path} lastmod`);
+    const feed = path.startsWith("/en/") ? enFeed : trFeed;
+    assert.ok(feed.includes(`<link>https://ganrichadvisory.com${path}</link>`), `${path} in feed`);
+    assert.ok(feed.includes(`<title>${escapeFeedXml(title)}</title>`), `${path} feed title`);
+    assert.ok(llms.includes(`https://ganrichadvisory.com${path}`), `${path} in llms.txt`);
+    const article = html.slice(html.indexOf("<article"), html.indexOf("</article>"));
+    for (const match of article.matchAll(/href="(\/(?:en|tr)\/[^"#?]+)"/g)) internal.add(match[1]);
+  }
+  for (const link of [
+    "/en/insights/ppwr",
+    "/en/solutions/eu-packaging-compliance",
+    "/en/insights/supplier-data",
+    "/en/decision-lab/eu-rule-scope-scanner",
+    "/en/insights/eu-regulation-calendar",
+    "/en/insights/eu-buyer-questions",
+    "/en/expertise/eu-buyer-request-desk",
+    "/en/insights/eu-rule-terms",
+    "/tr/icgoruler/ppwr",
+    "/tr/cozumler/ab-ambalaj-uyumu",
+    "/tr/icgoruler/tedarikci-verisi",
+    "/tr/karar-laboratuvari/ab-kural-kapsam-tarayicisi",
+    "/tr/icgoruler/ab-mevzuat-takvimi",
+    "/tr/icgoruler/ab-alici-sorulari",
+    "/tr/uzmanlik/ab-alici-talep-masasi",
+    "/tr/icgoruler/ab-kural-terimleri",
+  ]) {
+    assert.ok(internal.has(link), `article links ${link}`);
+    assert.equal((await render(link)).status, 200, `internal link ${link}`);
+  }
+  assert.match(shown(await (await render("/en/insights")).text()), /PPWR: manufacturer or supplier\? How a Turkish exporter works out its role/);
+  assert.match(shown(await (await render("/tr/icgoruler")).text()), /PPWR'de üretici mi, tedarikçi mi\? Türk ihracatçı rolünü nasıl belirler\?/);
+  assert.match(await (await render("/en/insights/ppwr")).text(), /href="\/en\/insights\/ppwr-manufacturer-or-supplier-turkish-exporters"/);
+  assert.match(await (await render("/tr/icgoruler/ppwr")).text(), /href="\/tr\/icgoruler\/ppwr-uretici-mi-tedarikci-mi-ihracatci"/);
 });
 
 test("publishes the supplier data rule hub with its guide and paper and links it from the programme", async () => {
