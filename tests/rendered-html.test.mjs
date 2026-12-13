@@ -2177,3 +2177,23 @@ test("keeps every guide in content/guides as canonical Markdown listed in order.
   }
   assert.throws(() => parseGuideMarkdown("---\npath: a\ntitle: b\ndescription: c\nh1: d\n---\n\nline one\nline two\n"), /a paragraph is one line/);
 });
+
+test("English homepage carries a quiet teaser card: poster only in server HTML, Turkish home has none", async () => {
+  const html = await (await render("/en")).text();
+  assert.match(html, /class="teaser-card"[^>]*aria-haspopup="dialog"/);
+  assert.match(html, /aria-label="Watch the 28-second Ganrich Advisory teaser with sound\. Opens a video player\."/);
+  assert.match(html, /\/media\/ganrich-teaser-poster\.jpg/);
+  assert.match(html, /Watch · 0:28/);
+  // No video element (and so no video download) in the server HTML; it mounts on the client when visible.
+  assert.doesNotMatch(html, /<video\b/);
+  assert.doesNotMatch(html, /hero-video|Play with sound/);
+  const tr = await (await render("/tr")).text();
+  assert.doesNotMatch(tr, /teaser-card/);
+  for (const f of ["ganrich-teaser-1080.mp4", "ganrich-teaser-720-muted.mp4", "ganrich-teaser-poster.jpg"]) {
+    await access(new URL(`../public/media/${f}`, import.meta.url));
+  }
+  const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
+  assert.match(css, /@media \(hover: hover\) and \(pointer: fine\)/);
+  assert.match(css, /\.teaser-card:focus-visible \.teaser-media/);
+  assert.match(css, /prefers-reduced-motion: reduce\) \{ \.teaser-media/);
+});
