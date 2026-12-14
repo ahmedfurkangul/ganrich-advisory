@@ -19,10 +19,26 @@ function GuideList({ lang, guides }: { lang: Lang; guides: GuideIndexEntry[] }) 
   return <ul className="deliverables">{guides.map(guide => <li key={guide.key}><a href={url(lang, guide.key)}>{guide[lang].h1}</a></li>)}</ul>;
 }
 
+// One sentence above the guides list. Not an FAQ item: the programme FAQ was last checked on 26 October 2026.
+function topicLead(lang: Lang, solutionKey: string) {
+  const en = lang === "en";
+  if (solutionKey === "solutionCbam") return <p>{en
+    ? <><a href={url(lang, "guideUkCbam")}>UK CBAM</a> starts on 1 January 2027 for steel and aluminium sent to the United Kingdom, and the emissions file it asks for is not the EU one.</>
+    : <><a href={url(lang, "guideUkCbam")}>İngiltere SKDM’si</a> 1 Ocak 2027’de çelik ve alüminyum için başlıyor; istediği emisyon dosyası AB dosyasından ayrıdır.</>}</p>;
+  if (solutionKey === "solutionTrEts") return <p>{en
+    ? <>Allowances sit in an <a href={url(lang, "guideTrEtsMarket")}>İKS registry account</a>, and a carbon price paid in Türkiye can reduce a CBAM bill only on verified actual emissions.</>
+    : <>Tahsisatlar <a href={url(lang, "guideTrEtsMarket")}>İKS hesabında</a> durur; Türkiye’de ödenen bir karbon fiyatı SKDM maliyetini ancak doğrulanmış gerçek emisyonla düşürebilir.</>}</p>;
+  if (solutionKey === "serviceMarket") return <p>{en
+    ? <>For the <a href={url(lang, "guideGulfEntry")}>Gulf</a>, the practical first choice is whether to test the UAE or commit to Saudi Arabia.</>
+    : <><a href={url(lang, "guideGulfEntry")}>Körfez</a> için ilk pratik seçim, BAE’yi denemek mi yoksa Suudi Arabistan’a bağlanmak mı olduğudur.</>}</p>;
+  return null;
+}
+
 export function TopicGuides({ lang, solutionKey }: { lang: Lang; solutionKey: string }) {
   const guides = guidesForSolution(solutionKey);
   if (!guides.length) return null;
   return <section className="advisory-section topic-guides">
+    {topicLead(lang, solutionKey)}
     <h2>{lang === "en" ? "Guides on this topic" : "Bu konudaki rehberler"}</h2>
     <GuideList lang={lang} guides={guides}/>
   </section>;

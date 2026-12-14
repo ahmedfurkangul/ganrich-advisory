@@ -2174,6 +2174,12 @@ test("solution and calendar pages list related guides, newest revision first, at
     "/en/insights/cbam-verifier-turkish-installations-2026",
   ]);
   assert.equal(links.filter(link => link.includes("/en/insights/") && !link.includes("/report/")).length, 4);
+  assert.ok(block.indexOf('href="/en/insights/uk-cbam-2027-turkish-exporters"') < block.indexOf("<h2>"), "UK CBAM is a lead-in, not an FAQ");
+  assert.match(cbam, /Last checked 26 October 2026/);
+  const entry = await (await render("/en/expertise/market-entry")).text();
+  const entryStart = entry.indexOf('class="advisory-section topic-guides"');
+  const entryBlock = entry.slice(entryStart, entry.indexOf("</section>", entryStart));
+  assert.ok(entryBlock.indexOf('href="/en/insights/gulf-market-entry-framework-turkish-companies"') < entryBlock.indexOf("<h2>"));
   const ets = await (await render("/tr/cozumler/turkiye-ets-hazirligi")).text();
   const allocation = ets.indexOf("/tr/icgoruler/tr-ets-ucretsiz-tahsisat-kilavuzu-alt-tesis");
   const market = ets.indexOf("/tr/icgoruler/tr-ets-piyasasi-iks-hesabi-skdm");
