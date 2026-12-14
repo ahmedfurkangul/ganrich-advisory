@@ -2206,14 +2206,14 @@ test("solution and calendar pages list related guides, newest revision first, at
   const cbam = await (await render("/en/solutions/cbam-data-readiness")).text();
   const start = cbam.indexOf('class="advisory-section topic-guides"');
   const block = cbam.slice(start, cbam.indexOf("</section>", start));
-  const links = [...block.matchAll(/href="(\/en\/insights\/[^"]+)"/g)].map(match => match[1]);
-  assert.deepEqual(links.slice(0, 4), [
+  const list = block.slice(block.indexOf("<h2>"));
+  const links = [...list.matchAll(/href="(\/en\/insights\/[^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(links, [
     "/en/insights/cbam-downstream-extension-2028-turkish-manufacturers",
     "/en/insights/cbam-declaration-draft-rules-2027-turkish-suppliers",
     "/en/insights/uk-cbam-2027-turkish-exporters",
     "/en/insights/cbam-verifier-turkish-installations-2026",
   ]);
-  assert.equal(links.filter(link => link.includes("/en/insights/") && !link.includes("/report/")).length, 4);
   assert.ok(block.indexOf('href="/en/insights/uk-cbam-2027-turkish-exporters"') < block.indexOf("<h2>"), "UK CBAM is a lead-in, not an FAQ");
   assert.match(cbam, /Last checked 26 October 2026/);
   const entry = await (await render("/en/expertise/market-entry")).text();
@@ -2221,9 +2221,12 @@ test("solution and calendar pages list related guides, newest revision first, at
   const entryBlock = entry.slice(entryStart, entry.indexOf("</section>", entryStart));
   assert.ok(entryBlock.indexOf('href="/en/insights/gulf-market-entry-framework-turkish-companies"') < entryBlock.indexOf("<h2>"));
   const ets = await (await render("/tr/cozumler/turkiye-ets-hazirligi")).text();
-  const allocation = ets.indexOf("/tr/icgoruler/tr-ets-ucretsiz-tahsisat-kilavuzu-alt-tesis");
-  const market = ets.indexOf("/tr/icgoruler/tr-ets-piyasasi-iks-hesabi-skdm");
+  const etsStart = ets.indexOf('class="advisory-section topic-guides"');
+  const etsList = ets.slice(etsStart).slice(ets.slice(etsStart).indexOf("<h2>"));
+  const allocation = etsList.indexOf("/tr/icgoruler/tr-ets-ucretsiz-tahsisat-kilavuzu-alt-tesis");
+  const market = etsList.indexOf("/tr/icgoruler/tr-ets-piyasasi-iks-hesabi-skdm");
   assert.ok(allocation > 0 && allocation < market, "TR ETS lists the 10 Dec free-allocation guide before the market guide");
+  assert.ok(ets.slice(etsStart).indexOf("/tr/icgoruler/tr-ets-piyasasi-iks-hesabi-skdm") < ets.slice(etsStart).indexOf("<h2>"), "İKS is the lead-in");
   const calendar = await (await render("/en/insights/eu-regulation-calendar")).text();
   assert.match(calendar, /Guides on this topic/);
   assert.match(calendar, /href="\/en\/insights\/dpp-registry-turkish-exporters-2026"/);
