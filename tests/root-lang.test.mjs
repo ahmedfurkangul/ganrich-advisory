@@ -19,8 +19,8 @@ test("answers the root with a permanent, uncached redirect that varies on Accept
   assert.equal(tr.headers.get("location"), "https://ganrichadvisory.com/tr?utm_source=linkedin");
   assert.equal(tr.headers.get("vary"), "Accept-Language");
   assert.match(tr.headers.get("cache-control") ?? "", /no-store/);
-  assert.equal(tr.headers.get("strict-transport-security"), "max-age=31536000");
+  assert.equal(tr.headers.get("strict-transport-security"), "max-age=31536000; includeSubDomains");
   const en = rootRedirect(new Request("https://ganrichadvisory.com/"));
   assert.equal(en.headers.get("location"), "https://ganrichadvisory.com/en");
-  assert.equal(en.headers.get("strict-transport-security"), "max-age=31536000");
+  assert.equal(en.headers.get("strict-transport-security"), "max-age=31536000; includeSubDomains");
 });

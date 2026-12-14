@@ -26,8 +26,7 @@ const nextConfig: NextConfig = {
       { key: "X-Content-Type-Options", value: "nosniff" },
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
       { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
-      // HTTPS only for a year. Subdomains are left out on purpose: the studio
-      // and mail records live there and are managed separately.
+      // HTTPS for a year, including subdomains. Merge only after email.ganrichadvisory.com is gone.
       { key: "Strict-Transport-Security", value: HSTS_HEADER },
       // Only this site may frame its pages; the PDF reader embeds our own
       // document route, so 'self' rather than 'none'.
