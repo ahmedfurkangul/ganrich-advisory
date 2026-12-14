@@ -5,6 +5,7 @@ import { NewsletterSignup } from './newsletter';
 import { CALENDAR_CHECKED, RuleDate, ruleCalendar, ruleDateLabel } from './regulation-calendar';
 import { Arrow } from "./arrow-icon";
 import { hubBySolution, hubLabel } from './rule-hub-index';
+import { CalendarGuides } from './topic-guides';
 
 // EU rule dates with the official source for each, split into what already applies and what is coming.
 
@@ -64,6 +65,7 @@ export function RegulationCalendarPage({ lang }: { lang: Lang }) {
       {upcoming.length > 0 && <><h2>{c.upcoming}</h2><ol>{upcoming.map(r => <RuleItem key={r.id} lang={lang} r={r}/>)}</ol></>}
       {inForce.length > 0 && <><h2>{c.inForce}</h2><ol>{inForce.map(r => <RuleItem key={r.id} lang={lang} r={r}/>)}</ol></>}
     </section>
+    <CalendarGuides lang={lang}/>
     <NewsletterSignup lang={lang} source={url(lang, 'regulationCalendar')} compact/>
   </>;
 }

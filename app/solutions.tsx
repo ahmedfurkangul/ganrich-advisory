@@ -8,6 +8,7 @@ import { faqFor, FAQ_CHECKED } from './solution-faq';
 import { Arrow } from "./arrow-icon";
 import { hubBySolution, hubLabel } from './rule-hub-index';
 import { SERVICE_PAGE_KEYS, SERVICE_PAGE_TITLES, SERVICE_PAGE_TAGLINES } from './service-page-index';
+import { TopicGuides } from './topic-guides';
 const url=(l:Lang,k:string)=>'/'+l+'/'+routeMap[l][k];
 const readinessChecks={solutionCbam:'cbamCheck',solutionCra:'craCheck',solutionEudr:'eudrCheck'} as const;
 const paperHref=(l:Lang,slug:string)=>l==='en'?'/en/insights/report/'+slug:'/tr/icgoruler/rapor/'+slug;
@@ -44,5 +45,6 @@ export function SolutionPage({lang,kind}:{lang:Lang;kind:string}){const en=lang=
  {s.theme==='eu'&&<NewsletterSignup lang={lang} source={url(lang,s.key)} compact/>}
 
  {related.length>0&&<section className="advisory-section solution-related"><h2 className="kicker">{en?'Related programmes':'İlgili programlar'}</h2><div className="solution-grid">{related.map(r=><article key={r.key}><h3><a href={url(lang,r.key)}>{r.title}</a></h3><p>{r.tagline}</p></article>)}</div></section>}
+ <TopicGuides lang={lang} solutionKey={s.key}/>
  <Conversation lang={lang} service={s.key} topic={s.title}/>
 </>}

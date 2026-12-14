@@ -483,6 +483,8 @@ h1,h2,h3 { hyphens: none; text-wrap: balance; }
 .advisory-subnav a { padding: 8px 0; }
 [id] { scroll-margin-top: 110px; }
 .deliverables { list-style: none; margin: 0; padding: 0; }
+.topic-guides h3 { margin: 28px 0 0; }
+.topic-guides .deliverables a { text-decoration: underline; text-underline-offset: .15em; }
 .deliverables li { padding: 16px 0; border-bottom: 1px solid var(--sand); color: var(--slate); }
 .service-process { background: #eae8df; }
 .service-process > ol { display: grid; grid-template-columns: repeat(3,1fr); gap: 36px; padding-left: 24px; margin: 32px 0 64px; }

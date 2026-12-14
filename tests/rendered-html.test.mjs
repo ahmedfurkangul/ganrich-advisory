@@ -2162,6 +2162,28 @@ test("records the KVKK transfer update as privacy notice version 1.5", async () 
   assert.match(tr, /22 Kasım 2026 · Sürüm 1\.5/);
 });
 
+test("solution and calendar pages list related guides, newest revision first, at most four", async () => {
+  const cbam = await (await render("/en/solutions/cbam-data-readiness")).text();
+  const start = cbam.indexOf('class="advisory-section topic-guides"');
+  const block = cbam.slice(start, cbam.indexOf("</section>", start));
+  const links = [...block.matchAll(/href="(\/en\/insights\/[^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(links.slice(0, 4), [
+    "/en/insights/cbam-downstream-extension-2028-turkish-manufacturers",
+    "/en/insights/cbam-declaration-draft-rules-2027-turkish-suppliers",
+    "/en/insights/uk-cbam-2027-turkish-exporters",
+    "/en/insights/cbam-verifier-turkish-installations-2026",
+  ]);
+  assert.equal(links.filter(link => link.includes("/en/insights/") && !link.includes("/report/")).length, 4);
+  const ets = await (await render("/tr/cozumler/turkiye-ets-hazirligi")).text();
+  const allocation = ets.indexOf("/tr/icgoruler/tr-ets-ucretsiz-tahsisat-kilavuzu-alt-tesis");
+  const market = ets.indexOf("/tr/icgoruler/tr-ets-piyasasi-iks-hesabi-skdm");
+  assert.ok(allocation > 0 && allocation < market, "TR ETS lists the 10 Dec free-allocation guide before the market guide");
+  const calendar = await (await render("/en/insights/eu-regulation-calendar")).text();
+  assert.match(calendar, /Guides on this topic/);
+  assert.match(calendar, /href="\/en\/insights\/dpp-registry-turkish-exporters-2026"/);
+  assert.doesNotMatch(calendar, /turkiye-ets-free-allocation/, "the EU calendar groups its own regulations");
+});
+
 test("keeps every guide in content/guides as canonical Markdown listed in order.json", async () => {
   const { readdir } = await import("node:fs/promises");
   const { formatGuideMarkdown, parseGuideMarkdown } = await import("../app/guide-markdown.ts");
@@ -2176,6 +2198,12 @@ test("keeps every guide in content/guides as canonical Markdown listed in order.
     }
   }
   assert.throws(() => parseGuideMarkdown("---\npath: a\ntitle: b\ndescription: c\nh1: d\n---\n\nline one\nline two\n"), /a paragraph is one line/);
+  const index = await readFile(new URL("../app/guides-index.ts", import.meta.url), "utf8");
+  for (const slug of dirs) {
+    const meta = JSON.parse(await readFile(new URL(`${slug}/meta.json`, root), "utf8"));
+    const updated = meta.dateModified ?? meta.date;
+    assert.match(index, new RegExp(`"key": "${meta.key}",\\n  "solution": "[^"]+",\\n  "updated": "${updated}",`), `${meta.key} updated ${updated}`);
+  }
 });
 
 test("English homepage carries a quiet teaser card: poster only in server HTML, Turkish home has none", async () => {
