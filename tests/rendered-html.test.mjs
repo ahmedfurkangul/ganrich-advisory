@@ -634,10 +634,9 @@ test("keeps the Opportunity Studio showcase reachable but unlinked and noindex, 
     assert.doesNotMatch(await (await render(path)).text(), /href="\/(en|tr)\/opportunity-studio|value="studio"/, `${path} links the Studio`);
   }
   assert.doesNotMatch(await (await render("/sitemap.xml")).text(), /opportunity-studio/);
-  // The Order Desk programme was retired on 22 Nov 2026; its address now leads to AI Decisions.
+  // The Order Desk programme was retired on 22 Nov 2026; its address answers 410 Gone since 14 Dec 2026.
   const desk = await render("/en/solutions/ai-order-desk-assistant");
-  assert.equal(desk.status, 308);
-  assert.match(desk.headers.get("location") ?? "", /\/en\/expertise\/ai-decisions$/);
+  assert.equal(desk.status, 410);
   await access(new URL("../public/studio/carbon-en.webp", import.meta.url));
 });
 
@@ -1702,11 +1701,12 @@ test("uses one name per section: Insights for the library, Guide for long-form n
   assert.doesNotMatch(feed, /The Ganrich Brief/);
 });
 
-test("retires off-positioning programmes with a 308 and keeps generic decision tools out of the index", async () => {
-  for (const [path, target] of [["/en/solutions/measured-energy-retrofit", /\/en\/solutions$/], ["/tr/cozumler/gunes-ve-depolama-karari", /\/tr\/cozumler$/], ["/en/solutions/industrial-water-balance", /\/en\/solutions$/], ["/tr/cozumler/yapay-zeka-siparis-masasi", /\/tr\/uzmanlik\/yapay-zeka-kararlari$/], ["/en/solutions/e-commerce-margin-clarity", /\/en\/solutions$/]]) {
+test("retires off-positioning programmes with 410 Gone and keeps generic decision tools out of the index", async () => {
+  // 308 to the programme list was reported by Google as Soft 404 (14 Dec 2026), so these answer 410 now.
+  for (const path of ["/en/solutions/measured-energy-retrofit", "/tr/cozumler/gunes-ve-depolama-karari", "/en/solutions/industrial-water-balance", "/tr/cozumler/yapay-zeka-siparis-masasi", "/en/solutions/e-commerce-margin-clarity"]) {
     const response = await render(path);
-    assert.equal(response.status, 308, path);
-    assert.match(response.headers.get("location") ?? "", target, path);
+    assert.equal(response.status, 410, path);
+    assert.equal(response.headers.get("location"), null, path);
   }
   const tool = await render("/en/decision-lab/decision-framer");
   assert.equal(tool.status, 200);

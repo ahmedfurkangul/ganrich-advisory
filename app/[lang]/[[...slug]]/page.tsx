@@ -197,7 +197,7 @@ export default async function LocalizedPage({ params }: Props) {
   if (kind.startsWith("category")) permanentRedirect(`/${lang}/${routeMap[lang].insights}#strategy`);
   // The AI Value Diagnostic became the board diagnostic on the AI Decisions page.
   if (kind === "serviceAI") permanentRedirect(`/${lang}/${routeMap[lang].aiDecisions}#aiDiagnostic`);
-  // Programmes retired on 22 Nov 2026 (outside the EU-buyer positioning).
+  // Programmes retired on 22 Nov 2026: the worker answers 410 Gone first (worker/gone.ts); this redirect is only a fallback.
   if (kind in retiredSolutions) permanentRedirect(`/${lang}/${routeMap[lang][retiredSolutions[kind]]}`);
   if (kind === "privateBriefing") permanentRedirect(`/${lang}/${routeMap[lang].contact}?service=briefing`);
   const trustTarget: Record<string, string> = { privacyCenter: "privacy", cookies: "privacy#cookies", vendors: "privacy#providers", dataRights: "privacy#rights", policyUpdates: "privacy#changes", terms: "legal#terms", aiTransparency: "legal#ai" };
