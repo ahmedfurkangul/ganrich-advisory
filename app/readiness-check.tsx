@@ -10,6 +10,21 @@ import { Arrow } from "./arrow-icon";
 // browser unless the visitor sends the request, which goes through the normal inquiry API. The visitor can ask
 // for a copy of the result by email, or save it as a one-page PDF through the browser's print dialog.
 
+const answeredBy = {
+  cbam: {
+    en: 'Whether your emissions data is ready for an EU buyer, and which gaps to close first.',
+    tr: 'SKDM verinizin AB alıcınız için hazır olup olmadığı ve önce hangi boşluğun kapanacağı.',
+  },
+  cra: {
+    en: 'Whether you could report an exploited vulnerability within 24 hours, and which gaps to close first.',
+    tr: 'İstismar edilen bir açığı 24 saat içinde bildirip bildiremeyeceğiniz ve önce hangi boşluğun kapanacağı.',
+  },
+  eudr: {
+    en: 'Whether your data is enough for your EU importer’s due-diligence statement, and which gaps to close first.',
+    tr: 'Verinizin AB ithalatçınızın durum tespiti beyanına yetip yetmediği ve önce hangi boşluğun kapanacağı.',
+  },
+} as const;
+
 const extra = {
   en: { copy: 'Email me a copy of my result', pdf: 'Save as PDF', sentCopy: 'We have also emailed you a copy of your result.' },
   tr: { copy: 'Sonucumun bir kopyasını e-postayla gönder', pdf: 'PDF olarak kaydet', sentCopy: 'Sonucunuzun bir kopyasını e-postanıza da gönderdik.' },
@@ -69,8 +84,17 @@ function ReadinessCheck({ lang, id }: { lang: Lang; id: CheckId }) {
     }
   };
 
+  const en = lang === 'en';
   return <>
     <EditorialHero label={c.label} title={c.title} intro={c.intro}/>
+    <section className="advisory-section readiness-about">
+      <h2>{en ? 'What this check answers' : 'Bu testin yanıtladığı soru'}</h2>
+      <p>{answeredBy[id][lang]}</p>
+      <h2>{en ? 'How it works' : 'Nasıl işler'}</h2>
+      <p>{en ? 'Eight questions, about two minutes. The result stays in your browser unless you ask for a review, and you can save it as a PDF.' : 'Sekiz soru, yaklaşık iki dakika. İnceleme istemedikçe sonuç tarayıcınızda kalır; PDF olarak da kaydedebilirsiniz.'}</p>
+      <h2>{en ? 'Next step' : 'Sonraki adım'}</h2>
+      <p>{en ? <>The result names the gaps to close first. You can then open the programme or <a href={solutionHref}>ask for a review</a>.</> : <>Sonuç önce kapatılacak boşlukları gösterir. Ardından programa bakabilir veya <a href={solutionHref}>inceleme isteyebilirsiniz</a>.</>}</p>
+    </section>
     <section className="advisory-section readiness-check">
       {paperHref && !done && <p className="readiness-paper-intro"><a className="text-link" href={paperHref}>{c.paper} <Arrow/></a></p>}
       {!done ? <form onSubmit={e => { e.preventDefault(); leadEvent('check_complete'); setDone(true); }}>

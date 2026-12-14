@@ -735,6 +735,22 @@ test("tells one positioning story in the footer, About page and structured data"
   for (const page of [about, home, aboutTr]) assert.doesNotMatch(page, /Middle East and North Africa|regional fluency|bölgesel derinlik/);
 });
 
+test("indexed readiness tools have static headings for the question, the method and the next step", async () => {
+  for (const [path, answers, works, next] of [
+    ["/en/decision-lab/cbam-readiness-check", "What this check answers", "How it works", "Next step"],
+    ["/en/decision-lab/cra-readiness-check", "What this check answers", "How it works", "Next step"],
+    ["/en/decision-lab/eudr-readiness-check", "What this check answers", "How it works", "Next step"],
+    ["/en/decision-lab/eu-rule-scope-scanner", "What this check answers", "How it works", "Next step"],
+    ["/tr/karar-laboratuvari/cbam-hazirlik-testi", "Bu testin yanıtladığı soru", "Nasıl işler", "Sonraki adım"],
+    ["/tr/karar-laboratuvari/cra-hazirlik-testi", "Bu testin yanıtladığı soru", "Nasıl işler", "Sonraki adım"],
+    ["/tr/karar-laboratuvari/eudr-hazirlik-testi", "Bu testin yanıtladığı soru", "Nasıl işler", "Sonraki adım"],
+    ["/tr/karar-laboratuvari/ab-kural-kapsam-tarayicisi", "Bu testin yanıtladığı soru", "Nasıl işler", "Sonraki adım"],
+  ]) {
+    const html = await (await render(path)).text();
+    for (const heading of [answers, works, next]) assert.ok(html.includes(`<h2>${heading}</h2>`), `${path} ${heading}`);
+  }
+});
+
 test("offers an emailed copy and a PDF of the readiness check result", async () => {
   const source = await readFile(new URL("../app/readiness-check.tsx", import.meta.url), "utf8");
   assert.match(source, /name="resultCopy" value="yes" defaultChecked/);
