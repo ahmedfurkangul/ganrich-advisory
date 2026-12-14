@@ -256,6 +256,9 @@ export function offeringNodes(lang: Lang, kind: string, url: string) {
     "@id": `${url}#article`,
     headline: note.title,
     description: note.thesis,
+    // All eight notes were imported on 22 October 2026 (2ef0834) and have not been edited since.
+    datePublished: "2026-10-22",
+    dateModified: "2026-10-22",
     inLanguage: inLanguage(lang),
     author: { "@id": ids.person(lang) },
     publisher: provider,

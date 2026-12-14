@@ -16,7 +16,7 @@ export const ruleGlossaryCopy = {
   },
   tr: {
     title: "AB kural terimleri: Türkçe ve İngilizce | Ganrich Advisory",
-    description: "SKDM, EUDR, Siber Dayanıklılık Yasası, PPWR ve Türkiye ETS terimlerinin Türkçe ve İngilizce karşılıkları tek sayfada; AB alıcı taleplerinde ve mevzuatta geçtiği şekliyle.",
+    description: "SKDM, EUDR, Siber Dayanıklılık Yasası, PPWR ve Türkiye ETS terimlerinin Türkçe ve İngilizce karşılıkları: AB alıcı talebini doğru okumak için tek sayfa.",
     label: "İçgörüler · Terimler",
     h1: "AB kural terimleri, Türkçe ve İngilizce",
     lead: "AB alıcılarının taleplerinde kullandığı kelimeler ile Türk mevzuatında ve rehberlerimizde geçen Türkçe karşılıkları yan yana. Her kural kendi sayfasına bağlanıyor.",

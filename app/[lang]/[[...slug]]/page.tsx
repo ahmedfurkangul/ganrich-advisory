@@ -19,7 +19,7 @@ type Props = { params: Promise<{ lang: string; slug?: string[] }> };
 
 const metaCopy = {
   en: {
-    home: ["CBAM, CRA & EU Readiness for Turkish Industry | Ganrich", "Independent decision partner for Turkish exporters facing CBAM, the Cyber Resilience Act, EUDR and other EU buyer requirements: what to do, when and at what cost."],
+    home: ["CBAM, CRA & EU Readiness for Turkish Industry | Ganrich", "Independent decision partner for Turkish exporters facing CBAM, the Cyber Resilience Act, EUDR and other EU buyer rules: what to do, when and at what cost."],
     buyerDesk: ["EU Buyer Request Desk | Ganrich Advisory", "One independent desk for the CBAM, EUDR, packaging, forced labour and cyber questions your EU buyers send: sorted, decided with you and answered consistently."],
     toolSelection: ["Compliance Tool and Verifier Selection | Ganrich Advisory", "A short, vendor-neutral sprint to choose CBAM, EUDR or product passport software and a verifier. No vendor fees, no commissions, a written recommendation."],
     incentiveFile: ["Green Transition Incentive and Finance File | Ganrich", "Turn the EU compliance work you must do anyway into a credible application for Turkish green transition support or bank green finance."],
@@ -51,9 +51,9 @@ const metaCopy = {
     cbamCheck: ["CBAM Readiness Check | Ganrich Advisory", "Eight questions on whether your CBAM emissions data is ready for an EU buyer, with an instant result and the gaps to close first."],
     decisionLabChangelog: ["Decision Lab Changelog | Ganrich Advisory", "See what is live, what changed, and what remains under evaluation in the Ganrich Decision Lab."],
     privateBriefing: ["Private Executive Briefing | Ganrich Advisory", "Move from a published perspective, signal, or tool to a prepared discussion about your specific decision."],
-    about: ["About | Ganrich Advisory", "Ganrich Advisory is the independent decision partner for Turkish manufacturers and exporters facing EU buyer requirements, led by Ahmed Furkan Gul in Istanbul."],
+    about: ["About Ganrich Advisory: Founder-Led EU Readiness, Istanbul", "Ganrich Advisory is the independent decision partner for Turkish manufacturers and exporters facing EU buyer requirements, led by Ahmed Furkan Gul in Istanbul."],
     contact: ["Contact | Ganrich Advisory", "Contact Ganrich Advisory in Istanbul about CBAM and EU readiness, market entry or an AI decision: a founder-led first conversation, started with a short form."],
-    legal: ["Legal | Ganrich Advisory", "Who runs the Ganrich Advisory website, terms of use, intellectual property, limits of liability and how AI-assisted content is handled."],
+    legal: ["Legal Notice and Terms of Use | Ganrich Advisory", "Who runs the Ganrich Advisory website, terms of use, intellectual property, limits of liability and how AI-assisted content is handled."],
     trust: ["Privacy + Trust | Ganrich Advisory", "Privacy choices, current-site facts, AI transparency, and legal information at Ganrich Advisory."],
   },
   tr: {
@@ -63,7 +63,7 @@ const metaCopy = {
     incentiveFile: ["Yeşil Dönüşüm Teşvik ve Finansman Dosyası | Ganrich", "Zaten yapmanız gereken AB uyum çalışmasını yeşil dönüşüm desteği veya banka yeşil finansmanı için güçlü bir başvuru dosyasına dönüştürün."],
     cohortProgramme: ["İhracatçı Kohort Programı | Ganrich Advisory", "İhracatçı birliği, OSB veya oda ile yürütülen grup AB hazırlık programı: ortak oturumlar ve her şirket için ayrı karar oturumları."],
     marketAccessDirector: ["Yarı Zamanlı AB Pazar Erişimi Direktörü | Ganrich", "Orta ölçekli ihracatçılar için AB kuralları ve alıcı taleplerinde yarı zamanlı üst düzey sahiplik: öncelikler, iş ortakları ve sözleşmeler."],
-    aiDecisions: ["Yapay Zekâ Kararları: Bağımsız Danışmanlık | Ganrich Advisory", "Tedarikçiden bağımsız yapay zekâ kararları: yapay zekânın nerede değer yarattığına karar verin, onu kuracak ortağı seçin ve değerin gelip gelmediğini izleyin."],
+    aiDecisions: ["Yapay Zekâ Kararları: Bağımsız Danışmanlık | Ganrich", "Tedarikçiden bağımsız yapay zekâ kararları: yapay zekânın nerede değer yarattığına karar verin, onu kuracak ortağı seçin ve değerin gelip gelmediğini izleyin."],
     expertise: ["Uzmanlık | Ganrich Advisory", "Strateji, büyüme, işletim modeli, yapay zekâ, organizasyon ve uygulama için karar odaklı uzmanlık."],
     markets: ["Coğrafyalar | Ganrich Advisory", "Türkiye, Orta Doğu ve Kuzey Afrika, Avrupa ve Afrika için pazara özgü kanıtlara dayalı bölgesel bakışlar."],
     insights: ["İçgörüler | Ganrich Advisory", "SKDM (CBAM), Siber Dayanıklılık Yasası, makine, batarya, ambalaj, enerji ve uygulamalı yapay zekâ üzerine teknik notlar ve strateji makaleleri tek kütüphanede."],
@@ -77,7 +77,7 @@ const metaCopy = {
     boardBriefBuilder: ["Yönetim Kurulu Brifingi Oluşturucu | Ganrich Advisory", "Çerçevelenmiş bir kararı disiplinli, tek sayfalık yönetim kurulu notuna dönüştürün."],
     aiValueLens: ["Yapay Zekâ Değer Merceği | Ganrich Advisory", "Bir yapay zekâ kullanım alanını değer, tekrarlanabilirlik, hazırlık, benimseme ve risk kontrolü üzerinden değerlendirin."],
     studio: ["Opportunity Studio: Beş Çalışma Aracı | Ganrich Advisory", "Programlarımızın arkasındaki beş çalışma aracı: emisyon kaydı, sipariş onayı, olay müdahalesi, erişilebilirlik ve ürün verisi; insan onayıyla."],
-    regulationCalendar: ["AB Mevzuat Takvimi | Ganrich Advisory", "AB Yeşil Mutabakat ve dijital kurallarının Türk ihracatçılara uygulandığı tarihler: SKDM, CRA, EUDR, PPWR, Makine ve Batarya Tüzükleri; resmî kaynaklarla."],
+    regulationCalendar: ["AB Yeşil Mutabakat Takvimi: SKDM, EUDR, CRA | Ganrich", "AB Yeşil Mutabakat ve dijital kurallarının Türk ihracatçılara uygulandığı tarihler: SKDM, CRA, EUDR, PPWR, Makine ve Batarya Tüzükleri; resmî kaynaklarla."],
     ...Object.fromEntries(ruleHubs.map(h => [h.key, [h.tr.title, h.tr.description]])),
     buyerQuestions: [buyerQuestionsCopy.tr.title, buyerQuestionsCopy.tr.description],
     ruleGlossary: [ruleGlossaryCopy.tr.title, ruleGlossaryCopy.tr.description],
@@ -89,7 +89,7 @@ const metaCopy = {
     cbamCheck: ["SKDM (CBAM) Hazırlık Testi | Ganrich Advisory", "SKDM (CBAM) emisyon verinizin AB alıcınız için hazır olup olmadığını sekiz soruda görün; sonuç ve önce kapatılması gereken boşluklar hemen ekranda."],
     decisionLabChangelog: ["Karar Laboratuvarı Değişiklik Günlüğü | Ganrich Advisory", "Ganrich Karar Laboratuvarında nelerin yayında, nelerin değiştiğini ve hangi araçların değerlendirmede olduğunu görün."],
     privateBriefing: ["Özel Yönetici Brifingi | Ganrich Advisory", "Yayımlanmış bir perspektif, sinyal veya araçtan kurumunuza özgü karar hakkında hazırlıklı bir görüşmeye geçin."],
-    about: ["Hakkımızda | Ganrich Advisory", "Ganrich Advisory, AB alıcı talepleriyle karşılaşan Türk üretici ve ihracatçılar için bağımsız karar ortağıdır; İstanbul'da Ahmed Furkan Gül liderliğinde çalışır."],
+    about: ["Hakkımızda | Ganrich Advisory", "Ganrich Advisory, AB alıcı talepleriyle karşılaşan Türk üretici ve ihracatçılar için bağımsız karar ortağıdır; İstanbul'da kurucu Ahmed Furkan Gül yönetir."],
     contact: ["İletişim | Ganrich Advisory", "Gündeminizdeki stratejik karar veya AB uyumu konusu hakkında kıdemli bir ön görüşme başlatın; kısa formu doldurmanız yeterli."],
     legal: ["Hukuki Bilgilendirme | Ganrich Advisory", "Ganrich Advisory internet sitesini kimin işlettiği, kullanım koşulları, fikrî mülkiyet, sorumluluk sınırları ve yapay zekâ destekli içerik hakkında bilgiler."],
     trust: ["Gizlilik + Güven | Ganrich Advisory", "Ganrich Advisory gizlilik tercihleri, mevcut site olguları, yapay zekâ şeffaflığı ve hukuki bilgileri."],

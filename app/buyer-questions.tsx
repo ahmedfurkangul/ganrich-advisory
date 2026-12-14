@@ -20,7 +20,7 @@ export function BuyerQuestionsPage({ lang }: { lang: Lang }) {
           <p className="qb-prepare"><strong>{c.prepare}:</strong> {t.prepare}</p>
           <p className="qb-links">
             <a className="text-link" href={url(lang, item.more)}>{c.more} <Arrow/></a>
-            {item.sources.map(([label, href]) => <span key={href}>{c.sources}: <a href={href} rel="noopener" target="_blank">{label}</a></span>)}
+            {item.sources.map(([label, href, trLabel]) => <span key={href}>{c.sources}: <a href={href} rel="noopener" target="_blank">{lang === "tr" && trLabel ? trLabel : label}</a></span>)}
           </p>
         </div>; })}
       </section>)}

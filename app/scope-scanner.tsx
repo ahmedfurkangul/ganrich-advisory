@@ -46,8 +46,17 @@ export function ScopeScanner({ lang }: { lang: Lang }) {
   const today = new Date().toISOString().slice(0, 10);
   const fmt = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
+  const en = lang === 'en';
   return <>
     <EditorialHero label={c.label} title={c.title} intro={c.intro}/>
+    <section className="advisory-section readiness-about">
+      <h2>{en ? 'What this check answers' : 'Bu testin yanıtladığı soru'}</h2>
+      <p>{en ? 'Which EU rules could reach your products, and where to start.' : 'Ürünlerinize hangi AB kurallarının uzanabileceği ve nereden başlayacağınız.'}</p>
+      <h2>{en ? 'How it works' : 'Nasıl işler'}</h2>
+      <p>{en ? 'Five questions, about one minute. Nothing is stored and no email is needed.' : 'Beş soru, yaklaşık bir dakika. Hiçbir şey saklanmaz, e-posta gerekmez.'}</p>
+      <h2>{en ? 'Next step' : 'Sonraki adım'}</h2>
+      <p>{en ? 'The result lists the rules worth a closer look, with their dates and the programme to open next.' : 'Sonuç, yakından bakmaya değer kuralları tarihleri ve açılacak programla listeler.'}</p>
+    </section>
     <section className="advisory-section readiness-check scope-scanner">
       {!done ? <form onSubmit={e => { e.preventDefault(); leadEvent('check_complete'); setDone(true); window.scrollTo({ top: 0 }); }}>
         <ol className="readiness-questions">{scopeQuestions.map(q => <li key={q.id}>

@@ -26,7 +26,7 @@ test("server-renders the English consultancy experience", async () => {
   const html = await response.text();
   assert.match(html, /<title>CBAM, CRA &amp; EU Readiness for Turkish Industry \| Ganrich<\/title>/i);
   assert.match(html, /Your EU buyer is asking\. Decide what to give, when and at what cost\./);
-  assert.match(html, /Turkish exporters facing EU buyer requirements/);
+  assert.match(html, /other EU buyer rules: what to do, when and at what cost/);
   assert.match(html, /CBAM definitive regime/);
   assert.match(html, /Request a first review/);
   assert.match(html, /hrefLang="tr"/);
@@ -264,6 +264,8 @@ test("makes insight search functional and governs dynamic PDF report discovery",
   assert.match(reportSource, /export async function pdfReportMetadata/);
   assert.match(reportSource, /robots: published \?/);
   assert.match(reportSource, /"@type": "Report"/);
+  assert.match(reportSource, /const cover = reportCover\(insight\.slug\)/);
+  assert.match(reportSource, /image: absoluteUrl\(cover\)/);
   assert.match(reportSource, /"@type": "BreadcrumbList"/);
   assert.match(reportSource, /insight\.gatingModel !== "private"/);
   assert.match(englishRoute, /pdfReportMetadata\("en", slug\)/);
@@ -276,7 +278,7 @@ test("adds restrained baseline security and indexing headers", async () => {
   assert.equal(pageResponse.headers.get("x-content-type-options"), "nosniff");
   assert.equal(pageResponse.headers.get("referrer-policy"), "strict-origin-when-cross-origin");
   assert.match(pageResponse.headers.get("permissions-policy") ?? "", /camera=\(\)/);
-  assert.equal(pageResponse.headers.get("strict-transport-security"), "max-age=31536000");
+  assert.equal(pageResponse.headers.get("strict-transport-security"), "max-age=31536000; includeSubDomains");
   assert.equal(pageResponse.headers.get("x-frame-options"), "SAMEORIGIN");
   assert.match(pageResponse.headers.get("content-security-policy") ?? "", /frame-ancestors 'self'/);
   assert.equal(apiResponse.headers.get("x-robots-tag"), "noindex, nofollow");
@@ -726,11 +728,27 @@ test("keeps the header to the menu, language switch and one call to action", asy
 
 test("tells one positioning story in the footer, About page and structured data", async () => {
   const [about, home, aboutTr] = await Promise.all(["/en/about", "/en", "/tr/hakkimizda"].map(path => render(path).then(response => response.text())));
-  assert.match(about, /Independent decision partner for Turkish exporters facing EU buyer requirements\./);
+  assert.match(about, /other EU buyer rules: what to do, when and at what cost\./);
   assert.match(about, /independent decision partner for Turkish manufacturers and exporters facing EU buyer requirements/);
-  assert.match(home, /Independent decision partner for Turkish exporters facing EU buyer requirements/);
+  assert.match(home, /other EU buyer rules: what to do, when and at what cost/);
   assert.match(aboutTr, /AB alıcı talepleriyle karşılaşan Türk ihracatçılar için bağımsız karar ortağı\./);
   for (const page of [about, home, aboutTr]) assert.doesNotMatch(page, /Middle East and North Africa|regional fluency|bölgesel derinlik/);
+});
+
+test("indexed readiness tools have static headings for the question, the method and the next step", async () => {
+  for (const [path, answers, works, next] of [
+    ["/en/decision-lab/cbam-readiness-check", "What this check answers", "How it works", "Next step"],
+    ["/en/decision-lab/cra-readiness-check", "What this check answers", "How it works", "Next step"],
+    ["/en/decision-lab/eudr-readiness-check", "What this check answers", "How it works", "Next step"],
+    ["/en/decision-lab/eu-rule-scope-scanner", "What this check answers", "How it works", "Next step"],
+    ["/tr/karar-laboratuvari/cbam-hazirlik-testi", "Bu testin yanıtladığı soru", "Nasıl işler", "Sonraki adım"],
+    ["/tr/karar-laboratuvari/cra-hazirlik-testi", "Bu testin yanıtladığı soru", "Nasıl işler", "Sonraki adım"],
+    ["/tr/karar-laboratuvari/eudr-hazirlik-testi", "Bu testin yanıtladığı soru", "Nasıl işler", "Sonraki adım"],
+    ["/tr/karar-laboratuvari/ab-kural-kapsam-tarayicisi", "Bu testin yanıtladığı soru", "Nasıl işler", "Sonraki adım"],
+  ]) {
+    const html = await (await render(path)).text();
+    for (const heading of [answers, works, next]) assert.ok(html.includes(`<h2>${heading}</h2>`), `${path} ${heading}`);
+  }
 });
 
 test("offers an emailed copy and a PDF of the readiness check result", async () => {
@@ -783,7 +801,7 @@ test("lists whitepapers, articles and decision notes in one technical-notes libr
 });
 
 test("publishes the EU regulation calendar with official sources and feeds the homepage timeline from it", async () => {
-  for (const [path, title, source] of [["/en/insights/eu-regulation-calendar", /EU Regulation Calendar \| Ganrich Advisory/, /Official text: Regulation \(EU\) 2023\/956/], ["/tr/icgoruler/ab-mevzuat-takvimi", /AB Mevzuat Takvimi \| Ganrich Advisory/, /Resmî metin: Regulation \(EU\) 2023\/956/]]) {
+  for (const [path, title, source] of [["/en/insights/eu-regulation-calendar", /EU Regulation Calendar \| Ganrich Advisory/, /Official text: Regulation \(EU\) 2023\/956/], ["/tr/icgoruler/ab-mevzuat-takvimi", /AB Yeşil Mutabakat Takvimi: SKDM, EUDR, CRA \| Ganrich/, /Resmî metin: Regulation \(EU\) 2023\/956/]]) {
     const response = await render(path);
     assert.equal(response.status, 200, path);
     const html = await response.text();
@@ -1112,6 +1130,16 @@ test("every published programme report has an editorial cover image on disk", as
   for (const file of ["pdf-insights.tsx", "pdf-insight-cards.tsx"]) assert.match(await readFile(new URL(`../app/${file}`, import.meta.url), "utf8"), /reportCover\(/);
 });
 
+test("the sitemap names the English URL as x-default and the favicon stays under 5 KB", async () => {
+  const { stat } = await import("node:fs/promises");
+  const favicon = await stat(new URL("../public/favicon.png", import.meta.url));
+  assert.ok(favicon.size < 5000, `favicon is ${favicon.size} bytes`);
+  const xml = await (await render("/sitemap.xml")).text();
+  assert.match(xml, /hreflang="x-default" href="https:\/\/ganrichadvisory\.com\/en"\s*\/>/);
+  assert.match(xml, /hreflang="x-default" href="https:\/\/ganrichadvisory\.com\/en\/solutions\/turkiye-ets-readiness"\s*\/>/);
+  assert.doesNotMatch(xml, /hreflang="x-default" href="https:\/\/ganrichadvisory\.com\/tr/);
+});
+
 test("the sitemap lists no noindex utility pages", async () => {
   const sitemap = await (await render("/sitemap.xml")).text();
   for (const path of ["/en/cookie-preferences", "/tr/cerez-tercihleri"]) {
@@ -1132,7 +1160,7 @@ test("link arrows are SVG icons, not the emoji-prone ↗ character", async () =>
 test("AI Decisions page renders in both languages with offers, FAQ and Service schema, and no prices or ratings", async () => {
   const pages = [
     ["/en/expertise/ai-decisions", "AI Decisions: Independent AI Advisory | Ganrich Advisory", "/tr/uzmanlik/yapay-zeka-kararlari", /AI decisions, independent of the vendor who builds them\./, /We do not build or resell AI systems\./, /We take no vendor commissions or referral fees\./],
-    ["/tr/uzmanlik/yapay-zeka-kararlari", "Yapay Zekâ Kararları: Bağımsız Danışmanlık | Ganrich Advisory", "/en/expertise/ai-decisions", /Yapay zekâ kararları, onu kuran tedarikçiden bağımsız\./, /Yapay zekâ sistemi geliştirmiyor veya satmıyoruz\./, /komisyon veya yönlendirme ücreti almıyoruz/],
+    ["/tr/uzmanlik/yapay-zeka-kararlari", "Yapay Zekâ Kararları: Bağımsız Danışmanlık | Ganrich", "/en/expertise/ai-decisions", /Yapay zekâ kararları, onu kuran tedarikçiden bağımsız\./, /Yapay zekâ sistemi geliştirmiyor veya satmıyoruz\./, /komisyon veya yönlendirme ücreti almıyoruz/],
   ];
   const sitemap = await (await render("/sitemap.xml")).text();
   for (const [path, title, pair, hero, noBuild, noCommission] of pages) {
@@ -1314,6 +1342,18 @@ test("Solutions explains the three engagement tiers in both languages without pr
     assert.ok(html.includes('href="#how"'), `${path} subnav link`);
     const text = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ");
     assert.doesNotMatch(text, /€|\$\s?\d|\bUSD\b|\bEUR\b|\bTL\b|₺/, `${path} must not show prices`);
+  }
+});
+
+test("decision notes publish the 22 October 2026 import date in Article schema", async () => {
+  for (const path of [
+    "/en/insights/founder-decision-rights", "/en/insights/transformation-value-review", "/en/insights/entry-model-choice", "/en/insights/ai-pilot-or-process",
+    "/tr/icgoruler/kurucu-karar-haklari", "/tr/icgoruler/donusum-deger-takibi", "/tr/icgoruler/pazara-giris-modeli", "/tr/icgoruler/yapay-zeka-pilotu-ve-surec",
+  ]) {
+    const html = await (await render(path)).text();
+    assert.match(html, /"datePublished":"2026-10-22"/, path);
+    assert.match(html, /"dateModified":"2026-10-22"/, path);
+    assert.match(html, /<time dateTime="2026-10-22">/, path);
   }
 });
 
@@ -2162,6 +2202,37 @@ test("records the KVKK transfer update as privacy notice version 1.5", async () 
   assert.match(tr, /22 Kasım 2026 · Sürüm 1\.5/);
 });
 
+test("solution and calendar pages list related guides, newest revision first, at most four", async () => {
+  const cbam = await (await render("/en/solutions/cbam-data-readiness")).text();
+  const start = cbam.indexOf('class="advisory-section topic-guides"');
+  const block = cbam.slice(start, cbam.indexOf("</section>", start));
+  const list = block.slice(block.indexOf("<h2>"));
+  const links = [...list.matchAll(/href="(\/en\/insights\/[^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(links, [
+    "/en/insights/cbam-downstream-extension-2028-turkish-manufacturers",
+    "/en/insights/cbam-declaration-draft-rules-2027-turkish-suppliers",
+    "/en/insights/uk-cbam-2027-turkish-exporters",
+    "/en/insights/cbam-verifier-turkish-installations-2026",
+  ]);
+  assert.ok(block.indexOf('href="/en/insights/uk-cbam-2027-turkish-exporters"') < block.indexOf("<h2>"), "UK CBAM is a lead-in, not an FAQ");
+  assert.match(cbam, /Last checked 26 October 2026/);
+  const entry = await (await render("/en/expertise/market-entry")).text();
+  const entryStart = entry.indexOf('class="advisory-section topic-guides"');
+  const entryBlock = entry.slice(entryStart, entry.indexOf("</section>", entryStart));
+  assert.ok(entryBlock.indexOf('href="/en/insights/gulf-market-entry-framework-turkish-companies"') < entryBlock.indexOf("<h2>"));
+  const ets = await (await render("/tr/cozumler/turkiye-ets-hazirligi")).text();
+  const etsStart = ets.indexOf('class="advisory-section topic-guides"');
+  const etsList = ets.slice(etsStart).slice(ets.slice(etsStart).indexOf("<h2>"));
+  const allocation = etsList.indexOf("/tr/icgoruler/tr-ets-ucretsiz-tahsisat-kilavuzu-alt-tesis");
+  const market = etsList.indexOf("/tr/icgoruler/tr-ets-piyasasi-iks-hesabi-skdm");
+  assert.ok(allocation > 0 && allocation < market, "TR ETS lists the 10 Dec free-allocation guide before the market guide");
+  assert.ok(ets.slice(etsStart).indexOf("/tr/icgoruler/tr-ets-piyasasi-iks-hesabi-skdm") < ets.slice(etsStart).indexOf("<h2>"), "İKS is the lead-in");
+  const calendar = await (await render("/en/insights/eu-regulation-calendar")).text();
+  assert.match(calendar, /Guides on this topic/);
+  assert.match(calendar, /href="\/en\/insights\/dpp-registry-turkish-exporters-2026"/);
+  assert.doesNotMatch(calendar, /turkiye-ets-free-allocation/, "the EU calendar groups its own regulations");
+});
+
 test("keeps every guide in content/guides as canonical Markdown listed in order.json", async () => {
   const { readdir } = await import("node:fs/promises");
   const { formatGuideMarkdown, parseGuideMarkdown } = await import("../app/guide-markdown.ts");
@@ -2176,6 +2247,12 @@ test("keeps every guide in content/guides as canonical Markdown listed in order.
     }
   }
   assert.throws(() => parseGuideMarkdown("---\npath: a\ntitle: b\ndescription: c\nh1: d\n---\n\nline one\nline two\n"), /a paragraph is one line/);
+  const index = await readFile(new URL("../app/guides-index.ts", import.meta.url), "utf8");
+  for (const slug of dirs) {
+    const meta = JSON.parse(await readFile(new URL(`${slug}/meta.json`, root), "utf8"));
+    const updated = meta.dateModified ?? meta.date;
+    assert.match(index, new RegExp(`"key": "${meta.key}",\\n  "solution": "[^"]+",\\n  "updated": "${updated}",`), `${meta.key} updated ${updated}`);
+  }
 });
 
 test("English homepage carries a quiet teaser card: poster only in server HTML, Turkish home has none", async () => {

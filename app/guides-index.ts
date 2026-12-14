@@ -1,11 +1,12 @@
 import type { Lang } from "./content";
 
 // Light index of the long-form guides for client components (the library). Full text lives in content/guides/ (loaded by guides-content.ts).
-export type GuideIndexEntry = { key: string; solution: string; group?: "strategy"; topic: Record<Lang, string> } & Record<Lang, { h1: string; description: string }>;
+export type GuideIndexEntry = { key: string; updated: string; solution: string; group?: "strategy"; topic: Record<Lang, string> } & Record<Lang, { h1: string; description: string }>;
 export const guideIndex: GuideIndexEntry[] = [
  {
   "key": "guideTrEtsAllocation",
   "solution": "solutionTrEts",
+  "updated": "2026-12-10",
   "topic": {
    "en": "Türkiye ETS",
    "tr": "TR ETS"
@@ -22,6 +23,7 @@ export const guideIndex: GuideIndexEntry[] = [
  {
   "key": "guideDppRegistry",
   "solution": "solutionBattery",
+  "updated": "2026-12-02",
   "topic": {
    "en": "Digital Product Passport",
    "tr": "Dijital Ürün Pasaportu"
@@ -38,6 +40,7 @@ export const guideIndex: GuideIndexEntry[] = [
  {
   "key": "guideCbamDeclaration",
   "solution": "solutionCbam",
+  "updated": "2026-11-25",
   "topic": {
    "en": "CBAM",
    "tr": "SKDM (CBAM)"
@@ -54,6 +57,7 @@ export const guideIndex: GuideIndexEntry[] = [
  {
   "key": "guideSupplierData",
   "solution": "solutionSupplierData",
+  "updated": "2026-11-22",
   "topic": {
    "en": "Supplier data",
    "tr": "Tedarikçi verisi"
@@ -70,6 +74,7 @@ export const guideIndex: GuideIndexEntry[] = [
  {
   "key": "guideCbamDownstream",
   "solution": "solutionCbam",
+  "updated": "2026-12-02",
   "topic": {
    "en": "CBAM",
    "tr": "SKDM (CBAM)"
@@ -86,6 +91,7 @@ export const guideIndex: GuideIndexEntry[] = [
  {
   "key": "guideCbamVerifier",
   "solution": "solutionCbam",
+  "updated": "2026-11-18",
   "topic": {
    "en": "CBAM",
    "tr": "SKDM (CBAM)"
@@ -102,6 +108,7 @@ export const guideIndex: GuideIndexEntry[] = [
  {
   "key": "guideGreenDeal",
   "solution": "solutionCbam",
+  "updated": "2026-11-11",
   "topic": {
    "en": "Green Deal",
    "tr": "Yeşil Mutabakat"
@@ -118,6 +125,7 @@ export const guideIndex: GuideIndexEntry[] = [
  {
   "key": "guideTrEtsMarket",
   "solution": "solutionTrEts",
+  "updated": "2026-11-10",
   "topic": {
    "en": "Türkiye ETS",
    "tr": "TR ETS"
@@ -134,6 +142,7 @@ export const guideIndex: GuideIndexEntry[] = [
  {
   "key": "guideCbamDefaults",
   "solution": "solutionCbam",
+  "updated": "2026-11-09",
   "topic": {
    "en": "CBAM",
    "tr": "SKDM (CBAM)"
@@ -150,6 +159,7 @@ export const guideIndex: GuideIndexEntry[] = [
  {
   "key": "guideUkCbam",
   "solution": "solutionCbam",
+  "updated": "2026-11-23",
   "topic": {
    "en": "UK CBAM",
    "tr": "İngiltere SKDM"
@@ -166,6 +176,7 @@ export const guideIndex: GuideIndexEntry[] = [
  {
   "key": "guideGulfEntry",
   "solution": "serviceMarket",
+  "updated": "2026-11-09",
   "group": "strategy",
   "topic": {
    "en": "Gulf market entry",
@@ -183,6 +194,7 @@ export const guideIndex: GuideIndexEntry[] = [
  {
   "key": "guideCraReporting",
   "solution": "solutionCra",
+  "updated": "2026-11-07",
   "topic": {
    "en": "CRA",
    "tr": "CRA"
@@ -199,6 +211,7 @@ export const guideIndex: GuideIndexEntry[] = [
  {
   "key": "guideCbam2026",
   "solution": "solutionCbam",
+  "updated": "2026-11-13",
   "topic": {
    "en": "CBAM",
    "tr": "SKDM (CBAM)"
@@ -215,6 +228,7 @@ export const guideIndex: GuideIndexEntry[] = [
  {
   "key": "guideCraStandards",
   "solution": "solutionCra",
+  "updated": "2026-11-18",
   "topic": {
    "en": "CRA",
    "tr": "CRA"
@@ -231,6 +245,7 @@ export const guideIndex: GuideIndexEntry[] = [
  {
   "key": "guideEudr2026",
   "solution": "solutionEudr",
+  "updated": "2026-11-02",
   "topic": {
    "en": "EUDR",
    "tr": "EUDR"
@@ -247,6 +262,7 @@ export const guideIndex: GuideIndexEntry[] = [
  {
   "key": "guideSteelDpp",
   "solution": "solutionCbam",
+  "updated": "2026-11-02",
   "topic": {
    "en": "ESPR · Digital Product Passport",
    "tr": "ESPR · Dijital Ürün Pasaportu"

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { cacheKey, isCacheablePage, isCacheableResponse, servePage } from "../worker/edge-cache.ts";
+import { cacheKey, isCacheablePage, isCacheableResponse, servePage, withGuideImageCache } from "../worker/edge-cache.ts";
 
 const page = (path, headers = {}) => new Request(`https://ganrichadvisory.com${path}`, { headers: { accept: "text/html", ...headers } });
 const html = (init = {}) => new Response("<html>ok</html>", { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store, must-revalidate", ...(init.headers ?? {}) }, ...init });
@@ -16,6 +16,17 @@ test("caches only plain public page loads", () => {
   assert.equal(isCacheableResponse(html()), true);
   assert.equal(isCacheableResponse(html({ status: 404 })), false);
   assert.equal(isCacheableResponse(html({ headers: { "set-cookie": "x=1" } })), false);
+});
+
+test("caches guide covers for a week and leaves other responses alone", () => {
+  const image = new Response("img", { status: 200, headers: { "cache-control": "max-age=0, must-revalidate", "content-type": "image/webp" } });
+  const cached = withGuideImageCache("/guides/guideEudr2026-en.webp", image);
+  assert.equal(cached.headers.get("cache-control"), "public, max-age=604800");
+  assert.equal(cached.headers.get("content-type"), "image/webp");
+  const page = withGuideImageCache("/en", html());
+  assert.equal(page.headers.get("cache-control"), "no-store, must-revalidate");
+  const missing = withGuideImageCache("/guides/missing.webp", new Response("no", { status: 404, headers: { "cache-control": "max-age=0" } }));
+  assert.equal(missing.headers.get("cache-control"), "max-age=0");
 });
 
 test("keys the copy by Worker version so a deploy never serves old HTML", () => {
