@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { HSTS_HEADER } from "./app/security-headers";
+import { HSTS_HEADER } from "./app/security-headers.mjs";
 
 const CSP_TRIAL = [
   "default-src 'self'",

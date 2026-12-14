@@ -4,7 +4,7 @@
 // x-default remains /en. The redirect is permanent and still varies on Accept-Language, so it
 // is not stored.
 
-import { HSTS_HEADER } from "../app/security-headers";
+import { HSTS_HEADER } from "../app/security-headers.mjs";
 
 export function preferredLang(acceptLanguage: string | null): "tr" | "en" {
   if (!acceptLanguage) return "en";
