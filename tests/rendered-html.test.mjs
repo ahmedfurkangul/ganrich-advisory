@@ -1114,6 +1114,16 @@ test("every published programme report has an editorial cover image on disk", as
   for (const file of ["pdf-insights.tsx", "pdf-insight-cards.tsx"]) assert.match(await readFile(new URL(`../app/${file}`, import.meta.url), "utf8"), /reportCover\(/);
 });
 
+test("the sitemap names the English URL as x-default and the favicon stays under 5 KB", async () => {
+  const { stat } = await import("node:fs/promises");
+  const favicon = await stat(new URL("../public/favicon.png", import.meta.url));
+  assert.ok(favicon.size < 5000, `favicon is ${favicon.size} bytes`);
+  const xml = await (await render("/sitemap.xml")).text();
+  assert.match(xml, /hreflang="x-default" href="https:\/\/ganrichadvisory\.com\/en"\s*\/>/);
+  assert.match(xml, /hreflang="x-default" href="https:\/\/ganrichadvisory\.com\/en\/solutions\/turkiye-ets-readiness"\s*\/>/);
+  assert.doesNotMatch(xml, /hreflang="x-default" href="https:\/\/ganrichadvisory\.com\/tr/);
+});
+
 test("the sitemap lists no noindex utility pages", async () => {
   const sitemap = await (await render("/sitemap.xml")).text();
   for (const path of ["/en/cookie-preferences", "/tr/cerez-tercihleri"]) {

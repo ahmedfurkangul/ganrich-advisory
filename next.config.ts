@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { HSTS_HEADER } from "./app/security-headers";
 
 const CSP_TRIAL = [
   "default-src 'self'",
@@ -27,7 +28,7 @@ const nextConfig: NextConfig = {
       { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
       // HTTPS only for a year. Subdomains are left out on purpose: the studio
       // and mail records live there and are managed separately.
-      { key: "Strict-Transport-Security", value: "max-age=31536000" },
+      { key: "Strict-Transport-Security", value: HSTS_HEADER },
       // Only this site may frame its pages; the PDF reader embeds our own
       // document route, so 'self' rather than 'none'.
       { key: "X-Frame-Options", value: "SAMEORIGIN" },
@@ -40,6 +41,7 @@ const nextConfig: NextConfig = {
     ];
     return [
       { source: "/:path*", headers: baseline },
+      { source: "/guides/:file(.*\\.webp)", headers: [{ key: "Cache-Control", value: "public, max-age=604800" }] },
       { source: "/api/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
     ];
   },

@@ -41,6 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         languages: {
           en: absoluteUrl(lang === "en" ? path : `/${other}${otherRoute ? `/${otherRoute}` : ""}`),
           tr: absoluteUrl(lang === "tr" ? path : `/${other}${otherRoute ? `/${otherRoute}` : ""}`),
+          "x-default": absoluteUrl(lang === "en" ? path : `/${other}${otherRoute ? `/${otherRoute}` : ""}`),
         },
       },
     };

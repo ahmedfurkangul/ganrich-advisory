@@ -10,6 +10,17 @@
 // no-store header, so a visitor never keeps a stale copy.
 
 export const EDGE_TTL = 300;
+export const GUIDE_IMAGE_MAX_AGE = 604800;
+
+const GUIDE_WEBP = /^\/guides\/[^/]+\.webp$/i;
+
+// Guide covers change only when a new image is deployed. A week in the browser is enough.
+export function withGuideImageCache(pathname: string, response: Response): Response {
+  if (!GUIDE_WEBP.test(pathname) || response.status !== 200) return response;
+  const headers = new Headers(response.headers);
+  headers.set("cache-control", `public, max-age=${GUIDE_IMAGE_MAX_AGE}`);
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
 
 const PRIVATE_PATH = /^\/(api\/|_vinext\/|(en\/insights\/pdf-studio|tr\/icgoruler\/pdf-studyosu)(\/|$)|(en\/insights\/report|tr\/icgoruler\/rapor)\/)/;
 
