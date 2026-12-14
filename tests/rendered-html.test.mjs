@@ -264,6 +264,8 @@ test("makes insight search functional and governs dynamic PDF report discovery",
   assert.match(reportSource, /export async function pdfReportMetadata/);
   assert.match(reportSource, /robots: published \?/);
   assert.match(reportSource, /"@type": "Report"/);
+  assert.match(reportSource, /const cover = reportCover\(insight\.slug\)/);
+  assert.match(reportSource, /image: absoluteUrl\(cover\)/);
   assert.match(reportSource, /"@type": "BreadcrumbList"/);
   assert.match(reportSource, /insight\.gatingModel !== "private"/);
   assert.match(englishRoute, /pdfReportMetadata\("en", slug\)/);
@@ -1314,6 +1316,18 @@ test("Solutions explains the three engagement tiers in both languages without pr
     assert.ok(html.includes('href="#how"'), `${path} subnav link`);
     const text = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ");
     assert.doesNotMatch(text, /€|\$\s?\d|\bUSD\b|\bEUR\b|\bTL\b|₺/, `${path} must not show prices`);
+  }
+});
+
+test("decision notes publish the 22 October 2026 import date in Article schema", async () => {
+  for (const path of [
+    "/en/insights/founder-decision-rights", "/en/insights/transformation-value-review", "/en/insights/entry-model-choice", "/en/insights/ai-pilot-or-process",
+    "/tr/icgoruler/kurucu-karar-haklari", "/tr/icgoruler/donusum-deger-takibi", "/tr/icgoruler/pazara-giris-modeli", "/tr/icgoruler/yapay-zeka-pilotu-ve-surec",
+  ]) {
+    const html = await (await render(path)).text();
+    assert.match(html, /"datePublished":"2026-10-22"/, path);
+    assert.match(html, /"dateModified":"2026-10-22"/, path);
+    assert.match(html, /<time dateTime="2026-10-22">/, path);
   }
 });
 

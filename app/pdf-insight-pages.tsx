@@ -9,6 +9,7 @@ import { absoluteUrl, metaDescription, SITE_NAME, SITE_ORIGIN } from "./site-con
 import { reportSeo, reportSocialCards } from "./report-seo";
 import { allSolutions, reportTranslation, retiredSolutions } from "./solutions-content";
 import { guideIndex } from "./guides-index";
+import { reportCover } from "./report-covers";
 
 const readinessChecks: Record<string, string> = { solutionCbam: "cbamCheck", solutionCra: "craCheck", solutionEudr: "eudrCheck" };
 
@@ -85,6 +86,7 @@ export async function PdfReportRoute({ lang, slug }: { lang: Lang; slug: string 
   }
   const path = lang === "en" ? `/en/insights/report/${insight.slug}` : `/tr/icgoruler/rapor/${insight.slug}`;
   const currentUrl = absoluteUrl(path);
+  const cover = reportCover(insight.slug);
   const organizationId = absoluteUrl("/#organization");
   const graph = {
     "@context": "https://schema.org",
@@ -95,6 +97,7 @@ export async function PdfReportRoute({ lang, slug }: { lang: Lang; slug: string 
         headline: insight.title,
         description: insight.shortSummary || insight.executiveThesis,
         inLanguage: lang === "en" ? "en-GB" : "tr-TR",
+        ...(cover ? { image: absoluteUrl(cover) } : {}),
         ...(insight.publicationDate ? { datePublished: insight.publicationDate } : {}),
         ...(insight.updatedAt ? { dateModified: insight.updatedAt } : {}),
         ...(insight.author
