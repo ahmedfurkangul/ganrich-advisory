@@ -12,7 +12,7 @@ const redirected = new Set(["serviceAI", "expertise", "markets", "privateBriefin
 redirected.add("studio");
 // Cookie preferences is a noindex utility page; listing it in the sitemap sends Google a contradictory signal.
 redirected.add("cookiePreferences");
-// Retired programmes (308) and the generic decision tools (noindex since 22 Nov 2026).
+// Retired programmes (410 Gone since 14 Dec 2026) and the generic decision tools (noindex since 22 Nov 2026).
 for (const key of Object.keys(retiredSolutions)) redirected.add(key);
 for (const key of NOINDEX_TOOLS) redirected.add(key);
 
