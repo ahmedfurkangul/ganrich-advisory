@@ -8,7 +8,7 @@ import type { Lang } from "./content";
 export type BuyerQuestion = {
   id: string;
   more: string; // route key of the hub or guide to read next
-  sources: [string, string][]; // [label, url]
+  sources: [label: string, url: string, trLabel?: string][]; // English label, URL, optional Turkish label
   en: { q: string; a: string; prepare: string };
   tr: { q: string; a: string; prepare: string };
 };
@@ -19,7 +19,7 @@ const CBAM = "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:020
 const EUDR = "https://eur-lex.europa.eu/eli/reg/2023/1115/oj";
 const EUDR_2102 = "https://eur-lex.europa.eu/eli/reg_del/2026/2102/oj";
 const CRA = "https://eur-lex.europa.eu/eli/reg/2024/2847/oj";
-const CRA_GUIDANCE = "https://ec.europa.eu/newsroom/dae/redirection/document/131456";
+const CRA_GUIDANCE = "https://eur-lex.europa.eu/eli/C/2026/6013/oj";
 const TRETS_REG = "https://www.resmigazete.gov.tr/eskiler/2026/08/20260827-7.htm";
 const TRETS_PLAN = "https://www.iklim.gov.tr/tr-ets-pilot-uygulama-donemi-izleme-metodolojisi-planlarinin-sunulma-suresinin-uzatilmasi-hakkinda-duyuru-1046";
 
@@ -178,7 +178,7 @@ export const buyerQuestionGroups: BuyerQuestionGroup[] = [
       tr: { q: "Uyumlaştırılmış standart olmadan öz değerlendirme yapabilir miyiz?",
         a: "Varsayılan ürünlerde evet: modül A ile, kullandığınız çözümleri anlatan bir teknik dosyayla. I. sınıf önemli ürünlerde standart, ortak spesifikasyon veya sertifikasyon olmadan olmaz; aksi halde onaylanmış kuruluş gerekir.",
         prepare: "Ürünün tüzükteki sınıfı ve teknik dosyanın taslak yapısı." } },
-    { id: "cra-component", more: "hubCra", sources: [["Commission CRA guidance, paragraph 218", CRA_GUIDANCE]],
+    { id: "cra-component", more: "hubCra", sources: [["Commission CRA guidance (OJ C/2026/6013), paragraph 218", CRA_GUIDANCE, "Komisyon CRA rehberi, 218. paragraf"]],
       en: { q: "Is a vulnerability in a third-party component automatically reportable?",
         a: "No. The Commission's non-binding guidance says manufacturers report actively exploited vulnerabilities in their own product. If the component vulnerability cannot be, or has not been, exploited in your product, it is not subject to mandatory reporting.",
         prepare: "A software bill of materials and a record of why each component vulnerability does or does not affect your product." },
