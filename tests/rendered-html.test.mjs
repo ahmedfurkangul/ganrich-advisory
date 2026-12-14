@@ -26,7 +26,7 @@ test("server-renders the English consultancy experience", async () => {
   const html = await response.text();
   assert.match(html, /<title>CBAM, CRA &amp; EU Readiness for Turkish Industry \| Ganrich<\/title>/i);
   assert.match(html, /Your EU buyer is asking\. Decide what to give, when and at what cost\./);
-  assert.match(html, /Turkish exporters facing EU buyer requirements/);
+  assert.match(html, /other EU buyer rules: what to do, when and at what cost/);
   assert.match(html, /CBAM definitive regime/);
   assert.match(html, /Request a first review/);
   assert.match(html, /hrefLang="tr"/);
@@ -726,9 +726,9 @@ test("keeps the header to the menu, language switch and one call to action", asy
 
 test("tells one positioning story in the footer, About page and structured data", async () => {
   const [about, home, aboutTr] = await Promise.all(["/en/about", "/en", "/tr/hakkimizda"].map(path => render(path).then(response => response.text())));
-  assert.match(about, /Independent decision partner for Turkish exporters facing EU buyer requirements\./);
+  assert.match(about, /other EU buyer rules: what to do, when and at what cost\./);
   assert.match(about, /independent decision partner for Turkish manufacturers and exporters facing EU buyer requirements/);
-  assert.match(home, /Independent decision partner for Turkish exporters facing EU buyer requirements/);
+  assert.match(home, /other EU buyer rules: what to do, when and at what cost/);
   assert.match(aboutTr, /AB alıcı talepleriyle karşılaşan Türk ihracatçılar için bağımsız karar ortağı\./);
   for (const page of [about, home, aboutTr]) assert.doesNotMatch(page, /Middle East and North Africa|regional fluency|bölgesel derinlik/);
 });
@@ -783,7 +783,7 @@ test("lists whitepapers, articles and decision notes in one technical-notes libr
 });
 
 test("publishes the EU regulation calendar with official sources and feeds the homepage timeline from it", async () => {
-  for (const [path, title, source] of [["/en/insights/eu-regulation-calendar", /EU Regulation Calendar \| Ganrich Advisory/, /Official text: Regulation \(EU\) 2023\/956/], ["/tr/icgoruler/ab-mevzuat-takvimi", /AB Mevzuat Takvimi \| Ganrich Advisory/, /Resmî metin: Regulation \(EU\) 2023\/956/]]) {
+  for (const [path, title, source] of [["/en/insights/eu-regulation-calendar", /EU Regulation Calendar \| Ganrich Advisory/, /Official text: Regulation \(EU\) 2023\/956/], ["/tr/icgoruler/ab-mevzuat-takvimi", /AB Yeşil Mutabakat Takvimi: SKDM, EUDR, CRA \| Ganrich/, /Resmî metin: Regulation \(EU\) 2023\/956/]]) {
     const response = await render(path);
     assert.equal(response.status, 200, path);
     const html = await response.text();
@@ -1132,7 +1132,7 @@ test("link arrows are SVG icons, not the emoji-prone ↗ character", async () =>
 test("AI Decisions page renders in both languages with offers, FAQ and Service schema, and no prices or ratings", async () => {
   const pages = [
     ["/en/expertise/ai-decisions", "AI Decisions: Independent AI Advisory | Ganrich Advisory", "/tr/uzmanlik/yapay-zeka-kararlari", /AI decisions, independent of the vendor who builds them\./, /We do not build or resell AI systems\./, /We take no vendor commissions or referral fees\./],
-    ["/tr/uzmanlik/yapay-zeka-kararlari", "Yapay Zekâ Kararları: Bağımsız Danışmanlık | Ganrich Advisory", "/en/expertise/ai-decisions", /Yapay zekâ kararları, onu kuran tedarikçiden bağımsız\./, /Yapay zekâ sistemi geliştirmiyor veya satmıyoruz\./, /komisyon veya yönlendirme ücreti almıyoruz/],
+    ["/tr/uzmanlik/yapay-zeka-kararlari", "Yapay Zekâ Kararları: Bağımsız Danışmanlık | Ganrich", "/en/expertise/ai-decisions", /Yapay zekâ kararları, onu kuran tedarikçiden bağımsız\./, /Yapay zekâ sistemi geliştirmiyor veya satmıyoruz\./, /komisyon veya yönlendirme ücreti almıyoruz/],
   ];
   const sitemap = await (await render("/sitemap.xml")).text();
   for (const [path, title, pair, hero, noBuild, noCommission] of pages) {

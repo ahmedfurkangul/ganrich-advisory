@@ -22,7 +22,7 @@ const copy = {
   },
   tr: {
     label: 'AB mevzuat takvimi',
-    title: 'AB alıcılarınızın çalıştığı kural tarihleri.',
+    title: 'AB Yeşil Mutabakat ve dijital kurallar: alıcınızın çalıştığı tarihler',
     intro: 'SKDM, EUDR ve ESPR gibi AB Yeşil Mutabakat düzenlemeleri ile siber güvenlik ve ürün kurallarının Türk üretici ve ihracatçıların AB’ye sattığı ürünlere uygulanmaya başladığı tarihler; her biri resmî metnin bağlantısıyla. Alıcınız veriyi bu tarihten çok önce isteyebilir.',
     checked: 'Tarihler resmî metinlerle en son şu tarihte karşılaştırıldı:',
     disclaimer: 'Bu takvim planlama için bir özettir, hukuki görüş değildir. Kapsam, istisnalar ve sonraki değişiklikler resmî metindedir.',
@@ -60,6 +60,7 @@ export function RegulationCalendarPage({ lang }: { lang: Lang }) {
     <EditorialHero label={c.label} title={c.title} intro={c.intro}/>
     <section className="advisory-section regulation-calendar">
       <p className="calendar-checked">{c.checked} <time dateTime={CALENDAR_CHECKED.date}>{CALENDAR_CHECKED[lang]}</time>. {c.disclaimer}</p>
+      {lang === 'tr' && <h2>AB Yeşil Mutabakat düzenlemeleri: uygulama tarihleri</h2>}
       {upcoming.length > 0 && <><h2>{c.upcoming}</h2><ol>{upcoming.map(r => <RuleItem key={r.id} lang={lang} r={r}/>)}</ol></>}
       {inForce.length > 0 && <><h2>{c.inForce}</h2><ol>{inForce.map(r => <RuleItem key={r.id} lang={lang} r={r}/>)}</ol></>}
     </section>
