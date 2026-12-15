@@ -4,6 +4,23 @@ import type { Lang } from "./content";
 export type GuideIndexEntry = { key: string; updated: string; solution: string; group?: "strategy"; topic: Record<Lang, string> } & Record<Lang, { h1: string; description: string }>;
 export const guideIndex: GuideIndexEntry[] = [
  {
+  "key": "guideMachinery2027",
+  "solution": "solutionMachinery",
+  "updated": "2026-12-16",
+  "topic": {
+   "en": "Machinery Regulation",
+   "tr": "Makine Tüzüğü"
+  },
+  "en": {
+   "h1": "Machinery Regulation 2027: what Turkish machinery makers should check before 20 January",
+   "description": "The EU Machinery Regulation and Türkiye's new machinery safety rules apply from 20 January 2027. Standards status, notified bodies and what to fix before then."
+  },
+  "tr": {
+   "h1": "Makine Emniyeti Yönetmeliği 2027: Türk makine imalatçısı 20 Ocak'tan önce neyi kontrol etmeli?",
+   "description": "AB Makine Tüzüğü ve yeni Makine Emniyeti Yönetmeliği 20 Ocak 2027'de uygulanıyor. Standart listesi, onaylanmış kuruluş ve teknik dosyada kalan işler neler?"
+  }
+ },
+ {
   "key": "guideTrEtsAllocation",
   "solution": "solutionTrEts",
   "updated": "2026-12-10",

@@ -1578,7 +1578,7 @@ test("publishes every guide in both feeds and llms files, and dates only editori
   for (const article of phaseTwoInsightArticles.en) add(`/en/insights/${article.slug}`, article.date);
   for (const article of phaseTwoInsightArticles.tr) add(`/tr/icgoruler/${article.slug}`, article.date);
   // Only guides and legacy articles carry an editorial date; every other page omits lastmod.
-  assert.equal(expected.size, 44);
+  assert.equal(expected.size, 46);
 
   const [enFeed, trFeed, llms, llmsFull, sitemap, greenDeal, cbamGuide, craGuide, home, solution] = await Promise.all([
     render("/en/feed.xml").then(response => response.text()),
@@ -1598,7 +1598,7 @@ test("publishes every guide in both feeds and llms files, and dates only editori
   const reportLinks = (items) => items.filter(item => /<link>[^<]*\/(?:insights\/report|icgoruler\/rapor)\//.test(item)).length;
   assert.equal(enItems.length, notes.en.length + phaseTwoInsightArticles.en.length + guides.length + reportLinks(enItems));
   assert.equal(trItems.length, notes.tr.length + phaseTwoInsightArticles.tr.length + guides.length + reportLinks(trItems));
-  assert.equal(guides.length, 16);
+  assert.equal(guides.length, 17);
 
   const guideNewest = guides.reduce((max, guide) => guideLastmod(guide) > max ? guideLastmod(guide) : max, "0000-00-00");
   const articleNewest = phaseTwoInsightArticles.en.reduce((max, article) => article.date > max ? article.date : max, "0000-00-00");
@@ -1630,7 +1630,7 @@ test("publishes every guide in both feeds and llms files, and dates only editori
   }
 
   const blocks = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(match => match[1]);
-  assert.equal(blocks.length, 150); // +2 TR ETS free-allocation guide (10 Dec 2026); +2 DPP Registry guide (2 Dec 2026); +2 CBAM declaration guide (25 Nov 2026); +2 supplier data hub, +2 accessibility statement, +2 supplier data guide, +2 rule terms page, +2 PPWR hub, +2 buyer question bank, +2 TR ETS hub, +2 CRA hub, +2 CBAM hub, +2 EUDR hub (22 Nov 2026); 146 until 5 programmes were retired and 6 generic tools set to noindex (22 Nov 2026)
+  assert.equal(blocks.length, 152); // +2 Machinery Regulation guide (16 Dec 2026); +2 TR ETS free-allocation guide (10 Dec 2026); +2 DPP Registry guide (2 Dec 2026); +2 CBAM declaration guide (25 Nov 2026); +2 supplier data hub, +2 accessibility statement, +2 supplier data guide, +2 rule terms page, +2 PPWR hub, +2 buyer question bank, +2 TR ETS hub, +2 CRA hub, +2 CBAM hub, +2 EUDR hub (22 Nov 2026); 146 until 5 programmes were retired and 6 generic tools set to noindex (22 Nov 2026)
   const seen = new Set();
   for (const block of blocks) {
     const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1];
@@ -1648,7 +1648,7 @@ test("publishes every guide in both feeds and llms files, and dates only editori
     assert.equal(value, expected.get(path), `${path} lastmod`);
   }
   for (const path of expected.keys()) assert.ok(seen.has(path), `${path} missing from sitemap`);
-  assert.equal(blocks.filter(block => block.includes("<lastmod>")).length, 44);
+  assert.equal(blocks.filter(block => block.includes("<lastmod>")).length, 46);
   for (const path of ["/en", "/tr", "/en/solutions", "/en/solutions/cbam-data-readiness", "/en/decision-lab", "/en/insights"]) {
     const block = blocks.find(item => item.includes(`https://ganrichadvisory.com${path}</loc>`));
     assert.ok(block, `${path} in sitemap`);
@@ -2231,6 +2231,78 @@ test("solution and calendar pages list related guides, newest revision first, at
   assert.match(calendar, /Guides on this topic/);
   assert.match(calendar, /href="\/en\/insights\/dpp-registry-turkish-exporters-2026"/);
   assert.doesNotMatch(calendar, /turkiye-ets-free-allocation/, "the EU calendar groups its own regulations");
+});
+
+test("publishes the Machinery Regulation 2027 guide in both languages with FAQ markup, sitemap entries and library cards", async () => {
+  const pages = [
+    ["/en/insights/machinery-regulation-2027-turkish-manufacturers", "Machinery Regulation 2027: What Turkish Makers Should Check", "The EU Machinery Regulation and Türkiye's new machinery safety rules apply from 20 January 2027. Standards status, notified bodies and what to fix before then.", "/tr/icgoruler/makine-emniyeti-yonetmeligi-2027-imalatci", "Machinery Regulation 2027: what Turkish machinery makers should check before 20 January", /href="\/en\/insights\/cra-compliance-without-harmonised-standards"/, /Status: current as of 16 December 2026/, /Ganrich Advisory is not a law firm\./, /See which machines can ship after 20 January\./, 59, 159],
+    ["/tr/icgoruler/makine-emniyeti-yonetmeligi-2027-imalatci", "Makine Emniyeti Yönetmeliği 2027: İmalatçı Neye Bakmalı?", "AB Makine Tüzüğü ve yeni Makine Emniyeti Yönetmeliği 20 Ocak 2027'de uygulanıyor. Standart listesi, onaylanmış kuruluş ve teknik dosyada kalan işler neler?", "/en/insights/machinery-regulation-2027-turkish-manufacturers", "Makine Emniyeti Yönetmeliği 2027: Türk makine imalatçısı 20 Ocak'tan önce neyi kontrol etmeli?", /href="\/tr\/icgoruler\/cra-uyumu-standart-yokken-turk-uretici"/, /Durum: 16 Aralık 2026 itibarıyla güncel/, /Ganrich Advisory bir hukuk bürosu değildir\./, /20 Ocak'tan sonra hangi makinelerin sevk edilebileceğini görün\./, 56, 155],
+  ];
+  const [sitemap, enFeed, trFeed, llms] = await Promise.all([
+    render("/sitemap.xml").then(response => response.text()),
+    render("/en/feed.xml").then(response => response.text()),
+    render("/tr/feed.xml").then(response => response.text()),
+    render("/llms.txt").then(response => response.text()),
+  ]);
+  const shown = (html) => html.replace(/&#x27;|&apos;|&#39;/g, "'");
+  const internal = new Set();
+  for (const [path, title, description, pair, h1, link, statusLine, disclaimer, nextStep, titleLength, descriptionLength] of pages) {
+    const response = await render(path);
+    assert.equal(response.status, 200, path);
+    const html = await response.text();
+    const text = shown(html);
+    assert.equal(html.match(/<title>([^<]*)<\/title>/)?.[1], title, `${path} title`);
+    assert.equal([...title].length, titleLength, `${path} title length`);
+    assert.ok(text.includes(`<meta name="description" content="${description}"`), `${path} description`);
+    assert.equal([...description].length, descriptionLength, `${path} description length`);
+    assert.ok(text.includes(`<h1>${h1}</h1>`), `${path} h1`);
+    assert.ok(html.includes(`href="https://ganrichadvisory.com${pair}"`), `${path} hreflang pair`);
+    assert.match(html, /hrefLang="x-default" href="https:\/\/ganrichadvisory\.com\/en\/insights\/machinery-regulation-2027-turkish-manufacturers"/);
+    assert.match(html, /"@type":"Article"/);
+    assert.match(html, /"datePublished":"2026-12-16"/);
+    assert.match(html, /"dateModified":"2026-12-16"/);
+    assert.match(html, /"@type":"FAQPage"/);
+    assert.match(html, /property="og:image"[^>]*\/og\/(en|tr)\/guideMachinery2027\.png/);
+    assert.match(html, /name="twitter:image"[^>]*\/og\/(en|tr)\/guideMachinery2027\.png/);
+    assert.match(html, /\/guides\/guideMachinery2027-(en|tr)\.webp/);
+    assert.match(html, link, `${path} internal link`);
+    assert.match(text, statusLine, `${path} status line`);
+    assert.match(text, disclaimer, `${path} disclaimer`);
+    assert.match(text, nextStep, `${path} next step`);
+    assert.match(text, /15 (December|Aralık) 2026/, `${path} checked date`);
+    assert.match(html, /href="https:\/\/eur-lex\.europa\.eu\/eli\/reg\/2023\/1230\/oj"/, `${path} links 2023/1230`);
+    assert.match(html, /href="https:\/\/eur-lex\.europa\.eu\/legal-content\/EN\/TXT\/PDF\/\?uri=CELEX:32023R1230R%2801%29"/, `${path} links the corrigendum`);
+    assert.match(html, /href="https:\/\/webgate\.ec\.europa\.eu\/single-market-compliance-space\/#\/notified-bodies"/, `${path} links NANDO`);
+    assert.match(html, /class="guide-sources"/, `${path} sources list`);
+    assert.match(html, /<table>/, `${path} checklist table`);
+    const block = sitemap.split("<url>").find(part => part.includes(`https://ganrichadvisory.com${path}</loc>`));
+    assert.ok(block, `${path} in sitemap`);
+    assert.equal(block.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1], "2026-12-16", `${path} lastmod`);
+    const feed = path.startsWith("/en/") ? enFeed : trFeed;
+    assert.ok(feed.includes(`<link>https://ganrichadvisory.com${path}</link>`), `${path} in feed`);
+    assert.ok(feed.includes(`<title>${escapeFeedXml(title)}</title>`), `${path} feed title`);
+    assert.ok(llms.includes(`https://ganrichadvisory.com${path}`), `${path} in llms.txt`);
+    const article = html.slice(html.indexOf("<article"), html.indexOf("</article>"));
+    for (const match of article.matchAll(/href="(\/(?:en|tr)\/[^"#?]+)"/g)) internal.add(match[1]);
+  }
+  for (const link of [
+    "/en/insights/cra-compliance-without-harmonised-standards",
+    "/en/decision-lab/eu-rule-scope-scanner",
+    "/en/insights/cra",
+    "/en/solutions/machinery-regulation-transition",
+    "/en/insights/eu-regulation-calendar",
+    "/tr/icgoruler/cra-uyumu-standart-yokken-turk-uretici",
+    "/tr/karar-laboratuvari/ab-kural-kapsam-tarayicisi",
+    "/tr/icgoruler/cra",
+    "/tr/cozumler/makine-tuzugune-gecis",
+    "/tr/icgoruler/ab-mevzuat-takvimi",
+  ]) assert.ok(internal.has(link), `article links ${link}`);
+  for (const link of internal) assert.equal((await render(link)).status, 200, `internal link ${link}`);
+  assert.match(await (await render("/en/solutions/machinery-regulation-transition")).text(), /href="\/en\/insights\/machinery-regulation-2027-turkish-manufacturers"/);
+  assert.match(await (await render("/tr/cozumler/makine-tuzugune-gecis")).text(), /href="\/tr\/icgoruler\/makine-emniyeti-yonetmeligi-2027-imalatci"/);
+  assert.match(await (await render("/en/insights/eu-regulation-calendar")).text(), /href="\/en\/insights\/machinery-regulation-2027-turkish-manufacturers"/);
+  assert.match(shown(await (await render("/en/insights")).text()), /Machinery Regulation 2027: what Turkish machinery makers should check before 20 January/);
+  assert.match(shown(await (await render("/tr/icgoruler")).text()), /Makine Emniyeti Yönetmeliği 2027: Türk makine imalatçısı 20 Ocak'tan önce neyi kontrol etmeli\?/);
 });
 
 test("keeps every guide in content/guides as canonical Markdown listed in order.json", async () => {
