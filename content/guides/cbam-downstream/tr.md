@@ -164,7 +164,7 @@ Tüm kaynaklara 2 Aralık 2026'da erişildi, aksi belirtilmedikçe.
 :::
 
 :::sources 15 Aralık 2026'da erişilen kaynaklar
-- Avrupa Parlamentosu, Yasama Gözlemevi, usul 2025/0419(COD): https://oeil.secure.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)
+- Avrupa Parlamentosu, Yasama Gözlemevi, usul 2025/0419(COD): [oeil.secure.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)](<https://oeil.secure.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)>)
 - AB Konseyi, belge 16646/26 (Coreper yazısı GEDA/A/(2026)014933 eki, 9 Aralık 2026; "LIMITE", sınırlı dağıtımlı, kabul edilmemiş çalışma metni; usul dosyasında listelenmiştir).
 - Avrupa Parlamentosu, basın bülteni, 1 Aralık 2026 ("Deal to extend CBAM to downstream goods…"): https://europarl.europa.eu/news/en/press-room/20261125IPR49090/
 - Makina İmalatçıları Birliği (MİB), "AB, sınırda karbon düzenlemesi kapsamına 400'ü aşkın kalemi almayı görüşüyor", 13 Aralık 2026 (sektör kaynağı, ikincil): https://mib.org.tr/ab-sinirda-karbon-duzenlemesi-kapsamina-400u-askin-kalemi-almayi-gorusuyor/

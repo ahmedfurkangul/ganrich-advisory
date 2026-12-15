@@ -1465,6 +1465,8 @@ test("publishes the CBAM downstream 2028 guide in both languages with FAQ markup
     }
     assert.doesNotMatch(html, /16646[^"<]{0,120}\.pdf|ST-16646|document\/ST-16646/);
     assert.match(html, /2025\/0419\(COD\)/);
+    assert.match(html, /href="https:\/\/oeil\.secure\.europarl\.europa\.eu\/oeil\/en\/procedure-file\?reference=2025\/0419\(COD\)"/, `${path} OEIL href includes (COD)`);
+    assert.doesNotMatch(html, /href="https:\/\/oeil\.secure\.europarl\.europa\.eu[^"]*\(COD"/, `${path} OEIL href is not cut before )`);
     const block = sitemap.split("<url>").find(part => part.includes(`https://ganrichadvisory.com${path}</loc>`));
     assert.ok(block, `${path} in sitemap`);
     assert.equal(block.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1], "2026-12-15", `${path} lastmod`);
