@@ -164,7 +164,7 @@ All sources accessed on 2 December 2026 unless stated otherwise.
 :::
 
 :::sources Sources accessed 15 December 2026
-- European Parliament, Legislative Observatory, procedure 2025/0419(COD): https://oeil.secure.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)
+- European Parliament, Legislative Observatory, procedure 2025/0419(COD): [oeil.secure.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)](<https://oeil.secure.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)>)
 - Council of the EU, doc. 16646/26, annex to the Coreper letter GEDA/A/(2026)014933 of 9 December 2026 (restricted, "LIMITE", unadopted working text; as listed in the procedure file).
 - European Parliament, press release, 1 December 2026 ("Deal to extend CBAM to downstream goods…"): https://europarl.europa.eu/news/en/press-room/20261125IPR49090/
 - Makina İmalatçıları Birliği (MİB), "AB, sınırda karbon düzenlemesi kapsamına 400'ü aşkın kalemi almayı görüşüyor", 13 December 2026 (sector source, secondary): https://mib.org.tr/ab-sinirda-karbon-duzenlemesi-kapsamina-400u-askin-kalemi-almayi-gorusuyor/
