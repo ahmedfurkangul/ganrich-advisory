@@ -91,7 +91,7 @@ export function GuidePage({ lang, kind }: { lang: Lang; kind: string }) {
       {t.blocks.map((b, i) => <Fragment key={i}>{i === checkAt && <CheckStarter lang={lang} solution={g.solution}/>}{i === nextAt && <NextStep lang={lang} guide={g.key}/>}<Block b={b}/></Fragment>)}
       {nextAt === t.blocks.length && <NextStep lang={lang} guide={g.key}/>}
       <GuideCopy lang={lang} guide={g.key} hasPdf={Boolean(solutionPaperPath(lang, g.solution))}/>
-      <p className="note-status">{en ? `Dates and sources last checked ${g.checked.en}. General information, not legal advice.` : `Tarihler ve kaynaklar en son ${g.checked.tr} tarihinde kontrol edildi. Genel bilgidir, hukuki görüş değildir.`}</p>
+      <p className="note-status">{g.statusLine?.[lang] ?? (en ? `Dates and sources last checked ${g.checked.en}. General information, not legal advice.` : `Tarihler ve kaynaklar en son ${g.checked.tr} tarihinde kontrol edildi. Genel bilgidir, hukuki görüş değildir.`)}</p>
       <p className="notes-links">{hubBySolution[g.solution] && <><a className="text-link" href={url(lang, hubBySolution[g.solution])}>{hubLabel[lang]} <Arrow/></a> </>}<a className="text-link" href={url(lang, g.solution)}>{en ? "The related programme" : "İlgili program"} <Arrow/></a> <a className="text-link" href={url(lang, "insights")}>← {en ? "All insights" : "Tüm içgörüler"}</a></p>
     </article>
     <Conversation lang={lang}/>

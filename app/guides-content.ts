@@ -9,7 +9,7 @@ export type { GuideBlock };
 // content/guides/<slug>/: meta.json (dates, image, topic) plus en.md and tr.md. The Markdown format is described in
 // app/guide-markdown.ts; inline links use [text](/path) and emphasis uses *text*, rendered by app/guides.tsx.
 export type GuideText = { path: string; title: string; description: string; h1: string; blocks: GuideBlock[] };
-type GuideMeta = { key: string; solution: string; date: string; dateModified?: string; checked: Record<Lang, string>; image: string; readingTime: Record<Lang, string>; topic: Record<Lang, string> };
+type GuideMeta = { key: string; solution: string; date: string; dateModified?: string; checked: Record<Lang, string>; statusLine?: Record<Lang, string>; image: string; readingTime: Record<Lang, string>; topic: Record<Lang, string> };
 export type Guide = GuideMeta & Record<Lang, GuideText>;
 
 // Display order (newest first) lives in content/guides/order.json; add a new guide's folder name there.

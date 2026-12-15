@@ -74,18 +74,18 @@ export const guideIndex: GuideIndexEntry[] = [
  {
   "key": "guideCbamDownstream",
   "solution": "solutionCbam",
-  "updated": "2026-12-02",
+  "updated": "2026-12-15",
   "topic": {
    "en": "CBAM",
    "tr": "SKDM (CBAM)"
   },
   "en": {
    "h1": "CBAM's 2028 extension to downstream goods after the provisional deal: what Turkish makers of machinery, parts and appliances should prepare",
-   "description": "The EU's 1 December provisional deal extends CBAM to 417 downstream goods from 2028. The CN list is not yet published: what Turkish makers should prepare."
+   "description": "The EU's 1 December provisional deal extends CBAM to 417 downstream goods from 2028. The final CN list awaits adoption: what Turkish makers should prepare."
   },
   "tr": {
    "h1": "SKDM'nin 2028'de aşağı akış ürünlere genişlemesi: geçici uzlaşmadan sonra makine, parça ve beyaz eşya üreticisi neyi hazırlamalı?",
-   "description": "1 Aralık geçici siyasi uzlaşması: SKDM, 1 Ocak 2028'den itibaren 417 ürüne genişliyor. KN listesi henüz yayımlanmadı; makine ve parça üreticisi ne yapmalı?"
+   "description": "1 Aralık geçici uzlaşması: SKDM 1 Ocak 2028'den itibaren 417 ürüne genişliyor. Nihai KN listesi kabul bekliyor; makine ve parça üreticisi neyi hazırlamalı?"
   }
  },
  {

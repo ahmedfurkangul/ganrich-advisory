@@ -1,17 +1,17 @@
 ---
 path: icgoruler/skdm-kapsam-genislemesi-2028-mamul-urun
 title: SKDM 2028: 417 Aşağı Akış Ürün İçin Geçici Uzlaşma
-description: 1 Aralık geçici siyasi uzlaşması: SKDM, 1 Ocak 2028'den itibaren 417 ürüne genişliyor. KN listesi henüz yayımlanmadı; makine ve parça üreticisi ne yapmalı?
+description: 1 Aralık geçici uzlaşması: SKDM 1 Ocak 2028'den itibaren 417 ürüne genişliyor. Nihai KN listesi kabul bekliyor; makine ve parça üreticisi neyi hazırlamalı?
 h1: SKDM'nin 2028'de aşağı akış ürünlere genişlemesi: geçici uzlaşmadan sonra makine, parça ve beyaz eşya üreticisi neyi hazırlamalı?
 ---
 
-Güncelleme: 2 Aralık 2026. İlk yayın: 20 Kasım 2026.
+Güncelleme: 15 Aralık 2026. İlk yayın: 20 Kasım 2026.
 
 ## Kısa cevap
 
-AB Konseyi ve Avrupa Parlamentosu 1 Aralık 2026'da SKDM'yi güçlendirmeye ilişkin **geçici siyasi uzlaşmaya** vardı. Uzlaşmaya göre SKDM, 1 Ocak 2028'den itibaren 417 aşağı akış ürüne genişleyecek; 1 Temmuz 2028'den itibaren ise değerine bakılmaksızın tüm mesafeli satışlarda SKDM sertifikası teslim edilmesi gerekecek. Bu bir geçici uzlaşma: metnin iki kurum tarafından onaylanıp resmen kabul edilmesi gerekiyor. 417 ürünün KN kodu listesi ise henüz yayımlanmadı. Makine, parça, bağlantı elemanı ve beyaz eşya üreticileri için ilk pratik adımlar, GTİP kodlarının ilk 8 hanesini (KN) kontrol etmek ve çelik ve alüminyum tedarikçilerinden emisyon verisi toplamaya başlamak.
+AB Konseyi ve Avrupa Parlamentosu 1 Aralık 2026'da SKDM'yi güçlendirmeye ilişkin **geçici siyasi uzlaşmaya** vardı. Uzlaşmaya göre SKDM, 1 Ocak 2028'den itibaren 417 aşağı akış ürüne genişleyecek; 1 Temmuz 2028'den itibaren ise değerine bakılmaksızın tüm mesafeli satışlarda SKDM sertifikası teslim edilmesi gerekecek. Bu bir geçici uzlaşma: metnin iki kurum tarafından onaylanıp resmen kabul edilmesi gerekiyor. 417 ürünün nihai, kabul edilmiş KN kodu listesi ise henüz yayımlanmadı; uzlaşı metninin eki Parlamento'nun usul dosyasında sınırlı dağıtımlı bir çalışma belgesi olarak yer alıyor (ayrıntılar aşağıdaki makine parçaları bölümünde). Makine, parça, bağlantı elemanı ve beyaz eşya üreticileri için ilk pratik adımlar, GTİP kodlarının ilk 8 hanesini (KN) kontrol etmek ve çelik ve alüminyum tedarikçilerinden emisyon verisi toplamaya başlamak.
 
-"SKDM 417 ürün listesi 2028" aramasını yapan okurun ilk sorusu doğal olarak "listede mi yer alıyorum?" Dürüst cevap şu an için şu: kod bazında liste yayımlanmadan bunu kimse kesin söyleyemez. Konsey, tam hukuki metnin ve kapsanan ürünlerin listesinin, teknik düzeyde kesinleştikten sonra ve nihai resmî kabulden önce yayımlanacağını açıkladı.
+"SKDM 417 ürün listesi 2028" aramasını yapan okurun ilk sorusu doğal olarak "listede mi yer alıyorum?" Şu an için dürüst cevap şu: kabul edilmiş nihai liste yayımlanmadan kimse bunu kod bazında kesin söyleyemez. Konsey, tam hukuki metnin ve kapsanan ürünlerin listesinin, teknik düzeyde kesinleştikten sonra ve nihai resmî kabulden önce yayımlanacağını açıkladı. 9 Aralık uzlaşı metninin eki sınırlı dağıtımlı bir çalışma belgesi olarak Parlamento'nun usul dosyasında listeleniyor; makine fasıllarına ilişkin okumamız aşağıda.
 
 Bu yazı çelik ya da alüminyum üreticileri için değil; bağlantı elemanı, tel, yay, makine, oto parçası, kablo veya beyaz eşya üreten ve "2028'de ben de kapsama giriyor muyum, hangi veriyi hazırlamalıyım?" diye soran Türk üreticiler için.
 
@@ -32,10 +32,10 @@ Aşağıdaki maddelerin tamamı AB Konseyi'nin ve Avrupa Komisyonu'nun 1 Aralık
 
 ## Hâlâ yayımlanmayan ya da belli olmayanlar
 
-- **417 ürünün KN kodu listesi.** Konsey, tam hukuki metnin ve kapsanan ürünlerin listesinin teknik düzeyde kesinleştikten sonra ve nihai resmî kabulden önce yayımlanacağını yazıyor. Bu yazı güncellendiği gün liste yayımlanmamıştı.
-- **Resmî kabul ve Resmî Gazete tarihleri.** Birincil kaynaklarda yok.
+- **417 ürünün nihai, kabul edilmiş KN kodu listesi.** Konsey, tam hukuki metnin ve kapsanan ürünlerin listesinin teknik düzeyde kesinleştikten sonra ve nihai resmî kabulden önce yayımlanacağını yazıyor. 9 Aralık uzlaşı metninin eki Parlamento'nun usul dosyasında sınırlı dağıtımlı bir çalışma belgesi olarak yer alıyor (ayrıntılar aşağıdaki makine parçaları bölümünde); kabul edilmiş bir liste değil.
+- **Resmî kabul ve Resmî Gazete tarihleri.** Parlamento'nun usul dosyasında gösterge niteliğinde genel kurul tarihi 12 Nisan 2027; Konsey'in resmî kabul tarihi belli değil.
 - **Alüminyum için asgari eşik, hurda ve çevrim içi platformların yükümlülükleri.** Komisyon, Konsey ve Parlamento metinleri uzlaşma öncesinde bu konularda ayrışıyordu. Konsey ve Komisyon'un 1 Aralık bültenleri bu konulardaki sonucu ayrıntılı biçimde açıklamıyor. Komisyon yalnızca "eşikler ve raporlamaya ilişkin açıklamalar" ile "dolanmayı önleme hükümlerinin güçlendirilmesi"nden söz ediyor; bunun ne anlama geldiği nihai metinde görülecek.
-- **Hesaplama sınırı.** Komisyon'un teklifindeki kural (aşağıda), aşağı akış ürüne yalnızca ürünün içerdiği SKDM girdilerinin gömülü emisyonunu yüklüyor. Geçici uzlaşmanın bu kuralı değiştirip değiştirmediği birincil kaynaklardan anlaşılmıyor.
+- **Hesaplama sınırı.** Komisyon'un teklifindeki kural, aşağı akış ürüne yalnızca ürünün içerdiği SKDM girdilerinin gömülü emisyonunu yüklüyor. 9 Aralık uzlaşı metninin 42. gerekçesi de ürüne atfedilen emisyonun girdilerdeki (öncüllerdeki) emisyonla sınırlı tutulmasını öngörüyor; bu metin sınırlı dağıtımlı bir çalışma metni ve kabul edilmedi.
 
 ## Uzlaşmaya giden yol: COM(2025) 989 ve kurumların tutumları
 
@@ -47,7 +47,7 @@ Vida, cıvata, somun (KN 7318) ve "demir veya çelikten diğer eşya" (7326) zat
 
 ## Komisyon teklifine göre yalnızca üründeki SKDM girdileri sayılacak
 
-*Bu bölüm Komisyon'un Aralık 2025 teklifini anlatıyor; geçici uzlaşmanın hesaplama kuralını nasıl düzenlediği henüz yayımlanmadı.*
+*Bu bölüm Komisyon'un Aralık 2025 teklifini anlatıyor. 9 Aralık uzlaşı metninin 42. gerekçesi de aşağı akış ürünlere atfedilen emisyonun girdilerdeki (öncüllerdeki) emisyonla sınırlı tutulmasını öngörüyor; metin kabul edilmedi.*
 
 Teklifteki en önemli kural, hesabın sınırı. Gerekçe 42'ye göre aşağı akış ürünlere atfedilen emisyon, öncül malzemelerde gömülü emisyonla sınırlı. Gerekçe 45, "Demir ve Çelik", "Alüminyum" ve "Kombine Metal Ürünler" bölümlerindeki ürünlerin özgül gömülü emisyonunun, ürünün içerdiği öncüllerin emisyonuna göre hesaplanmasını öngörüyor.
 
@@ -57,7 +57,7 @@ Birden fazla sektörden girdi içeren karmaşık ürünlerde (Komisyon çamaşı
 
 ## Türkiye'nin maruziyeti: uzlaşma öncesi tahminler
 
-Aşağıdaki rakamlar bir düşünce kuruluşunun uzlaşma öncesi tahminleridir; 1 Aralık'ta kararlaştırılan 417 kodluk listeye göre hesaplanmadı, çünkü liste henüz yayımlanmadı.
+Aşağıdaki rakamlar bir düşünce kuruluşunun uzlaşma öncesi tahminleridir; 1 Aralık'ta kararlaştırılan 417 kodluk listeye göre hesaplanmadı, çünkü tahminler 18 Kasım 2026'da, uzlaşıdan önce yayımlandı.
 
 EDAM (Ekonomi ve Dış Politika Araştırmalar Merkezi), 18 Kasım 2026'da Sinan Ülgen imzalı bir politika raporu yayımladı ve tabloyu üç listeye (Komisyon, Konsey, Parlamento) göre ayırdı (2022–2024 ortalaması, Eurostat verisi):
 
@@ -67,17 +67,43 @@ EDAM (Ekonomi ve Dış Politika Araştırmalar Merkezi), 18 Kasım 2026'da Sinan
 
 Bu rakamlar tesis verisi değil, EDAM'ın tahminleri. Rapor tam uygulamayı varsayıyor, TR-ETS'de ödenecek fiyatı düşmüyor ve "ex" kaydıyla kısmen kapsanan satırları tümüyle sayıyor (rapora göre bu, kapsamı bir miktar abartıyor); AB ETS'de ücretsiz tahsisatın kademeli kaldırılmasının kısa ve orta vadede fiili yükü önemli ölçüde azaltacağını da kendisi belirtiyor. Öncelik olarak da Türkiye'de ödenen karbon fiyatının SKDM'den düşülmesini (Madde 9) ve tesis düzeyinde izleme, raporlama ve doğrulama altyapısının 2028'den önce tamamlanmasını öneriyor. Ticaret Bakanlığı ise Komisyon'un etki analizine atıfla, Komisyon'un tercih ettiği seçenekte kapsama girecek Türk ihracatını yılda yaklaşık 8 milyar avro olarak veriyor; iki hesabın verisi ve yöntemi farklı.
 
-Uzlaşılan 417 kodluk liste yayımlandığında bu rakamların yeniden hesaplanması gerekecek; o zamana kadar bunları kesin değil, büyüklük mertebesi olarak okumak doğru olur.
+Rakamların uzlaşı metnindeki 417 kodluk listeye göre yeniden hesaplanması gerekecek; bu yapılana kadar bunları kesin değil, büyüklük mertebesi olarak okumak doğru olur.
+
+**Takvim notu (15 Aralık 2026):** AB ETS revizyonu, SKDM kapsam genişlemesinden ayrı bir dosya; sonucu kesinleşmedi. AB Konseyi'nin 11 Aralık 2026 Çevre Konseyi sayfasına göre Konsey, 12 Aralık Cumartesi sabaha karşı ETS'te anlaşmaya varamadı ve çalışmalar sürecek. Euronews'e göre (12 Aralık 2026; ikincil kaynak) tartışmanın merkezinde enerji yoğun sanayide ücretsiz tahsisatın ne kadar hızlı geri çekileceği var; Vişegrad Grubu ülkeleri ve bazı diğer üyeler, SKDM kapsamındaki sektörlerde bu geri çekilmenin durdurulmasını istiyor. Agence Europe'a göre (14 Aralık 2026) görüşmeler Litvanya dönem başkanlığında sürecek ve Parlamento ETS revizyonuna ilişkin oylamayı 2027 başına erteledi. Okuduğumuz kaynakların hiçbiri bu gelişmeyi, ayrı bir dosya olan geçici SKDM uzlaşısındaki 1 Ocak 2028 başlangıç tarihiyle ilişkilendirmiyor. EDAM'ın yukarıda aktarılan, ücretsiz tahsisatın kademeli olarak kaldırılmasının fiili yükü azaltacağına dair notu henüz kesinleşmemiş bir takvime dayanıyor.
+
+## SKDM makine parçaları: 84. ve 85. fasıllarda hangi KN kodları var?
+
+*Durum: 15 Aralık 2026. Bu bölüm kabul edilmiş bir yasayı değil, 9 Aralık tarihli uzlaşı metnini anlatıyor. Parlamento genel kurulu ile Konsey'in resmî kabulü bekleniyor; bu yüzden hiçbir kod için kesin "kapsamdasınız" ya da "kapsam dışısınız" demiyoruz. Aramalarda "GTİP listesi" diye geçen kodların ilk 8 hanesi KN koduna karşılık gelir.*
+
+Komisyon 417 KN kodundan söz ediyor. Konsey 1 Aralık'ta tam metnin ve ürün listesinin teknik düzeyde kesinleştikten sonra ve nihai resmî kabulden önce yayımlanacağını yazdı. Komisyon, Konsey ve Parlamento'nun 1 Aralık tarihli basın bültenlerinde kod listesi yok. Uzlaşı metninin eki (Konsey belgesi 16646/26, "LIMITE" işaretli; 9 Aralık 2026 tarihli, uzlaşıyı teyit eden Coreper yazısının ekidir) Parlamento'nun 2025/0419(COD) usul dosyasında listeleniyor; sınırlı dağıtımlı bir çalışma metni ve hukuki-dilsel incelemede değişebilir. Makina İmalatçıları Birliği (MİB) 13 Aralık 2026'da bu metne dayanan bir döküm yayımladı. MİB'in 84. ve 85. fasıllardaki satır sayılarını ve başlıklarını ekle karşılaştırdık; uyuşuyorlar. 8 haneli kodları tek tek kontrol etmedik, MİB'in ihracat rakamlarını da yeniden hesaplamadık.
+
+- **84. ve 85. fasıllarda 233 satır var** (84'te 160, 85'te 73).
+- **Satır bulunan başlıklar** arasında elektrik motorları ve jeneratörler (8501, 28 satır), transformatörler (8504, 21), soğutma cihazları (8418, 17) ve elektrik iletkenleri (8544, 10) var. Bir başlıkta satır bulunması başlığın tamamının kapsamda olduğu anlamına gelmiyor; belirleyici olan 8 haneli kod.
+- **Uzlaşı metninde satırı bulunmayan başlıklar:** takım tezgâhları 8456–8463 ve 8466, vanalar (8481), rulmanlar (8482), motor parçaları (8409) ve contalar (8484). 8464 başlığında iki satır var. MİB, bu başlıkların kapsam genişlemesinin "bu aşamasında" liste dışında "göründüğünü" belirtiyor.
+- **233 satırın 46'sı "ex" kod:** ürünün yalnızca satırda tarif edilen kısmı kapsamda.
+- MİB'in hesabına göre (TÜİK verisi) bu satırlarda Türkiye'nin 2025 AB ihracatı 5,35–8,78 milyar dolar; üst sınır "ex" kodların tamamı sayıldığında çıkıyor. Bu rakam kaybedilecek ihracatı değil, raporlama ve karbon maliyeti yükümlülüğü taşıyabilecek ihracat tabanını gösteriyor. Yukarıdaki EDAM'ın avro tahminleriyle karşılaştırılamaz (liste, yıl ve kapsam farklı).
+
+Parlamento'nun usul dosyasında genel kurul oylaması için gösterge niteliğindeki tarih 12 Nisan 2027; liste ve kodlar o zamana kadar değişebilir.
+
+**Kod kontrolü neye dayanıyor?** Esas alınan kod, AB'deki müşterinin ithalat beyannamesinde yer alan 8 haneli KN kodu. Nihai metin AB Resmî Gazetesi'nde yayımlandığında kod birebir eşleştirilebilir; "ex" satırlarında ürün tarifi de belirleyici. Çelik ve alüminyum kütlesi ile tedarikçi verisi şimdiden toplanabilir; ayrıntılar [SKDM veri hazırlığı](/tr/cozumler/cbam-veri-hazirligi) sayfamızda.
+
+**Takım tezgâhı, vana ve rulman SKDM kapsamında mı?**
+
+Kesin değil. 9 Aralık uzlaşı metninde 8456–8463, 8466, 8481 ve 8482 başlıklarında satır yok; 8464 başlığında iki satır var. Metin kabul edilmedi; bu, hukuki görüş değil, bir taslağın okunmasıdır. Belirleyici olan 8 haneli kod.
+
+**Elektrik motorum (8501) listede mi?**
+
+Olabilir. Uzlaşı metninde 8501 başlığı altında 28 satır var; ancak belirli bir ürünün kapsamda olup olmadığı 8 haneli KN koduna ve "ex" satırlarında ürün tarifine bağlı. Metin kabul edilene kadar hiçbir kod için kesin söylenemez.
 
 ## KN kodu kontrolü: üç adımlı ön tarama
 
 1. **Kodun teyidi.** Başlangıç noktası, AB'deki müşterinin ithalat beyannamesinde kullandığı 8 haneli KN kodu. Kod bugünkü SKDM Ek I'inde geçiyorsa (örneğin 7318 vida ve cıvata) mesele 2028'in değil bugünün meselesi; bu durumdaki ihracatçılar için ilk okuma [varsayılan değer ile gerçek emisyon arasındaki tercih yazımız](/tr/icgoruler/skdm-varsayilan-degerler-2026-gercek-emisyon).
-2. **Mevcut metinlerle karşılaştırma.** Uzlaşılan 417 kodluk liste yayımlanana kadar kod, Komisyon teklifinin Ek I'i, Konsey genel yaklaşımının Not 1'i ve Parlamento'nun Eylül metniyle karşılaştırılabilir. "ex" ile başlayan kalemler kodun yalnızca bir kısmını, çoğunlukla çelik veya alüminyum içeren ürünleri kapsıyor. Bu karşılaştırma bir tahmin değil, ön elemedir; kodunuz bu üç metinden hiçbirinde yoksa bile nihai listede çıkabilir, hepsinde varsa bile çıkmayabilir. İlk eleme için [AB kural kapsam tarayıcısı](/tr/karar-laboratuvari/ab-kural-kapsam-tarayicisi) pratik bir başlangıç olabilir. Liste yayımlandığında kodunuzu nihai listeyle yeniden karşılaştırın.
+2. **Eldeki metinlerle karşılaştırma.** En güncel metin 9 Aralık uzlaşı metninin eki (sınırlı dağıtımlı çalışma belgesi, kabul edilmedi); Komisyon teklifinin Ek I'i, Konsey genel yaklaşımının 1 numaralı notu ve Parlamento'nun Eylül'de kabul ettiği metin ise listenin nasıl şekillendiğini gösteriyor. "ex" ile başlayan kalemler kodun yalnızca bir kısmını, çoğunlukla çelik veya alüminyum içeren ürünleri kapsıyor. Bu bir ön tarama, tahmin değil: uzlaşı eki kabulden önce hâlâ değişebilir. Uzlaşı ekinde bulunmayan bir kod kabul edilen metinde yer alabilir; ekte bulunan bir kod ise yer almayabilir. İlk eleme için [AB kural kapsam tarayıcısı](/tr/karar-laboratuvari/ab-kural-kapsam-tarayicisi) pratik bir başlangıç olabilir.
 3. **Çelik ve alüminyum payının kaydı.** Bu adımda ürün başına çelik ve alüminyum kütlesi ile malzemenin hangi tesisten alındığı kayda geçer. Hazırlık düzeyi [SKDM hazırlık testi](/tr/karar-laboratuvari/cbam-hazirlik-testi) ile ölçülebilir.
 
 ## Tedarikçi emisyon verisi neden şimdiden önemli?
 
-Komisyon teklifindeki hesap öncüle dayanıyor; uzlaşılan hesaplama kuralı henüz yayımlanmadı, ama çelik ve alüminyum girdinin verisi, hangi biçimde olursa olsun, büyük olasılıkla sizden değil tedarikçinizden gelecek. Tedarikçiden istenebilecek bilgiler:
+Komisyon teklifindeki hesap öncüle dayanıyor ve 9 Aralık uzlaşı metninin 42. gerekçesi de aynı yaklaşımı benimsiyor (kabul edilmedi); çelik ve alüminyum girdinin verisi, hangi biçimde olursa olsun, büyük olasılıkla sizden değil tedarikçinizden gelecek. Tedarikçiden istenebilecek bilgiler:
 
 - Malzemeyi üreten tesisin adı, ülkesi ve SKDM Kayıt Sistemi'ndeki kaydı.
 - Size teslim edilen öncülün KN kodu ve parti bazında miktarı.
@@ -97,7 +123,7 @@ AB Konseyi ile Avrupa Parlamentosu, SKDM'yi güçlendirmeye ilişkin geçici siy
 ### Uzlaşma kesin mi, yürürlüğe girdi mi?
 Hayır. Bu bir geçici siyasi uzlaşma. Konsey ve Parlamento'nun onaylayıp resmen kabul etmesi gerekiyor. Komisyon, paketin AB Resmî Gazetesi'nde yayımından 20 gün sonra yürürlüğe gireceğini belirtiyor. Birincil kaynaklarda resmî kabul için bir tarih yok.
 ### SKDM 417 ürün listesi 2028 için yayımlandı mı? Ürünüm listede mi?
-Hayır, KN kodu listesi henüz yayımlanmadı. Konsey, tam hukuki metnin ve ürün listesinin teknik düzeyde kesinleştikten sonra ve nihai kabulden önce yayımlanacağını söylüyor. Komisyon 417 ürünü KN kodu olarak tanımlıyor ve ağırlıklı olarak çelik ve alüminyum yoğun ürünler olduğunu belirtiyor. Liste yayımlanana kadar kodunuzun durumunu kesin olarak söylemek mümkün değil.
+Resmî olarak hayır. Konsey, tam hukuki metnin ve ürün listesinin teknik düzeyde kesinleştikten sonra ve nihai kabulden önce yayımlanacağını söylüyor. 9 Aralık uzlaşı metninin eki Parlamento'nun usul dosyasında sınırlı dağıtımlı bir çalışma belgesi olarak yer alıyor ve bir Türk sektör birliği makine fasıllarını özetledi (ayrıntılar yukarıda). Resmî kabule kadar kodunuzun durumunu kimse kesin olarak söyleyemez.
 ### SKDM bedelini ben mi ödeyeceğim?
 Çoğu durumda doğrudan değil. Sertifikaları AB'deki yetkilendirilmiş SKDM beyancısı (genellikle ithalatçı) satın alıp teslim eder ((AB) 2023/956, madde 20 ve 22); sizden beklenen, beyana esas veriyi sağlamanız. Ancak örneğin DDP teslimle ithalatçı sıfatını siz üstleniyorsanız durum değişir; AB'de yerleşik olmayan ithalatçı adına beyancı rolünü dolaylı gümrük temsilcisi üstlenir. 1 Temmuz 2028'den itibaren mesafeli satışlarda ise Konsey'e göre yükümlülük son AB tüketicisine değil satıcıya ait olacak; bunun AB dışındaki satıcıya nasıl uygulanacağı nihai metinde netleşecek. Her durumda maliyetin fiyat görüşmesine yansıması beklenebilir.
 ### Ürünüme varsayılan değer mi uygulanacak?
@@ -107,7 +133,11 @@ Bugünkü tüzükte eşik, 50 ton net kütledir ve ihracatçıya değil, AB'deki
 ### 2026 ve 2027'de bir şey değişiyor mu?
 Geçici uzlaşmaya göre aşağı akış genişlemesi 1 Ocak 2028'den, mesafeli satışlardaki sertifika yükümlülüğü 1 Temmuz 2028'den itibaren uygulanacak. Ürününüz zaten bugünkü kapsamdaysa (örneğin vida ve cıvata) yükümlülükler 2026'dan beri işliyor. 2028'de AB'ye girecek ürünlerin bir kısmı 2027'de üretileceği için veri akışının 2027 içinde kurulması bizce mantıklı. Komisyon ayrıca 2027 için planlanan bir gözden geçirmeye atıf yapıyor.
 ### Binek otomobiller kapsama giriyor mu?
-Uzlaşılan listede binek otomobil olup olmadığı, liste yayımlanmadığı için bilinmiyor. EDAM'ın analizine göre binek otomobiller (8703) uzlaşma öncesindeki üç listenin (Komisyon, Konsey, Parlamento) hiçbirinde yoktu.
+Kesin değil. 9 Aralık uzlaşı metninin ekinde (sınırlı dağıtımlı çalışma belgesi, kabul edilmedi) 8703 başlığı için satır bulamadık; araç gövdeleri (8707 10, "ex"), araç parçaları (8708) ve bazı yük taşıtları (8704) için satırlar var. EDAM'ın analizine göre binek otomobiller (8703) uzlaşma öncesindeki üç listede de yoktu.
+### Takım tezgâhı, vana ve rulman SKDM kapsamında mı?
+Kesin değil. 9 Aralık uzlaşı metninde 8456–8463, 8466, 8481 ve 8482 başlıklarında satır yok; 8464 başlığında iki satır var. Metin kabul edilmedi; bu, hukuki görüş değil, bir taslağın okunmasıdır. Belirleyici olan 8 haneli kod.
+### Elektrik motorum (8501) listede mi?
+Olabilir. Uzlaşı metninde 8501 başlığı altında 28 satır var; ancak belirli bir ürünün kapsamda olup olmadığı 8 haneli KN koduna ve "ex" satırlarında ürün tarifine bağlı. Metin kabul edilene kadar hiçbir kod için kesin söylenemez.
 :::
 
 ## Kaynaklar
@@ -133,4 +163,14 @@ Tüm kaynaklara 2 Aralık 2026'da erişildi, aksi belirtilmedikçe.
 - T.C. Ticaret Bakanlığı, "SKDM Tüzük Değişiklik Teklifi": https://ticaret.gov.tr/dis-iliskiler/yesil-mutabakat/sinirda-karbon-duzenleme-mekanizmalari/avrupa-birligi-sinirda-karbon-duzenleme-mekanizmasi/skdm-tuzuk-degisiklik-teklifi
 :::
 
-*Bilgiler 2 Aralık 2026 itibarıyladır; tarihler ve kaynaklar aynı gün kontrol edildi. Bu yazı hukuki danışmanlık değildir; ürün bazında kapsam için esas alınacak olan, kabul edilen nihai metin ve gümrük müşavirinizin görüşüdür. Ganrich Advisory bir hukuk bürosu ya da SKDM doğrulama kuruluşu değildir.*
+:::sources 15 Aralık 2026'da erişilen kaynaklar
+- Avrupa Parlamentosu, Yasama Gözlemevi, usul 2025/0419(COD): https://oeil.secure.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0419(COD)
+- AB Konseyi, belge 16646/26 (Coreper yazısı GEDA/A/(2026)014933 eki, 9 Aralık 2026; "LIMITE", sınırlı dağıtımlı, kabul edilmemiş çalışma metni; usul dosyasında listelenmiştir).
+- Avrupa Parlamentosu, basın bülteni, 1 Aralık 2026 ("Deal to extend CBAM to downstream goods…"): https://europarl.europa.eu/news/en/press-room/20261125IPR49090/
+- Makina İmalatçıları Birliği (MİB), "AB, sınırda karbon düzenlemesi kapsamına 400'ü aşkın kalemi almayı görüşüyor", 13 Aralık 2026 (sektör kaynağı, ikincil): https://mib.org.tr/ab-sinirda-karbon-duzenlemesi-kapsamina-400u-askin-kalemi-almayi-gorusuyor/
+- AB Konseyi, "Environment Council, 11 December 2026": https://consilium.europa.eu/en/meetings/env/2026/12/11/
+- Euronews, "EU fails to clinch carbon market deal as Italy digs in", 12 Aralık 2026 (ikincil): https://euronews.com/2026/12/12/eu-fails-to-clinch-carbon-market-deal-as-italy-digs-in
+- Agence Europe, "EU Member States fail to agree on revision of 'ETS'", 14 Aralık 2026 (abonelik, ikincil): https://agenceurope.eu/en/bulletin/article/14003/16/eu-member-states-fail-to-agree-on-revision-of-ets
+:::
+
+*Bilgiler 15 Aralık 2026 itibarıyladır; bu güncellemede eklenen bölümlerin kaynakları 15 Aralık'ta, diğerlerinin 2 Aralık'ta kontrol edildi. Bu yazı hukuki danışmanlık değildir; ürün bazında kapsam için esas alınacak olan, kabul edilen nihai metin ve gümrük müşavirinizin görüşüdür. Ganrich Advisory bir hukuk bürosu ya da SKDM doğrulama kuruluşu değildir.*

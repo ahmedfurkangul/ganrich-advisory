@@ -2,10 +2,14 @@
   "key": "guideCbamDownstream",
   "solution": "solutionCbam",
   "date": "2026-11-20",
-  "dateModified": "2026-12-02",
+  "dateModified": "2026-12-15",
   "checked": {
-    "en": "2 December 2026",
-    "tr": "2 Aralık 2026"
+    "en": "15 December 2026",
+    "tr": "15 Aralık 2026"
+  },
+  "statusLine": {
+    "en": "Sections added in this update last checked 15 December 2026; sections not touched in this update: 2 December 2026. General information, not legal advice.",
+    "tr": "Eklenen bölümler en son 15 Aralık 2026'da, bu güncellemede dokunulmayan bölümler 2 Aralık 2026'da kontrol edildi. Genel bilgidir, hukuki görüş değildir."
   },
   "image": "guideCbamDownstream",
   "readingTime": {
