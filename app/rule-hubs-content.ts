@@ -34,7 +34,7 @@ export const ruleHubs: RuleHub[] = [
   {
     key: "hubPpwr",
     solution: "solutionPackaging",
-    guides: [],
+    guides: ["guidePpwrRole"],
     reports: {
       en: [{ slug: "ppwr-packaging-file-7d6aa9bd", title: "Packaging is now a regulated product: the PPWR file EU buyers will ask for" }],
       tr: [{ slug: "ppwr-ambalaj-dosyasi-65f6be90", title: "Ambalaj artık düzenlenmiş bir ürün: AB alıcılarının isteyeceği PPWR dosyası" }],

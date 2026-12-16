@@ -6,6 +6,9 @@ import type { Lang } from "./content";
 export type GuideNextStep = { target: string } & Record<Lang, { title: string; body: string }>;
 
 export const guideNextSteps: Record<string, GuideNextStep> = {
+  guidePpwrRole: { target: "solutionPackaging",
+    en: { title: "Name the role on each packaging format.", body: "We list each packaging item, record who is the manufacturer and who is the producer in each Member State, and agree in writing who draws up the declaration." },
+    tr: { title: "Her ambalaj kalemi için rolü yazın.", body: "Her ambalaj kalemi için üreticiyi ve her üye devletteki EPR yükümlüsünü kaydeder, beyanı kimin düzenleyeceğini müşteriyle yazılı olarak netleştiririz." } },
   guideTrEtsAllocation: { target: "solutionTrEts",
     en: { title: "Draft the sub-installations before the İMP is due.", body: "We map your product lines to the Annex 1 list, draft the sub-installations in priority order and set the internal timeline to 27 January 2027." },
     tr: { title: "İMP son tarihinden önce alt tesis taslağını çıkarın.", body: "Ürün hatlarınızı Ek-1 listesiyle eşleştirir, alt tesis taslağını öncelik sırasına göre çıkarır ve 27 Ocak 2027'ye giden iç takvimi kurarız." } },
