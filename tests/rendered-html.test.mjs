@@ -1374,6 +1374,15 @@ test("EU rule scope scanner maps answers to known rules and is linked from the l
   assert.deepEqual(scopeRuleIds({ products: ["metals", "digital"], packaging: ["no"], online: ["yes"] }),
     ["cbam", "tr-ets", "cra-reporting", "cra-full", "eaa", "low-value-duty", "product-identifiers"]);
   assert.deepEqual(scopeRuleIds({ products: ["none"], packaging: ["no"], online: ["no"], brands: ["no"], critical: ["no"] }), []);
+  const eudrOption = scopeQuestions.find(q => q.id === "products").options.find(o => o.id === "eudr");
+  assert.deepEqual(eudrOption.rules, ["eudr"]);
+  assert.equal(eudrOption.en, "Wood, furniture, paper, rubber, or cattle, cocoa, coffee, palm oil or soya products");
+  assert.equal(eudrOption.tr, "Ahşap, mobilya, kâğıt, kauçuk veya sığır, kakao, kahve, palm yağı, soya ürünleri");
+  assert.doesNotMatch(`${eudrOption.en} ${eudrOption.tr}`, /leather|deri/i);
+  assert.match(scopeCopy.en.checked("22 November 2026"), /Commission Delegated Regulation \(EU\) 2026\/2102/);
+  assert.match(scopeCopy.en.checked("22 November 2026"), /applies from 18 September 2026/);
+  assert.match(scopeCopy.tr.checked("22 Kasım 2026"), /\(AB\) 2026\/2102 sayılı Yetki Devrine Dayanan Tüzük/);
+  assert.match(scopeCopy.tr.checked("22 Kasım 2026"), /18 Eylül 2026'dan itibaren uygulanır/);
   // Indicative wording only: the scanner never tells a visitor they comply.
   for (const lang of ["en", "tr"]) assert.doesNotMatch(JSON.stringify(scopeCopy[lang]), /you (are|comply)|compliant|uyumlusunuz|uyumludur/i);
   for (const [path, title] of [["/en/decision-lab/eu-rule-scope-scanner", /EU Rule Scope Scanner \| Ganrich Advisory/], ["/tr/karar-laboratuvari/ab-kural-kapsam-tarayicisi", /AB Kural Kapsam Tarayıcısı \| Ganrich Advisory/]]) {
@@ -1387,6 +1396,12 @@ test("EU rule scope scanner maps answers to known rules and is linked from the l
   }
   assert.match(await (await render("/en/decision-lab")).text(), /href="\/en\/decision-lab\/eu-rule-scope-scanner"/);
   assert.match(await (await render("/tr")).text(), /href="\/tr\/karar-laboratuvari\/ab-kural-kapsam-tarayicisi"/);
+  const enScan = await (await render("/en/decision-lab/eu-rule-scope-scanner")).text();
+  const trScan = await (await render("/tr/karar-laboratuvari/ab-kural-kapsam-tarayicisi")).text();
+  assert.match(enScan, /Wood, furniture, paper, rubber, or cattle, cocoa, coffee, palm oil or soya products/);
+  assert.doesNotMatch(enScan, /rubber, leather/);
+  assert.match(trScan, /Ahşap, mobilya, kâğıt, kauçuk veya sığır, kakao, kahve, palm yağı, soya ürünleri/);
+  assert.doesNotMatch(trScan, /kauçuk, deri/);
 });
 
 function escapeFeedXml(value) {
