@@ -4,6 +4,24 @@ import type { Lang } from "./content";
 export type GuideIndexEntry = { key: string; updated: string; solution: string; group?: "strategy"; topic: Record<Lang, string> } & Record<Lang, { h1: string; description: string }>;
 export const guideIndex: GuideIndexEntry[] = [
  {
+  "key": "guideEuMarketEntry2027",
+  "solution": "serviceMarket",
+  "updated": "2026-12-18",
+  "group": "strategy",
+  "topic": {
+   "en": "EU market entry",
+   "tr": "AB pazarına giriş"
+  },
+  "en": {
+   "h1": "EU market entry in 2027: how to put compliance cost into the entry decision",
+   "description": "The EU took 39.5% of Türkiye's exports in November 2026, but entry now carries rule costs. How to price CBAM, product and data duties into the entry decision."
+  },
+  "tr": {
+   "h1": "Avrupa pazarına giriş 2027: Uyum maliyetini giriş kararına katmak",
+   "description": "AB, Kasım 2026'da ihracatımızın %39,5'ini aldı; ama pazara giriş artık mevzuat maliyeti taşıyor. SKDM, ürün ve veri yükümlülüklerini karara nasıl katarsınız?"
+  }
+ },
+ {
   "key": "guideMachinery2027",
   "solution": "solutionMachinery",
   "updated": "2026-12-16",

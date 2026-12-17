@@ -1612,7 +1612,7 @@ test("publishes every guide in both feeds and llms files, and dates only editori
   for (const article of phaseTwoInsightArticles.en) add(`/en/insights/${article.slug}`, article.date);
   for (const article of phaseTwoInsightArticles.tr) add(`/tr/icgoruler/${article.slug}`, article.date);
   // Only guides and legacy articles carry an editorial date; every other page omits lastmod.
-  assert.equal(expected.size, 46);
+  assert.equal(expected.size, 48);
 
   const [enFeed, trFeed, llms, llmsFull, sitemap, greenDeal, cbamGuide, craGuide, home, solution] = await Promise.all([
     render("/en/feed.xml").then(response => response.text()),
@@ -1632,7 +1632,7 @@ test("publishes every guide in both feeds and llms files, and dates only editori
   const reportLinks = (items) => items.filter(item => /<link>[^<]*\/(?:insights\/report|icgoruler\/rapor)\//.test(item)).length;
   assert.equal(enItems.length, notes.en.length + phaseTwoInsightArticles.en.length + guides.length + reportLinks(enItems));
   assert.equal(trItems.length, notes.tr.length + phaseTwoInsightArticles.tr.length + guides.length + reportLinks(trItems));
-  assert.equal(guides.length, 17);
+  assert.equal(guides.length, 18);
 
   const guideNewest = guides.reduce((max, guide) => guideLastmod(guide) > max ? guideLastmod(guide) : max, "0000-00-00");
   const articleNewest = phaseTwoInsightArticles.en.reduce((max, article) => article.date > max ? article.date : max, "0000-00-00");
@@ -1664,7 +1664,7 @@ test("publishes every guide in both feeds and llms files, and dates only editori
   }
 
   const blocks = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(match => match[1]);
-  assert.equal(blocks.length, 152); // +2 Machinery Regulation guide (16 Dec 2026); +2 TR ETS free-allocation guide (10 Dec 2026); +2 DPP Registry guide (2 Dec 2026); +2 CBAM declaration guide (25 Nov 2026); +2 supplier data hub, +2 accessibility statement, +2 supplier data guide, +2 rule terms page, +2 PPWR hub, +2 buyer question bank, +2 TR ETS hub, +2 CRA hub, +2 CBAM hub, +2 EUDR hub (22 Nov 2026); 146 until 5 programmes were retired and 6 generic tools set to noindex (22 Nov 2026)
+  assert.equal(blocks.length, 154); // +2 EU market entry guide (18 Dec 2026); +2 Machinery Regulation guide (16 Dec 2026); +2 TR ETS free-allocation guide (10 Dec 2026); +2 DPP Registry guide (2 Dec 2026); +2 CBAM declaration guide (25 Nov 2026); +2 supplier data hub, +2 accessibility statement, +2 supplier data guide, +2 rule terms page, +2 PPWR hub, +2 buyer question bank, +2 TR ETS hub, +2 CRA hub, +2 CBAM hub, +2 EUDR hub (22 Nov 2026); 146 until 5 programmes were retired and 6 generic tools set to noindex (22 Nov 2026)
   const seen = new Set();
   for (const block of blocks) {
     const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1];
@@ -1682,7 +1682,7 @@ test("publishes every guide in both feeds and llms files, and dates only editori
     assert.equal(value, expected.get(path), `${path} lastmod`);
   }
   for (const path of expected.keys()) assert.ok(seen.has(path), `${path} missing from sitemap`);
-  assert.equal(blocks.filter(block => block.includes("<lastmod>")).length, 46);
+  assert.equal(blocks.filter(block => block.includes("<lastmod>")).length, 48);
   for (const path of ["/en", "/tr", "/en/solutions", "/en/solutions/cbam-data-readiness", "/en/decision-lab", "/en/insights"]) {
     const block = blocks.find(item => item.includes(`https://ganrichadvisory.com${path}</loc>`));
     assert.ok(block, `${path} in sitemap`);
@@ -2337,6 +2337,95 @@ test("publishes the Machinery Regulation 2027 guide in both languages with FAQ m
   assert.match(await (await render("/en/insights/eu-regulation-calendar")).text(), /href="\/en\/insights\/machinery-regulation-2027-turkish-manufacturers"/);
   assert.match(shown(await (await render("/en/insights")).text()), /Machinery Regulation 2027: what Turkish machinery makers should check before 20 January/);
   assert.match(shown(await (await render("/tr/icgoruler")).text()), /Makine Emniyeti Yönetmeliği 2027: Türk makine imalatçısı 20 Ocak'tan önce neyi kontrol etmeli\?/);
+});
+
+test("publishes the EU Market Entry 2027 guide in both languages with FAQ markup, sitemap entries and strategy library cards", async () => {
+  const pages = [
+    ["/en/insights/eu-market-entry-compliance-cost-decision", "EU Market Entry 2027: Pricing Compliance Into the Decision", "The EU took 39.5% of Türkiye's exports in November 2026, but entry now carries rule costs. How to price CBAM, product and data duties into the entry decision.", "/tr/icgoruler/avrupa-pazarina-giris-uyum-maliyeti-karari", "EU market entry in 2027: how to put compliance cost into the entry decision", /href="\/en\/decision-lab\/eu-rule-scope-scanner"/, /Status: current as of 16 December 2026/, /Ganrich Advisory is not a law firm\./, /Pricing compliance cost into your EU entry decision\?/, 58, 158],
+    ["/tr/icgoruler/avrupa-pazarina-giris-uyum-maliyeti-karari", "Avrupa Pazarına Giriş 2027: Uyum Maliyetiyle Karar", "AB, Kasım 2026'da ihracatımızın %39,5'ini aldı; ama pazara giriş artık mevzuat maliyeti taşıyor. SKDM, ürün ve veri yükümlülüklerini karara nasıl katarsınız?", "/en/insights/eu-market-entry-compliance-cost-decision", "Avrupa pazarına giriş 2027: Uyum maliyetini giriş kararına katmak", /href="\/tr\/karar-laboratuvari\/ab-kural-kapsam-tarayicisi"/, /Durum: 16 Aralık 2026 itibarıyla günceldir/, /Ganrich Advisory bir hukuk bürosu değildir\./, /AB'ye giriş kararınızda uyum maliyetini fiyatlıyor musunuz\?/, 50, 157],
+  ];
+  const [sitemap, enFeed, trFeed, llms] = await Promise.all([
+    render("/sitemap.xml").then(response => response.text()),
+    render("/en/feed.xml").then(response => response.text()),
+    render("/tr/feed.xml").then(response => response.text()),
+    render("/llms.txt").then(response => response.text()),
+  ]);
+  const shown = (html) => html.replace(/&#x27;|&apos;|&#39;/g, "'");
+  const internal = new Set();
+  for (const [path, title, description, pair, h1, link, statusLine, disclaimer, nextStep, titleLength, descriptionLength] of pages) {
+    const response = await render(path);
+    assert.equal(response.status, 200, path);
+    const html = await response.text();
+    const text = shown(html);
+    assert.equal(html.match(/<title>([^<]*)<\/title>/)?.[1], title, path + " title");
+    assert.equal([...title].length, titleLength, path + " title length");
+    assert.ok(text.includes('<meta name="description" content="' + description + '"'), path + " description");
+    assert.equal([...description].length, descriptionLength, path + " description length");
+    assert.ok(text.includes("<h1>" + h1 + "</h1>"), path + " h1");
+    assert.ok(html.includes('href="https://ganrichadvisory.com' + pair + '"'), path + " hreflang pair");
+    assert.match(html, /hrefLang="x-default" href="https:\/\/ganrichadvisory\.com\/en\/insights\/eu-market-entry-compliance-cost-decision"/);
+    assert.match(html, /"@type":"Article"/);
+    assert.match(html, /"datePublished":"2026-12-18"/);
+    assert.match(html, /"@type":"FAQPage"/);
+    assert.match(html, /property="og:image"[^>]*\/og\/(en|tr)\/guideEuMarketEntry2027\.png/);
+    assert.match(html, /name="twitter:image"[^>]*\/og\/(en|tr)\/guideEuMarketEntry2027\.png/);
+    assert.match(html, /\/guides\/guideEuMarketEntry2027-(en|tr)\.webp/);
+    assert.match(html, link, path + " internal link");
+    assert.match(text, statusLine, path + " status line");
+    assert.match(text, disclaimer, path + " disclaimer");
+    assert.match(text, nextStep, path + " next step");
+    assert.match(text, /16 (December|Aralık) 2026/, path + " checked date");
+    assert.match(html, /href="https:\/\/eur-lex\.europa\.eu\/eli\/reg\/2023\/956\/2025-10-20\/eng"/, path + " links CBAM");
+    assert.match(html, /href="https:\/\/oeil\.secure\.europarl\.europa\.eu\/oeil\/en\/procedure-file\?reference=2025\/0419\(COD\)"/, path + " links OEIL with (COD)");
+    assert.match(html, /href="https:\/\/eur-lex\.europa\.eu\/legal-content\/EN\/TXT\/PDF\/\?uri=CELEX:32023R1230R\(01\)"/, path + " links the machinery corrigendum");
+    assert.match(html, /class="guide-sources"/, path + " sources list");
+    assert.equal((html.match(/<table>/g) ?? []).length, 2, path + " two tables");
+    assert.doesNotMatch(html, /market-entry-compass|pazara-giris-pusulasi|VERIFICATION NOTES/, path + " no compass link or internal notes");
+    const block = sitemap.split("<url>").find(part => part.includes("https://ganrichadvisory.com" + path + "</loc>"));
+    assert.ok(block, path + " in sitemap");
+    assert.equal(block.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1], "2026-12-18", path + " lastmod");
+    const feed = path.startsWith("/en/") ? enFeed : trFeed;
+    assert.ok(feed.includes("<link>https://ganrichadvisory.com" + path + "</link>"), path + " in feed");
+    assert.ok(feed.includes("<title>" + escapeFeedXml(title) + "</title>"), path + " feed title");
+    assert.ok(llms.includes("https://ganrichadvisory.com" + path), path + " in llms.txt");
+    const article = html.slice(html.indexOf("<article"), html.indexOf("</article>"));
+    for (const match of article.matchAll(/href="(\/(?:en|tr)\/[^"#?]+)"/g)) internal.add(match[1]);
+  }
+  for (const link of [
+    "/en/insights/eu-regulation-calendar",
+    "/en/insights/eu-buyer-questions",
+    "/en/insights/entry-model-choice",
+    "/en/insights/market-entry-sequence-of-commitments",
+    "/en/decision-lab/eu-rule-scope-scanner",
+    "/en/decision-lab",
+    "/en/insights/gulf-market-entry-framework-turkish-companies",
+    "/en/insights/cbam-declaration-draft-rules-2027-turkish-suppliers",
+    "/en/insights/cbam-default-values-2026-turkish-steel-aluminium",
+    "/en/expertise/market-entry",
+    "/en/solutions/cbam-data-readiness",
+    "/en/solutions",
+    "/en/insights/cbam-downstream-extension-2028-turkish-manufacturers",
+    "/en/expertise/part-time-eu-market-access-director",
+    "/tr/icgoruler/ab-mevzuat-takvimi",
+    "/tr/icgoruler/ab-alici-sorulari",
+    "/tr/icgoruler/pazara-giris-modeli",
+    "/tr/icgoruler/pazara-giris-taahhutler-dizisidir",
+    "/tr/karar-laboratuvari/ab-kural-kapsam-tarayicisi",
+    "/tr/karar-laboratuvari",
+    "/tr/icgoruler/korfez-pazara-giris-karar-cercevesi",
+    "/tr/icgoruler/skdm-beyani-2027-taslak-uygulama-tuzugu",
+    "/tr/icgoruler/skdm-varsayilan-degerler-2026-gercek-emisyon",
+    "/tr/uzmanlik/pazara-giris",
+    "/tr/cozumler/cbam-veri-hazirligi",
+    "/tr/cozumler",
+    "/tr/icgoruler/skdm-kapsam-genislemesi-2028-mamul-urun",
+    "/tr/uzmanlik/yari-zamanli-ab-pazar-erisimi-direktoru",
+  ]) assert.ok(internal.has(link), "article links " + link);
+  for (const link of internal) assert.equal((await render(link)).status, 200, "internal link " + link);
+  assert.match(await (await render("/en/expertise/market-entry")).text(), /href="\/en\/insights\/eu-market-entry-compliance-cost-decision"/);
+  assert.match(await (await render("/tr/uzmanlik/pazara-giris")).text(), /href="\/tr\/icgoruler\/avrupa-pazarina-giris-uyum-maliyeti-karari"/);
+  assert.match(shown(await (await render("/en/insights")).text()), /EU market entry in 2027: how to put compliance cost into the entry decision/);
+  assert.match(shown(await (await render("/tr/icgoruler")).text()), /Avrupa pazarına giriş 2027: Uyum maliyetini giriş kararına katmak/);
 });
 
 test("keeps every guide in content/guides as canonical Markdown listed in order.json", async () => {
