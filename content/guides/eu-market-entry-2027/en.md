@@ -41,7 +41,9 @@ For products within the scope of the General Product Safety Regulation, (EU) 202
 
 ### 2. Carbon and supply-chain data
 
-CBAM cost sits with the authorised CBAM declarant: the importer established in an EU Member State, or its indirect customs representative. Where the importer is not established in the EU, the indirect customs representative must hold that status (Art 5). Importers with no more than 50 tonnes net mass of CBAM goods in a calendar year are exempt (Art 2a and Annex VII). Declarants buy certificates from their Member State's competent authority; the price follows EU ETS auction prices, as a quarterly average in 2026 and a weekly average from 2027 (European Commission, CBAM definitive regime page).
+Where CBAM authorisation is required, the authorised declarant is generally the importer established in the CBAM area or its indirect customs representative; an importer established outside that area must use an authorised indirect representative (Art 5). The exemption applies only if the same importer’s combined net imports of covered cement, fertilisers, iron and steel, and aluminium do not exceed 50 tonnes in a calendar year (Art 2a and Annex VII). It does not apply to electricity or hydrogen. Where the threshold is exceeded, CBAM obligations cover all relevant imports for that year, not just the excess. From 1 January 2027, imports into the EU, Norway and Iceland count together; CBAM authorisations are mutually recognised within that area.
+
+Declarants buy certificates from the competent authority where they are established; the price follows EU ETS auction prices, as a quarterly average in 2026 and a weekly average from 2027 (European Commission, CBAM definitive regime page).
 
 As a Turkish supplier you do not buy certificates, but your emissions data decides how many your buyer needs, and whether it falls back on default values. Türkiye is not among the countries exempted in Annex III. Data quality is therefore a price item, not a back-office task. The same logic applies to goods still covered by the EUDR, such as wood and rubber products: the buyer needs plot geolocation from its supply chain.
 
@@ -53,14 +55,14 @@ On top of legal duties, EU customers send questionnaires. Some pass on a legal o
 
 | Entry model | EU economic operator (product rules) | Authorised CBAM declarant | What you carry | Reversibility |
 | --- | --- | --- | --- | --- |
-| Direct export to an EU buyer that imports | Buyer, as importer | Buyer, or its indirect customs representative (above 50 t a year) | Technical file, emissions data, label details; CBAM cost negotiated in price | High |
+| Direct export to an EU buyer that imports | Buyer, as importer | Buyer, or its indirect customs representative (where authorisation is required) | Technical file, emissions data, label details; CBAM cost negotiated in price | High |
 | EU distributor | Distributor, as importer | Distributor, or its customs representative | All of the above, plus distributor margin and data for its customers | Medium; depends on exit terms |
 | Own EU entity (import and sales) | Your subsidiary, as importer (where an EU-established operator is required) | Your subsidiary; it must apply before importing (Art 5(1)) | Certificate purchases on your own balance sheet, registrations, compliance staff, fixed costs | Low |
 | Contract manufacturing or private label for an EU brand | Usually the brand's importer, or the brand itself if it imports; a brand selling under its own name is treated as the manufacturer (e.g. Machinery Regulation Art 17) | The brand or its importer | Data and technical input under contract; less customer access | Medium |
 
 The table shows the usual pattern. Who is the importer, and therefore who is the declarant, depends on the Incoterms and the contract in each deal.
 
-Two notes. First, who files is not the same as who pays: the economic cost is set by price and contract. Second, if you plan to sell delivered duty paid and act as importer of record without an EU establishment, CBAM requires your indirect customs representative to act as the authorised CBAM declarant (Art 5(1a) and 5(2)), and for products covered by Article 4 of Regulation (EU) 2019/1020 or by the GPSR an EU-established operator is still required.
+Two notes. First, who files is not the same as who pays: the economic cost is set by price and contract. Second, if you plan to sell delivered duty paid and act as importer of record without an establishment in the CBAM area, and authorisation is required, CBAM requires your indirect customs representative to act as the authorised CBAM declarant (Art 5(1a) and 5(2)), and for products covered by Article 4 of Regulation (EU) 2019/1020 or by the GPSR an EU-established operator is still required.
 
 For the wider trade-offs between distributor, partnership and subsidiary, see [entry model choice](/en/insights/entry-model-choice).
 
@@ -106,7 +108,7 @@ If the test fails on data readiness or margin and your product does not need EU 
 ### Does a Turkish company need an EU entity to sell into the EU?
 Not necessarily. For products covered by Article 4 of Regulation (EU) 2019/1020 or by the GPSR, an economic operator established in the EU must be responsible, but that can be your importer, distributor or an authorised representative rather than your own company.
 ### Who pays CBAM on my steel or aluminium goods?
-The authorised CBAM declarant in the EU buys and surrenders certificates; in practice the cost is negotiated into your price. Your emissions data drives the amount. Our notes on [CBAM declarations from 2027](/en/insights/cbam-declaration-draft-rules-2027-turkish-suppliers) and [default values](/en/insights/cbam-default-values-2026-turkish-steel-aluminium) cover the detail.
+The authorised CBAM declarant buys and surrenders certificates; in practice the cost is negotiated into your price. Your emissions data drives the amount. Our notes on [CBAM declarations from 2027](/en/insights/cbam-declaration-draft-rules-2027-turkish-suppliers) and [default values](/en/insights/cbam-default-values-2026-turkish-steel-aluminium) cover the detail.
 ### Does the Customs Union remove these costs?
 No. Decision No 1/95 abolished customs duties and charges having equivalent effect between the EU and Türkiye for products other than agricultural products (Arts 2 and 4). CBAM applies to goods originating in Türkiye, which is not among the countries exempted in Annex III, and EU product rules remain conditions for placing goods on the market.
 ### How early should compliance cost enter the business case?
@@ -141,4 +143,5 @@ All accessed 16 December 2026 (Istanbul time) unless stated.
 - 12. European Commission, DG ENV, "Groundbreaking EU deforestation law to apply from end of year", 15 Dec 2026 — https://environment.ec.europa.eu/news/groundbreaking-eu-deforestation-law-apply-end-year-2026-12-15_en
 - 13. European Commission, "European Product Act" page (proposal COM(2026) 1184, 10 Dec 2026) — https://single-market-economy.ec.europa.eu/single-market/goods/european-product-act_en
 - 14. European Commission, Access2Markets — https://trade.ec.europa.eu/access-to-markets/en/home
+- 15. European Commission, information notice on CBAM under the EEA Agreement (sections 1 and 3) — https://taxation-customs.ec.europa.eu/document/download/8d8c0277-4fcb-4148-a919-7e0ed5a18b68_en
 :::

@@ -41,7 +41,9 @@ Genel Ürün Güvenliği Tüzüğü (GPSR, (AB) 2023/988), tüketiciler için ta
 
 ### 2. Karbon ve tedarik zinciri verisi
 
-SKDM maliyetinin muhatabı yetkili SKDM beyancısı: AB üye devletinde yerleşik ithalatçı ya da onun dolaylı gümrük temsilcisi. İthalatçı AB'de yerleşik değilse bu statüyü dolaylı gümrük temsilcisinin alması gerekiyor (Madde 5). Bir takvim yılında SKDM kapsamındaki ithalatı toplam 50 ton net kütleyi geçmeyen ithalatçılar muaf (Madde 2a ve Ek VII). Beyancılar sertifikayı kendi üye devletlerindeki yetkili makamdan satın alıyor; fiyat AB ETS ihale fiyatlarını izliyor: 2026'da çeyreklik, 2027'den itibaren haftalık ortalama (Avrupa Komisyonu, SKDM kesin dönem sayfası).
+SKDM yetkisi gerektiğinde beyancı, kural olarak SKDM alanında yerleşik ithalatçı veya dolaylı gümrük temsilcisidir. Bu alanın dışında yerleşik ithalatçı, yetkili bir dolaylı temsilci kullanır (Madde 5). Muafiyet, aynı ithalatçının bir takvim yılındaki kapsamdaki çimento, gübre, demir-çelik ve alüminyum ithalatının toplam net ağırlığı 50 tonu aşmıyorsa uygulanır (Madde 2a ve Ek VII). Elektrik ve hidrojen bu muafiyete girmez. Eşik aşıldığında yükümlülükler yalnızca aşan kısma değil, o yılın ilgili tüm ithalatına uygulanır. 1 Ocak 2027’den itibaren AB, Norveç ve İzlanda’ya yapılan ithalat birlikte hesaplanır; bu alandaki SKDM yetkileri karşılıklı tanınır.
+
+Beyancılar sertifikayı yerleşik oldukları ülkedeki yetkili makamdan satın alıyor; fiyat AB ETS ihale fiyatlarını izliyor: 2026'da çeyreklik, 2027'den itibaren haftalık ortalama (Avrupa Komisyonu, SKDM kesin dönem sayfası).
 
 Türk tedarikçi olarak sertifika satın almıyorsunuz; ama alıcınızın kaç sertifikaya ihtiyaç duyacağını ve varsayılan değerlere düşüp düşmeyeceğini sizin emisyon veriniz belirliyor. Türkiye, Ek III'te muaf tutulan ülkeler arasında değil. Bu yüzden veri kalitesi arka ofis işi değil, doğrudan fiyat kalemi. Aynı mantık, EUDR kapsamında kalan ahşap ve kauçuk ürünleri gibi mallar için de geçerli: alıcı, tedarik zincirinden parsel konumunu istiyor.
 
@@ -53,14 +55,14 @@ Yasal yükümlülüklerin üstüne AB'li müşteriler soru formları gönderiyor
 
 | Giriş modeli | AB'deki iktisadi işletmeci (ürün mevzuatı) | Yetkili SKDM beyancısı | Sizin taşıdığınız | Geri dönülebilirlik |
 | --- | --- | --- | --- | --- |
-| İthalatı kendisi yapan AB'li alıcıya doğrudan ihracat | Alıcı (ithalatçı olarak) | Alıcı ya da dolaylı gümrük temsilcisi (yılda 50 tonun üzerinde) | Teknik dosya, emisyon verisi, etiket bilgileri; SKDM maliyeti fiyatta pazarlık konusu | Yüksek |
+| İthalatı kendisi yapan AB'li alıcıya doğrudan ihracat | Alıcı (ithalatçı olarak) | Alıcı ya da dolaylı gümrük temsilcisi (yetki gerektiğinde) | Teknik dosya, emisyon verisi, etiket bilgileri; SKDM maliyeti fiyatta pazarlık konusu | Yüksek |
 | AB'de distribütör | Distribütör (ithalatçı olarak) | Distribütör ya da gümrük temsilcisi | Yukarıdakilerin hepsi, artı distribütör marjı ve onun müşterileri için veri | Orta; çıkış şartlarına bağlı |
 | AB'de kendi şirketiniz (ithalat ve satış) | Bağlı şirketiniz, ithalatçı olarak (AB'de yerleşik işletmeci şartı varsa) | Bağlı şirketiniz; ithalattan önce başvurmalı (Madde 5(1)) | Kendi bilançonuzdan sertifika alımı, kayıtlar, uyum personeli, sabit giderler | Düşük |
 | AB'li bir marka için fason ya da özel markalı üretim | Genellikle markanın ithalatçısı ya da, ithalatı kendisi yapıyorsa, markanın kendisi; kendi adıyla satan marka imalatçı sayılır (örneğin Makine Tüzüğü Madde 17) | Marka ya da ithalatçısı | Sözleşmeyle veri ve teknik girdi; müşteriye erişim sınırlı | Orta |
 
 Tablo olağan durumu gösterir. İthalatçının, dolayısıyla beyancının kim olduğu her işlemde teslim şekline (Incoterms) ve sözleşmeye bağlıdır.
 
-İki not. Birincisi, beyan eden ile ödeyen aynı kişi değil: ekonomik maliyeti fiyat ve sözleşme belirler. İkincisi, gümrük vergileri ödenmiş teslim (DDP) satan ve AB'de yerleşik olmadan ithalatçı olarak görünmeyi planlayan bir ihracatçı için SKDM'de dolaylı gümrük temsilcisinin yetkili beyancı olarak hareket etmesi gerekir (Madde 5(1a) ve 5(2)); (AB) 2019/1020 sayılı Tüzüğün 4. maddesi ya da GPSR kapsamındaki ürünlerde ise yine AB'de yerleşik bir işletmeci gerekir.
+İki not. Birincisi, beyan eden ile ödeyen aynı kişi değil: ekonomik maliyeti fiyat ve sözleşme belirler. İkincisi, gümrük vergileri ödenmiş teslim (DDP) satan ve SKDM alanında yerleşik olmadan ithalatçı olarak görünmeyi planlayan bir ihracatçı için yetki gerektiğinde SKDM'de dolaylı gümrük temsilcisinin yetkili beyancı olarak hareket etmesi gerekir (Madde 5(1a) ve 5(2)); (AB) 2019/1020 sayılı Tüzüğün 4. maddesi ya da GPSR kapsamındaki ürünlerde ise yine AB'de yerleşik bir işletmeci gerekir.
 
 Distribütör, ortaklık ve bağlı şirket arasındaki daha geniş tercih için: [pazara giriş modeli](/tr/icgoruler/pazara-giris-modeli).
 
@@ -106,7 +108,7 @@ Test veri hazırlığında ya da marjda takılıyorsa ve ürününüzün başka 
 ### Türk şirketinin AB'ye satmak için AB'de şirket kurması gerekir mi?
 Her zaman değil. (AB) 2019/1020 sayılı Tüzüğün 4. maddesi ya da GPSR kapsamındaki ürünlerde AB'de yerleşik bir iktisadi işletmecinin sorumlu olması gerekir; ama bu kendi şirketiniz değil, ithalatçınız, distribütörünüz ya da yetkili temsilciniz olabilir.
 ### Çelik ya da alüminyum ürünlerimde SKDM'yi kim öder?
-Sertifikaları AB'deki yetkili SKDM beyancısı alır ve teslim eder; pratikte maliyet fiyatınızda pazarlık konusu olur. Tutarı sizin emisyon veriniz belirler. Ayrıntılar [SKDM beyanı 2027](/tr/icgoruler/skdm-beyani-2027-taslak-uygulama-tuzugu) ve [varsayılan değerler](/tr/icgoruler/skdm-varsayilan-degerler-2026-gercek-emisyon) yazılarımızda yer alıyor.
+Sertifikaları yetkili SKDM beyancısı alır ve teslim eder; pratikte maliyet fiyatınızda pazarlık konusu olur. Tutarı sizin emisyon veriniz belirler. Ayrıntılar [SKDM beyanı 2027](/tr/icgoruler/skdm-beyani-2027-taslak-uygulama-tuzugu) ve [varsayılan değerler](/tr/icgoruler/skdm-varsayilan-degerler-2026-gercek-emisyon) yazılarımızda yer alıyor.
 ### Gümrük Birliği bu maliyetleri ortadan kaldırmıyor mu?
 Hayır. Ortaklık Konseyi'nin 1/95 sayılı Kararı, tarım ürünleri dışındaki ürünlerde AB ile Türkiye arasındaki gümrük vergilerini ve eş etkili vergileri kaldırdı (Madde 2 ve 4). SKDM ise Türkiye menşeli mallara uygulanıyor; Türkiye, Ek III'te muaf tutulan ülkeler arasında değil; AB ürün mevzuatı da piyasaya arzın şartı olmaya devam ediyor.
 ### Uyum maliyeti iş planına ne zaman girmeli?
@@ -141,4 +143,5 @@ Aksi belirtilmedikçe tüm sayfalara erişim: 16 Aralık 2026 (İstanbul saati).
 - 12. Avrupa Komisyonu, DG ENV, "Groundbreaking EU deforestation law to apply from end of year", 15 Aralık 2026 — https://environment.ec.europa.eu/news/groundbreaking-eu-deforestation-law-apply-end-year-2026-12-15_en
 - 13. Avrupa Komisyonu, "European Product Act" sayfası (COM(2026) 1184 önerisi, 10 Aralık 2026) — https://single-market-economy.ec.europa.eu/single-market/goods/european-product-act_en
 - 14. Avrupa Komisyonu, Access2Markets — https://trade.ec.europa.eu/access-to-markets/en/home
+- 15. Avrupa Komisyonu, SKDM’nin AEA Anlaşması kapsamında uygulanmasına ilişkin bilgi notu (bölüm 1 ve 3) — https://taxation-customs.ec.europa.eu/document/download/8d8c0277-4fcb-4148-a919-7e0ed5a18b68_en
 :::
