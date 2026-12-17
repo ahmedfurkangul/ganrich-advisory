@@ -6,6 +6,9 @@ import type { Lang } from "./content";
 export type GuideNextStep = { target: string } & Record<Lang, { title: string; body: string }>;
 
 export const guideNextSteps: Record<string, GuideNextStep> = {
+  guideEuMarketEntry2027: { target: "serviceMarket",
+    en: { title: "Pricing compliance cost into your EU entry decision?", body: "We compare entry models by who carries the carbon, product and data obligations, test the margin after those costs and set out what to fund before and after the first EU buyer." },
+    tr: { title: "AB'ye giriş kararınızda uyum maliyetini fiyatlıyor musunuz?", body: "Giriş modellerini karbon, ürün ve veri yükümlülüklerini kimin taşıdığına göre karşılaştırır, bu maliyetlerden sonra marjı test eder ve ilk AB alıcısından önce ve sonra neye kaynak ayrılacağını ortaya koyarız." } },
   guideMachinery2027: { target: "solutionMachinery",
     en: { title: "See which machines can ship after 20 January.", body: "We sort your product families by the date they reach the EU market, the conformity route and the technical-file work still open before 20 January 2027." },
     tr: { title: "20 Ocak'tan sonra hangi makinelerin sevk edilebileceğini görün.", body: "Ürün ailelerinizi AB pazarına arz tarihine, uygunluk yoluna ve 20 Ocak 2027'den önce teknik dosyada kalan işe göre ayırırız." } },
