@@ -25,7 +25,9 @@ Practically: your EU buyer, if it is a large or medium company, must be able to 
 
 EUDR covers seven commodities: cattle, cocoa, coffee, oil palm, rubber, soya and wood, plus listed derived products such as chocolate, tyres, paper and furniture (European Commission, DG ENV, accessed 2 Nov 2026). Scope is decided by the customs codes in Annex I of Regulation (EU) 2023/1115, not by what the product is called in your catalogue (Reg. (EU) 2023/1115, Annex I as amended by Delegated Regulation (EU) 2026/2102, OJ 17 Sep 2026).
 
-Check every product line you ship to the EU against Annex I using its CN code. Typical Turkish hits include sawn wood, panels, pulp, paper and printed matter, wooden furniture, tyres and other natural-rubber products, and processed cocoa or coffee. Cattle hides and leather are no longer on the list (see below).
+Check every product line you ship to the EU against Annex I using its CN code. Typical Turkish hits include sawn wood, panels, listed pulp and paper products under CN Chapters 47 and 48, wooden furniture, tyres and other natural-rubber products, and processed cocoa or coffee. Cattle hides and leather are no longer on the list (see below).
+
+[Regulation (EU) 2025/2650](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202502650#page=17) removed the former ex Chapter 49 entry for printed matter. For printed paper products or packaging classified elsewhere, check the actual CN code against Annex I.
 
 ## Who files what: operator, downstream operator, trader
 
