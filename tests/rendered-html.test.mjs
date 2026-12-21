@@ -2269,8 +2269,8 @@ test("solution and calendar pages list related guides, newest revision first, at
 
 test("publishes the Machinery Regulation 2027 guide in both languages with FAQ markup, sitemap entries and library cards", async () => {
   const pages = [
-    ["/en/insights/machinery-regulation-2027-turkish-manufacturers", "Machinery Regulation 2027: What Turkish Makers Should Check", "The EU Machinery Regulation and Türkiye's new machinery safety rules apply from 20 January 2027. Standards status, notified bodies and what to fix before then.", "/tr/icgoruler/makine-emniyeti-yonetmeligi-2027-imalatci", "Machinery Regulation 2027: what Turkish machinery makers should check before 20 January", /href="\/en\/insights\/cra-compliance-without-harmonised-standards"/, /Status: current as of 16 December 2026/, /Ganrich Advisory is not a law firm\./, /See which machines can ship after 20 January\./, 59, 159],
-    ["/tr/icgoruler/makine-emniyeti-yonetmeligi-2027-imalatci", "Makine Emniyeti Yönetmeliği 2027: İmalatçı Neye Bakmalı?", "AB Makine Tüzüğü ve yeni Makine Emniyeti Yönetmeliği 20 Ocak 2027'de uygulanıyor. Standart listesi, onaylanmış kuruluş ve teknik dosyada kalan işler neler?", "/en/insights/machinery-regulation-2027-turkish-manufacturers", "Makine Emniyeti Yönetmeliği 2027: Türk makine imalatçısı 20 Ocak'tan önce neyi kontrol etmeli?", /href="\/tr\/icgoruler\/cra-uyumu-standart-yokken-turk-uretici"/, /Durum: 16 Aralık 2026 itibarıyla güncel/, /Ganrich Advisory bir hukuk bürosu değildir\./, /20 Ocak'tan sonra hangi makinelerin sevk edilebileceğini görün\./, 56, 155],
+    ["/en/insights/machinery-regulation-2027-turkish-manufacturers", "Machinery Regulation 2027: What Turkish Makers Should Check", "The EU Machinery Regulation and Türkiye's new machinery safety rules apply from 20 January 2027. Standards status, notified bodies and what to fix before then.", "/tr/icgoruler/makine-emniyeti-yonetmeligi-2027-imalatci", "Machinery Regulation 2027: what Turkish machinery makers should check before 20 January", /href="\/en\/insights\/cra-compliance-without-harmonised-standards"/, /Status: current as of 21 December 2026/, /Ganrich Advisory is not a law firm\./, /See which machines can ship after 20 January\./, 59, 159],
+    ["/tr/icgoruler/makine-emniyeti-yonetmeligi-2027-imalatci", "Makine Emniyeti Yönetmeliği 2027: İmalatçı Neye Bakmalı?", "AB Makine Tüzüğü ve yeni Makine Emniyeti Yönetmeliği 20 Ocak 2027'de uygulanıyor. Standart listesi, onaylanmış kuruluş ve teknik dosyada kalan işler neler?", "/en/insights/machinery-regulation-2027-turkish-manufacturers", "Makine Emniyeti Yönetmeliği 2027: Türk makine imalatçısı 20 Ocak'tan önce neyi kontrol etmeli?", /href="\/tr\/icgoruler\/cra-uyumu-standart-yokken-turk-uretici"/, /Durum: 21 Aralık 2026 itibarıyla güncel/, /Ganrich Advisory bir hukuk bürosu değildir\./, /20 Ocak'tan sonra hangi makinelerin sevk edilebileceğini görün\./, 56, 155],
   ];
   const [sitemap, enFeed, trFeed, llms] = await Promise.all([
     render("/sitemap.xml").then(response => response.text()),
@@ -2294,7 +2294,7 @@ test("publishes the Machinery Regulation 2027 guide in both languages with FAQ m
     assert.match(html, /hrefLang="x-default" href="https:\/\/ganrichadvisory\.com\/en\/insights\/machinery-regulation-2027-turkish-manufacturers"/);
     assert.match(html, /"@type":"Article"/);
     assert.match(html, /"datePublished":"2026-12-16"/);
-    assert.match(html, /"dateModified":"2026-12-16"/);
+    assert.match(html, /"dateModified":"2026-12-21"/);
     assert.match(html, /"@type":"FAQPage"/);
     assert.match(html, /property="og:image"[^>]*\/og\/(en|tr)\/guideMachinery2027\.png/);
     assert.match(html, /name="twitter:image"[^>]*\/og\/(en|tr)\/guideMachinery2027\.png/);
@@ -2303,7 +2303,7 @@ test("publishes the Machinery Regulation 2027 guide in both languages with FAQ m
     assert.match(text, statusLine, `${path} status line`);
     assert.match(text, disclaimer, `${path} disclaimer`);
     assert.match(text, nextStep, `${path} next step`);
-    assert.match(text, /15 (December|Aralık) 2026/, `${path} checked date`);
+    assert.match(text, /21 (December|Aralık) 2026/, `${path} checked date`);
     assert.match(html, /href="https:\/\/eur-lex\.europa\.eu\/eli\/reg\/2023\/1230\/oj"/, `${path} links 2023/1230`);
     assert.match(html, /href="https:\/\/eur-lex\.europa\.eu\/legal-content\/EN\/TXT\/PDF\/\?uri=CELEX:32023R1230R%2801%29"/, `${path} links the corrigendum`);
     assert.match(html, /href="https:\/\/webgate\.ec\.europa\.eu\/single-market-compliance-space\/#\/notified-bodies"/, `${path} links NANDO`);
@@ -2311,7 +2311,7 @@ test("publishes the Machinery Regulation 2027 guide in both languages with FAQ m
     assert.match(html, /<table>/, `${path} checklist table`);
     const block = sitemap.split("<url>").find(part => part.includes(`https://ganrichadvisory.com${path}</loc>`));
     assert.ok(block, `${path} in sitemap`);
-    assert.equal(block.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1], "2026-12-16", `${path} lastmod`);
+    assert.equal(block.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1], "2026-12-21", `${path} lastmod`);
     const feed = path.startsWith("/en/") ? enFeed : trFeed;
     assert.ok(feed.includes(`<link>https://ganrichadvisory.com${path}</link>`), `${path} in feed`);
     assert.ok(feed.includes(`<title>${escapeFeedXml(title)}</title>`), `${path} feed title`);
