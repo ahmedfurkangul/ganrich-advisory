@@ -5,7 +5,9 @@ description: EUDR applies to large and medium operators from 30 December 2026. W
 h1: EUDR 30 December 2026: what your EU buyer will ask you to send, and by when
 ---
 
-If your EU customer has started sending questionnaires about "EUDR", "geolocation" or a "DDS reference", you are not alone. After two postponements, the EU Deforestation Regulation, Regulation (EU) 2023/1115, now applies to large and medium operators from 30 December 2026 (European Commission, DG ENV, accessed 2 Nov 2026). That is about eight weeks from the planned publication date.
+If your EU customer has started sending questionnaires about "EUDR", "geolocation" or a "DDS reference", you are not alone. After two postponements, the EU Deforestation Regulation, Regulation (EU) 2023/1115, now applies to large and medium operators from 30 December 2026 (European Commission, DG ENV, accessed 2 Nov 2026).
+
+**Update, 21 December 2026.** On 15 December 2026 the European Commission's Directorate-General for Environment (DG ENV) reported that the EU Deforestation Regulation (EUDR) "will gradually begin to apply from 30 December onwards". The news item says compliance "kicks in at the end of the month for all concerned goods arriving in the EU" and that the EUDR Information System, where a due diligence statement or simplified declaration is submitted, "is already up and running" ([European Commission, DG ENV, 15 December 2026](https://environment.ec.europa.eu/news/groundbreaking-eu-deforestation-law-apply-end-year-2026-12-15_en)). The dates below are unchanged.
 
 Most of what is written about EUDR is addressed to the EU importer. This article is written for the other side of the table: the Turkish exporter, processor or supply-chain manager who has to produce the evidence. It is cross-sector. For wood and furniture specifically, see our [EUDR checklist for Turkish wood and furniture exporters](/en/insights/report/eudr-checklist-turkish-wood-furniture-204bc82e).
 
@@ -80,14 +82,14 @@ The Regulation requires the operator, before placing a product on the market, to
 
 Commission Delegated Regulation (EU) 2026/2102 adds new products to EUDR scope from 30 December 2027, including soluble coffee, certain palm oil derivatives and frozen cattle tongues (European Commission, DG ENV, accessed 2 Nov 2026). Food exporters who assumed they were outside EUDR should recheck their CN codes against the delegated act.
 
-## An eight-week action list
+## Action list to 30 December
 
 1. Week 1: map every EU-bound product line to its CN code and check it against Annex I.
 2. Week 1-2: ask each EU buyer in writing what format they want: their own portal, a spreadsheet, or a DDS reference.
 3. Week 2-4: collect plot geolocation and legality documents from upstream suppliers; flag gaps by supplier.
 4. Week 3-6: run deforestation checks on plots against the 31 December 2020 cut-off, or confirm who will.
 5. Week 5-8: build a repeatable batch-level file that links each shipment to its plots and documents.
-6. Throughout: recheck the Commission page for any change; we last confirmed the dates on 2 November 2026.
+6. Throughout: recheck the Commission page for any change; we last confirmed the dates on 21 December 2026.
 
 Track related deadlines on our [EU regulation calendar](/en/insights/eu-regulation-calendar), and see how we organise supplier data in [supplier sustainability data](/en/solutions/supplier-sustainability-data).
 
@@ -112,4 +114,5 @@ Not sure where you stand? Take the [EUDR readiness check](/en/decision-lab/eudr-
 - Regulation (EU) 2025/2650 of 19 Dec 2025 (OJ 23 Dec 2025), EUR-Lex (text read 2 Nov 2026): https://eur-lex.europa.eu/eli/reg/2025/2650/oj
 - Commission Delegated Regulation (EU) 2026/2102 of 13 July 2026 (OJ L, 17.9.2026), EUR-Lex: https://eur-lex.europa.eu/eli/reg_del/2026/2102/oj (read live 2 Nov 2026)
 - Commission Implementing Regulation (EU) 2025/1093 (country classification; Türkiye listed low risk), EUR-Lex: https://eur-lex.europa.eu/eli/reg_impl/2025/1093/oj/eng (read live 2 Nov 2026)
+- European Commission, DG ENV, "Groundbreaking EU deforestation law to apply from end of year" (news article, 15 December 2026): https://environment.ec.europa.eu/news/groundbreaking-eu-deforestation-law-apply-end-year-2026-12-15_en
 :::

@@ -5,7 +5,9 @@ description: EUDR 30 Aralık 2026'da büyük ve orta ölçekli işletmecilere uy
 h1: EUDR 30 Aralık 2026: AB alıcınız sizden hangi belgeyi, ne zamana kadar isteyecek?
 ---
 
-30 Aralık 2026. AB'nin Ormansızlaşmanın Önlenmesi Tüzüğü (EUDR, (AB) 2023/1115 sayılı Tüzük), iki kez ertelendikten sonra büyük ve orta ölçekli işletmeciler için bu tarihte uygulanmaya başlıyor (Avrupa Komisyonu, DG ENV, erişim 2 Kasım 2026). Planlanan yayın tarihi itibarıyla geriye yaklaşık sekiz hafta kalıyor.
+30 Aralık 2026. AB'nin Ormansızlaşmanın Önlenmesi Tüzüğü (EUDR, (AB) 2023/1115 sayılı Tüzük), iki kez ertelendikten sonra büyük ve orta ölçekli işletmeciler için bu tarihte uygulanmaya başlıyor (Avrupa Komisyonu, DG ENV, erişim 2 Kasım 2026).
+
+**Güncelleme, 21 Aralık 2026.** Avrupa Komisyonu Çevre Genel Müdürlüğü (DG ENV), 15 Aralık 2026 tarihli haberinde AB Ormansızlaşma Tüzüğü'nün (EUDR) "30 Aralık'tan itibaren kademeli olarak uygulanmaya başlayacağını" bildirdi. Haber, yükümlülüklerin ay sonunda AB'ye gelen ilgili tüm mallar için başlayacağını ve özen yükümlülüğü beyanı ya da basitleştirilmiş beyanın verildiği EUDR Bilgi Sistemi'nin hâlihazırda çalıştığını belirtiyor ([Avrupa Komisyonu, DG ENV, 15 Aralık 2026](https://environment.ec.europa.eu/news/groundbreaking-eu-deforestation-law-apply-end-year-2026-12-15_en)). Aşağıdaki tarihler değişmedi.
 
 AB'deki müşteriniz "coğrafi konum", "DDS referans numarası" ya da "özen yükümlülüğü" konulu bir form gönderdiyse yalnız değilsiniz. EUDR üzerine yazılanların çoğu AB'deki ithalatçıya sesleniyor. Bu yazı ise masanın öbür tarafına, yani belgeyi hazırlaması gereken Türk ihracatçıya, fason üreticiye ve tedarik zinciri yöneticisine odaklanıyor ve sektörler arası bir bakış sunuyor. Yalnızca ahşap ve mobilya ile ilgileniyorsanız [ahşap ve mobilya ihracatçıları için EUDR kontrol listemize](/tr/icgoruler/rapor/eudr-kontrol-listesi-ahsap-mobilya-a607fc4b) bakabilirsiniz.
 
@@ -82,14 +84,14 @@ Tüzük işletmeciye, ürünü piyasaya arz etmeden önce bilgi toplama, riski d
 
 (AB) 2026/2102 sayılı Komisyon Yetki Devrine Dayanan Tüzüğü, aralarında çözünür (hazır) kahve, bazı palmiye yağı türevleri ve dondurulmuş sığır dilinin bulunduğu yeni ürünleri 30 Aralık 2027'den itibaren EUDR kapsamına alıyor (Avrupa Komisyonu, DG ENV, erişim 2 Kasım 2026). Kapsam dışında olduğunu düşünen gıda ihracatçıları GTİP'lerini bu tüzükle yeniden kontrol etmeli.
 
-## Sekiz haftalık eylem listesi
+## 30 Aralık'a kadar eylem listesi
 
 1. 1. hafta: AB'ye giden her ürün satırını GTİP ile eşleyin, Ek I ile karşılaştırın.
 2. 1-2. hafta: her AB alıcınıza yazılı olarak hangi formatı istediğini sorun: kendi portalı mı, tablo mu, DDS referansı mı?
 3. 2-4. hafta: tedarikçilerden parsel koordinatı ve yasallık belgelerini toplayın; eksikleri tedarikçi bazında işaretleyin.
 4. 3-6. hafta: parsellerin 31 Aralık 2020 kesim tarihine göre kontrolünü yaptırın ya da kimin yapacağını netleştirin.
 5. 5-8. hafta: her sevkiyatı parsel ve belgelerine bağlayan, parti bazlı ve tekrarlanabilir bir dosya kurun.
-6. Sürekli: Komisyon sayfasını takip edin; tarihleri en son 2 Kasım 2026'da kontrol ettik.
+6. Sürekli: Komisyon sayfasını takip edin; tarihleri en son 21 Aralık 2026'da kontrol ettik.
 
 İlgili tarihler için [AB mevzuat takvimimize](/tr/icgoruler/ab-mevzuat-takvimi), tedarikçi verisini nasıl düzenlediğimiz için [tedarikçi sürdürülebilirlik verisi](/tr/cozumler/tedarikci-surdurulebilirlik-verisi) sayfasına bakabilirsiniz.
 
@@ -111,4 +113,5 @@ Nerede durduğunuzdan emin değil misiniz? [EUDR hazırlık testini](/tr/karar-l
 - Avrupa Komisyonu, DG ENV bülteni, (AB) 2025/2650 yayımı (Aralık 2025; yürürlük 26 Aralık 2025)
 - (AB) 2023/1115, (AB) 2024/3234, (AB) 2025/2650, (AB) 2026/2102 sayılı tüzükler, EUR-Lex
 - (AB) 2023/1115 ve (AB) 2025/2650 metinleri EUR-Lex'ten 2 Kasım 2026'da okundu.
+- Avrupa Komisyonu, DG ENV, "Groundbreaking EU deforestation law to apply from end of year" (haber, 15 Aralık 2026): https://environment.ec.europa.eu/news/groundbreaking-eu-deforestation-law-apply-end-year-2026-12-15_en
 :::
