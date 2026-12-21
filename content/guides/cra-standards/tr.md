@@ -9,6 +9,8 @@ Yönlendirici (router), endüstriyel kontrol cihazı, akıllı ev ürünü, yaz�
 
 Bir AB ürün mevzuatına uyumu göstermenin olağan yolu uyumlaştırılmış standarttır. CRA'da bu standartlar gecikti. Bu yazıda gecikme, yeni tarihler ve standartlar yokken üreticinin başvurabileceği yollar konusunda birincil metinlerin ne söylediğini derliyoruz.
 
+**Güncelleme, 21 Aralık 2026.** (AB) 2024/2847 sayılı Tüzüğün 35. maddesinin 2. fıkrası, üye devletlerin "Birlik'te uygunluk değerlendirmesi yapacak yeterli sayıda onaylanmış kuruluş bulunmasını" 11 Aralık 2026'ya kadar sağlamaya çalışmasını öngörüyor. Bu tarih geçti. Bu bir uygulama tarihi değil, üye devletlere yönelik bir hedef; CRA'nın ana yükümlülükleri 11 Aralık 2027'den itibaren uygulanacak (md. 71(2)). Standartlar tarafında ise 21 Aralık 2026 itibarıyla AB Resmî Gazetesi'nde CRA için atfı yayımlanmış bir uyumlaştırılmış standart bulamadık. Bu nedenle md. 27(1) kapsamındaki uygunluk varsayımı henüz doğmuyor. ([Tüzük metni, md. 35(2) ve 71(2)](https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng))
+
 **Güncelleme, 18 Kasım 2026.** Komisyon'un Siber Dayanıklılık Yasası'nın uygulanmasına ilişkin rehberi, 17 Kasım 2026'da AB Resmî Gazetesi'nde C/2026/6013 olarak yayımlandı. Metin, diğer konuların yanı sıra kapsamı, «esaslı değişiklik» kavramını, destek süresini ve raporlama yükümlülüklerini ele alıyor; ekonomik operatörler için bağlayıcı değil. Komisyon rehberi ilk olarak 27 Temmuz 2026'da kendi internet sitesinde yayımlamıştı.
 
 ## Standartlar gecikti: kayıtlar ne gösteriyor?
@@ -43,6 +45,7 @@ Planlama için iki nokta önemli. Bu tarihler standardizasyon kuruluşlarının 
 
 - **11 Haziran 2026:** onaylanmış kuruluşlara ilişkin kurallar (IV. Bölüm) uygulanmaya başladı.
 - **11 Eylül 2026:** 14. maddedeki raporlama yükümlülükleri uygulanmaya başladı.
+- **11 Aralık 2026:** üye devletlerin Birlik'te yeterli sayıda onaylanmış kuruluş bulunmasını sağlamaya çalışması öngörülen tarih (md. 35(2)).
 - **11 Aralık 2027:** Tüzüğün geri kalanı uygulanacak (md. 71(2)).
 
 14\. madde geriye de uzanıyor: 11 Aralık 2027'den önce piyasaya sunulmuş olanlar dahil kapsamdaki tüm ürünlere uygulanıyor (md. 69(3)). Diğer gereklilikler bu eski ürünlere ancak o tarihten sonra esaslı bir değişiklik geçirirlerse uygulanıyor (md. 69(2)).
@@ -93,7 +96,7 @@ Nerede durduğunuzu görmek için [CRA hazırlık testimizi](/tr/karar-laboratuv
 
 :::faq
 ### CRA için uyumlaştırılmış standart var mı?
-CEN-CENELEC, EN 40000-1-1 ve EN 40000-1-2'yi 2 Kasım 2026'da onayladı; ancak 17 Kasım 2026 itibarıyla ikisinin de atfı AB Resmî Gazetesi'nde yayımlanmadı. Uygunluk varsayımını yalnızca atıf yapılmış standartlar sağlıyor (md. 27(1)).
+CEN-CENELEC, EN 40000-1-1 ve EN 40000-1-2'yi 2 Kasım 2026'da onayladı; ancak 21 Aralık 2026 itibarıyla CRA için AB Resmî Gazetesi'nde atfı yayımlanmış bir uyumlaştırılmış standart bulamadık. Uygunluk varsayımını yalnızca atıf yapılmış standartlar sağlıyor (md. 27(1)).
 ### CRA'nın tarihleri ertelendi mi?
 Hayır. CRA 11 Aralık 2027'den itibaren uygulanıyor; raporlama 11 Eylül 2026'dan beri yürürlükte. Değişen yalnızca standardizasyon kuruluşlarının tarihleri; Komisyon bunu 10 Kasım 2026 tarihli kararla yaptı.
 ### Yeni standart tarihleri neler?
@@ -104,7 +107,7 @@ Varsayılan ürünlerde evet: modül A ile ve kullandığınız çözümleri anl
 14. madde raporlaması bu ürünlere şimdiden uygulanıyor. Diğer gereklilikler, 11 Aralık 2027'den önce piyasaya sunulan ürünlere ancak bu tarihten sonra esaslı bir değişiklik yapılırsa uygulanıyor.
 :::
 
-:::sources Kaynaklar (erişim 18 Kasım 2026)
+:::sources Kaynaklar (erişim 18 Kasım 2026; Tüzük metni 21 Aralık 2026'da yeniden kontrol edildi)
 - (AB) 2024/2847 sayılı Tüzük (Siber Dayanıklılık Yasası), AB Resmî Gazetesi L, 20.11.2024 (md. 14, 27, 32, 69, 71; Ek VII): https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng
 - Avrupa Komisyonu, 3 Şubat 2025 tarihli C(2025) 618 sayılı Uygulama Kararı (standardizasyon talebi, Ek I): https://ec.europa.eu/transparency/documents-register/api/files/C%282025%29618%5F1/de00000001069729?rendition=false
 - Komitoloji sicili, CMTD(2026)1607, Standartlar Komitesi: taslak uygulama kararı (Ares(2026)9002280, 23 Eylül 2026) ve oylama tutanağı (Ares(2026)10140870, 28 Ekim 2026): https://ec.europa.eu/transparency/comitology-register/screen/documents/D118113/1?lang=en (draft; voting sheet ref. V118783/01)

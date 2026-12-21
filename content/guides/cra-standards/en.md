@@ -9,6 +9,8 @@ If you make routers, industrial controllers, smart home devices, software or alm
 
 The usual way to show compliance with an EU product law is a harmonised standard. For the CRA, those standards are late. This article sets out what the primary texts say about the delay, the new dates, and the routes a manufacturer can use while the standards are not there.
 
+**Update, 21 December 2026.** Article 35(2) of Regulation (EU) 2024/2847 provides that Member States "shall strive to ensure, by 11 December 2026 that there is a sufficient number of notified bodies in the Union to carry out conformity assessments, in order to avoid bottlenecks and hindrances to market entry." That date has passed. It is a target for Member States, not an application date: the CRA's main obligations apply from 11 December 2027 (Art. 71(2)). On the standards side, as of 21 December 2026 we found no harmonised standard cited in the Official Journal for the CRA, so the presumption of conformity under Article 27(1) does not yet arise. ([Regulation text, Arts 35(2) and 71(2)](https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng))
+
 **Update, 18 November 2026.** The Commission's guidance on the application of the Cyber Resilience Act was published in the Official Journal on 17 November 2026 as C/2026/6013. It addresses, among other things, the Act's scope, the concept of «substantial modification», the support period and reporting obligations, and is not binding for economic operators. The Commission first published the guidance on its website on 27 July 2026.
 
 ## The standards are late: what the record shows
@@ -43,6 +45,7 @@ Two points matter for planning. These dates are for the standards organisations 
 
 - **11 June 2026:** rules on notified bodies (Chapter IV) apply.
 - **11 September 2026:** reporting obligations in Article 14 apply.
+- **11 December 2026:** date by which Member States were to strive to ensure a sufficient number of notified bodies in the Union (Art. 35(2)).
 - **11 December 2027:** the rest of the regulation applies (Art. 71(2)).
 
 Article 14 also reaches backwards. It applies to all in-scope products, including those placed on the market before 11 December 2027 (Art. 69(3)). Other requirements apply to those older products only if they undergo a substantial modification from that date (Art. 69(2)).
@@ -93,7 +96,7 @@ Our [CRA readiness check](/en/decision-lab/cra-readiness-check) shows where your
 
 :::faq
 ### Are there harmonised standards for the CRA yet?
-CEN-CENELEC ratified EN 40000-1-1 and EN 40000-1-2 on 2 November 2026, but as at 17 November 2026 neither has been cited in the Official Journal. Only cited standards give a presumption of conformity (Art. 27(1)).
+CEN-CENELEC ratified EN 40000-1-1 and EN 40000-1-2 on 2 November 2026, but as of 21 December 2026 we found no harmonised standard cited in the Official Journal for the CRA. Only cited standards give a presumption of conformity (Art. 27(1)).
 ### Did the CRA deadlines move?
 No. The CRA applies from 11 December 2027; reporting has applied since 11 September 2026. Only the deadlines for the standards organisations changed, by a Commission decision of 10 November 2026.
 ### What are the new standards deadlines?
@@ -104,7 +107,7 @@ For default products, yes, under module A, with documentation describing the sol
 Article 14 reporting applies to them already. Other requirements apply to products placed on the market before 11 December 2027 only if they are substantially modified from that date.
 :::
 
-:::sources Sources (accessed 18 November 2026)
+:::sources Sources (accessed 18 November 2026; Regulation text rechecked 21 December 2026)
 - Regulation (EU) 2024/2847 (Cyber Resilience Act), OJ L, 20.11.2024 (Art. 14, 27, 32, 69, 71; Annex VII): https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng
 - European Commission, Implementing Decision C(2025) 618 of 3 Feb 2025 (standardisation request, Annex I): https://ec.europa.eu/transparency/documents-register/api/files/C%282025%29618%5F1/de00000001069729?rendition=false
 - Comitology register, CMTD(2026)1607, Committee on Standards: draft implementing decision (Ares(2026)9002280, 23 Sep 2026) and voting sheet (Ares(2026)10140870, 28 Oct 2026): https://ec.europa.eu/transparency/comitology-register/screen/documents/D118113/1?lang=en (draft; voting sheet ref. V118783/01)
