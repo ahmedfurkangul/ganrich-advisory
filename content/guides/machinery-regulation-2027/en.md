@@ -5,7 +5,7 @@ description: The EU Machinery Regulation and Türkiye's new machinery safety rul
 h1: Machinery Regulation 2027: what Turkish machinery makers should check before 20 January
 ---
 
-*Status: current as of 16 December 2026 (Istanbul time).*
+*Status: current as of 21 December 2026 (Istanbul time).*
 
 On 20 January 2027 the EU Machinery Regulation, Regulation (EU) 2023/1230, starts to apply and the Machinery Directive 2006/42/EC is repealed (Arts 51(2) and 54, as corrected on 4 July 2023). Türkiye has moved in step: the Ministry of Industry and Technology published the Makine Emniyeti Yönetmeliği (2023/1230/AB) in the Resmî Gazete of 16 October 2026, No. 33402, and most of it takes effect on the same day (Yönetmelik Art 52).
 
@@ -35,16 +35,18 @@ Two cautions. First, what counts is the first making available of each unit on t
 
 Second, a valid EC type-examination certificate does not exempt a machine placed after 20 January from the rest of the Regulation: its declaration must refer to the Regulation and its technical file must cover the new Annex III requirements (EK-3 in the Turkish text) (Art 21 and Annexes IV and V). Ask your notified body early how it will treat existing certificates for machines placed after 20 January.
 
-## No standards list yet
+## Standards list adopted, Official Journal publication due 31 December
+
+**Update, 21 December 2026.** In a news item dated 17 December 2026, the European Commission announced that it had adopted around 800 harmonised standards to make compliance with the new Machinery Regulation, Regulation (EU) 2023/1230, easier and less costly. According to the Commission's "Machinery (MR)" harmonised standards page, the list of references will be published in the Official Journal of the European Union on 31 December 2026, before the Regulation replaces the Machinery Directive on 20 January 2027; the page also posts a preliminary full list. The presumption of conformity arises once the references are published in the Official Journal (Art 20(1)); as of 21 December 2026 that publication had not yet taken place. The standards on the list, and any restrictions, can be checked against manufacturers' own standards once the list is published on 31 December.
 
 A product that conforms to harmonised standards whose references are published in the Official Journal is presumed to meet the requirements those standards cover (Art 20(1); Yönetmelik Art 21(1)).
 
-The Directive-era list, Implementing Decision (EU) 2023/1586, is repealed with effect from 20 January 2027 by Implementing Decision (EU) 2026/2015 of 4 September 2026 (Art 2). The Commission's harmonised standards page says a new Implementing Decision for the Regulation is being prepared. It "will feature the vast majority" of the standards currently cited, will flag where they do not yet fully address new or updated requirements, and "can be expected before the end of this year" (accessed 15 December 2026; the page is undated). As of 15 December 2026 we found no list published under the Regulation.
+The Directive-era list, Implementing Decision (EU) 2023/1586, is repealed with effect from 20 January 2027 by Implementing Decision (EU) 2026/2015 of 4 September 2026 (Art 2). Until 15 December 2026 the Commission's harmonised standards page said a new Implementing Decision for the Regulation was being prepared and "can be expected before the end of this year"; the Commission has since announced the adopted list (see the update above).
 
 What this means for you:
 
-- **If the list is published before 20 January:** check your standards are on it and any restrictions; restricted parts give no presumption.
-- **If the list is late:** you may still apply the standards, but without presumption; show conformity requirement by requirement with risk assessment and test evidence.
+- **Once the list is published on 31 December:** check your standards are on it and any restrictions; restricted parts give no presumption.
+- **If publication slips past 31 December:** you may still apply the standards, but without presumption; show conformity requirement by requirement with risk assessment and test evidence.
 - **If your machine is in Annex I Part B:** module A (internal production control) is only available where category-specific harmonised standards or common specifications covering all relevant requirements have been applied (Regulation Art 25(3); Yönetmelik Art 26(3)). In our reading, until such a standard is listed under the Regulation, module A is hard to rely on for Part B; plan for a notified-body route.
 
 We set out the same logic for the Cyber Resilience Act in [CRA compliance without harmonised standards](/en/insights/cra-compliance-without-harmonised-standards).
@@ -93,21 +95,21 @@ Machines in your own warehouse in Türkiye have not yet been placed on the EU ma
 ### Is my EC type-examination certificate still valid?
 It stays valid until it expires (Regulation Art 52(2); Yönetmelik transitional Art 1(2)). The Regulation does not say whether it covers the new Annex III requirements for a machine first placed after 20 January, which still needs a declaration and technical file under the Regulation. Ask your notified body how it will treat the certificate for those units.
 ### Can I keep using the standards I use today?
-Yes, but presumption only arises for standards referenced in the Official Journal under Regulation (EU) 2023/1230 (Art 20(1)); as of 15 December 2026 no list had been published.
+Yes, but presumption only arises for standards referenced in the Official Journal under Regulation (EU) 2023/1230 (Art 20(1)); the Commission announced on 17 December 2026 that it had adopted around 800 standards, and the references are due to be published in the Official Journal on 31 December 2026.
 ### Does the Turkish regulation matter if I only export to the EU?
 Only if you also sell in Türkiye. The substance is the same, but details such as Turkish-language instructions and declaration translations differ.
 ### Does the Cyber Resilience Act also apply to my connected machine?
 It may. Most obligations of the Cyber Resilience Act, Regulation (EU) 2024/2847, apply from 11 December 2027 (Art 71(2)). The duty to report actively exploited vulnerabilities and severe incidents has applied since 11 September 2026, including to products already on the market (Art 14). See our [CRA page](/en/insights/cra).
 :::
 
-*This article is general analysis of the published texts as of 16 December 2026. It is not legal advice and does not replace advice on your specific products, contracts or shipments. Ganrich Advisory is not a law firm.*
+*This article is general analysis of the published texts as of 21 December 2026. It is not legal advice and does not replace advice on your specific products, contracts or shipments. Ganrich Advisory is not a law firm.*
 
 ## Further reading
 
 - Scope of a transition project: [Machinery Regulation transition](/en/solutions/machinery-regulation-transition)
 - Other EU dates: [EU regulation calendar](/en/insights/eu-regulation-calendar)
 
-All accessed 30 November 2026 (Istanbul time); sources 5, 10 and 11 rechecked on 15 December 2026. Details in sources_v2.md.
+All accessed 30 November 2026 (Istanbul time); sources 5, 10 and 11 rechecked on 15 December 2026; source 12 accessed on 21 December 2026. Details in sources_v2.md.
 
 :::sources Sources
 - 1. Regulation (EU) 2023/1230 on machinery, OJ L 165, 29.6.2023 — https://eur-lex.europa.eu/eli/reg/2023/1230/oj
@@ -121,4 +123,5 @@ All accessed 30 November 2026 (Istanbul time); sources 5, 10 and 11 rechecked on
 - 9. Directive 2006/42/EC, Art 12 and Annex IV — https://eur-lex.europa.eu/eli/dir/2006/42/oj
 - 10. European Commission, NANDO, bodies notified under Regulation (EU) 2023/1230, list dated 15.12.2026 — https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies
 - 11. Regulation (EU) 2024/2847 (Cyber Resilience Act), Arts 14 and 71 — https://eur-lex.europa.eu/eli/reg/2024/2847/oj ; European Commission, "Cyber Resilience Act – Reporting obligations" — https://digital-strategy.ec.europa.eu/en/policies/cra-reporting
+- 12. European Commission, "Commission adopts list of harmonised standards to simplify compliance and reduce costs for machinery manufacturers", 17.12.2026 — https://single-market-economy.ec.europa.eu/news/commission-adopts-list-harmonised-standards-simplify-compliance-and-reduce-costs-machinery-2026-12-17_en ; European Commission, "Machinery (MR)" harmonised standards page and preliminary list — https://single-market-economy.ec.europa.eu/single-market/goods/european-standards/harmonised-standards/machinery-mr_en
 :::
