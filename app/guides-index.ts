@@ -24,7 +24,7 @@ export const guideIndex: GuideIndexEntry[] = [
  {
   "key": "guideMachinery2027",
   "solution": "solutionMachinery",
-  "updated": "2026-12-16",
+  "updated": "2026-12-21",
   "topic": {
    "en": "Machinery Regulation",
    "tr": "Makine Tüzüğü"
@@ -263,7 +263,7 @@ export const guideIndex: GuideIndexEntry[] = [
  {
   "key": "guideCraStandards",
   "solution": "solutionCra",
-  "updated": "2026-11-18",
+  "updated": "2026-12-21",
   "topic": {
    "en": "CRA",
    "tr": "CRA"
@@ -280,7 +280,7 @@ export const guideIndex: GuideIndexEntry[] = [
  {
   "key": "guideEudr2026",
   "solution": "solutionEudr",
-  "updated": "2026-11-02",
+  "updated": "2026-12-21",
   "topic": {
    "en": "EUDR",
    "tr": "EUDR"

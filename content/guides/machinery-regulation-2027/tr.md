@@ -5,7 +5,7 @@ description: AB Makine Tüzüğü ve yeni Makine Emniyeti Yönetmeliği 20 Ocak 
 h1: Makine Emniyeti Yönetmeliği 2027: Türk makine imalatçısı 20 Ocak'tan önce neyi kontrol etmeli?
 ---
 
-*Durum: 16 Aralık 2026 itibarıyla güncel (İstanbul saati).*
+*Durum: 21 Aralık 2026 itibarıyla güncel (İstanbul saati).*
 
 20 Ocak 2027'de makine emniyetinde iki metin aynı gün devreye giriyor. AB tarafında (AB) 2023/1230 sayılı Makine Tüzüğü uygulanmaya başlıyor ve 2006/42/AT sayılı Makine Direktifi aynı tarihte yürürlükten kalkıyor (Tüzük md. 51(2) ve 54, 4 Temmuz 2023 tarihli tashihle). Türkiye'de Sanayi ve Teknoloji Bakanlığı'nın Makine Emniyeti Yönetmeliği (2023/1230/AB), 16 Ekim 2026 tarihli ve 33402 sayılı Resmî Gazete'de yayımlandı. Hükümlerinin çoğu aynı gün, 20 Ocak 2027'de yürürlüğe giriyor (Yönetmelik md. 52).
 
@@ -35,16 +35,18 @@ AB'ye satıyorsanız AB Tüzüğü, Türkiye'de piyasaya arz ediyorsanız Türk 
 
 İkincisi, geçerli bir AT tip inceleme belgesi, 20 Ocak'tan sonra ilk kez arz edilen makineyi Tüzüğün diğer şartlarından muaf tutmuyor: AB uygunluk beyanı yeni Tüzüğe atıf yapmalı, teknik dosya yeni temel gerekliliklerin (Ek III; Yönetmelikte EK-3) karşılandığını göstermelidir (Tüzük md. 21, Ek IV ve Ek V). Mevcut belgelerin 20 Ocak sonrası makineler için nasıl değerlendirileceğini onaylanmış kuruluşunuza erkenden sorun.
 
-## Standart listesi henüz yok
+## Standart listesi kabul edildi, Resmî Gazete yayımı 31 Aralık'ta
 
-En büyük belirsizlik burada. Tüzük, AB Resmî Gazetesi'nde referansı yayımlanmış uyumlaştırılmış standartlara uyan ürünün, standardın kapsadığı gerekliliklere uygun olduğunu varsayıyor (md. 20(1); Yönetmelik md. 21(1)).
+**Güncelleme, 21 Aralık 2026.** Avrupa Komisyonu, 17 Aralık 2026 tarihli haberinde yeni Makine Tüzüğüne (AB) 2023/1230 uyumu kolaylaştırmak için yaklaşık 800 uyumlaştırılmış standardı kabul ettiğini duyurdu. Komisyon'un "Machinery (MR)" uyumlaştırılmış standartlar sayfasına göre referans listesi 31 Aralık 2026'da AB Resmî Gazetesi'nde yayımlanacak; yani Tüzüğün 20 Ocak 2027'deki uygulama tarihinden önce. Sayfa ayrıca kararın ön listesini yayımladı. Uygunluk varsayımı, referanslar Resmî Gazete'de yayımlandığında doğar (md. 20(1)); 21 Aralık 2026 itibarıyla bu yayım henüz yapılmadı. Listedeki standartlar ve varsa kısıtlamaları, liste 31 Aralık'ta yayımlandıktan sonra imalatçıların kullandığı standartlarla karşılaştırılabilir.
 
-Direktif dönemindeki listeyi içeren (AB) 2023/1586 sayılı Uygulama Kararı, 4 Eylül 2026 tarihli (AB) 2026/2015 sayılı Kararla 20 Ocak 2027'den itibaren yürürlükten kaldırılıyor (md. 2). Komisyon'un uyumlaştırılmış standartlar sayfasına göre yeni Tüzük için bir Uygulama Kararı hazırlanıyor; hâlihazırda atıf yapılan standartların "büyük çoğunluğu" listeye girecek, yeni gereklilikleri tam karşılamayanlar için bu durum belirtilecek ve ilk liste "bu yıl sonundan önce" bekleniyor (sayfaya 15 Aralık 2026'da erişildi; sayfada tarih yok). 15 Aralık 2026 itibarıyla Tüzük kapsamında yayımlanmış bir standart listesi bulamadık.
+Tüzük, AB Resmî Gazetesi'nde referansı yayımlanmış uyumlaştırılmış standartlara uyan ürünün, standardın kapsadığı gerekliliklere uygun olduğunu varsayıyor (md. 20(1); Yönetmelik md. 21(1)).
+
+Direktif dönemindeki listeyi içeren (AB) 2023/1586 sayılı Uygulama Kararı, 4 Eylül 2026 tarihli (AB) 2026/2015 sayılı Kararla 20 Ocak 2027'den itibaren yürürlükten kaldırılıyor (md. 2). Komisyon'un uyumlaştırılmış standartlar sayfası 15 Aralık 2026'ya kadar yeni Tüzük için bir Uygulama Kararının hazırlandığını ve ilk listenin "bu yıl sonundan önce" beklendiğini belirtiyordu; Komisyon daha sonra kabul edilen listeyi duyurdu (bkz. yukarıdaki güncelleme).
 
 Bu sizin için ne anlama geliyor:
 
-- **Liste 20 Ocak'tan önce çıkarsa:** standardınızın listede olup olmadığına ve kısıtlama taşıyıp taşımadığına bakın; kısıtlamalı kısımlar için varsayım yok.
-- **Liste gecikirse:** standardı uygulayabilirsiniz ama varsayım doğmaz; uygunluğu her gereklilik için risk değerlendirmesi ve test kanıtıyla göstermeniz gerekir.
+- **Liste 31 Aralık'ta yayımlandığında:** standardınızın listede olup olmadığına ve kısıtlama taşıyıp taşımadığına bakın; kısıtlamalı kısımlar için varsayım yok.
+- **Yayım 31 Aralık'tan sonraya kalırsa:** standardı uygulayabilirsiniz ama varsayım doğmaz; uygunluğu her gereklilik için risk değerlendirmesi ve test kanıtıyla göstermeniz gerekir.
 - **EK-1 Kısım B'deki bir makineyse:** imalatçının tek başına yürüttüğü iç üretim kontrolü (Modül A), ancak o kategoriye özgü ve ilgili bütün gereklilikleri kapsayan uyumlaştırılmış standartlar veya ortak özellikler uygulanmışsa kullanılabiliyor (Tüzük md. 25(3); Yönetmelik md. 26(3)). Bizim okumamıza göre, kategoriye özgü bir standart Tüzük kapsamında listelenene kadar Kısım B'deki bir makinede Modül A'ya güvenmek zor; onaylanmış kuruluş üzerinden bir yol planlamak daha sağlam.
 
 Aynı mantığı Siber Dayanıklılık Yasası için de yazmıştık: [standart yokken CRA uyumu](/tr/icgoruler/cra-uyumu-standart-yokken-turk-uretici).
@@ -93,21 +95,21 @@ Türkiye'deki kendi deponuzda bekleyen makineler henüz AB pazarına arz edilmi�
 ### AT tip inceleme belgem geçerli mi?
 Süresi dolana kadar geçerli (Tüzük md. 52(2); Yönetmelik geçici md. 1(2)). Ancak Tüzük, bu belgenin 20 Ocak'tan sonra ilk kez arz edilen makine için yeni Ek III gerekliliklerini karşılayıp karşılamadığını söylemiyor. Bu makine için beyan ve teknik dosya yeni Tüzüğe göre hazırlanmalı; mevcut belgenin 20 Ocak sonrası birimler için nasıl değerlendirileceğini onaylanmış kuruluşunuza sorun.
 ### Bugün kullandığım standartlarla devam edebilir miyim?
-Uygulayabilirsiniz; ama uygunluk varsayımı yalnızca referansı (AB) 2023/1230 kapsamında AB Resmî Gazetesi'nde yayımlanmış standartlar için doğar (md. 20(1)). Komisyon ilk listeyi bu yıl sonundan önce bekliyor; 15 Aralık 2026 itibarıyla yayımlanmamıştı.
+Uygulayabilirsiniz; ama uygunluk varsayımı yalnızca referansı (AB) 2023/1230 kapsamında AB Resmî Gazetesi'nde yayımlanmış standartlar için doğar (md. 20(1)). Komisyon yaklaşık 800 standardı kabul ettiğini 17 Aralık 2026'da duyurdu; referansların 31 Aralık 2026'da AB Resmî Gazetesi'nde yayımlanması bekleniyor.
 ### Sadece AB'ye ihracat yapıyorsam Türk Yönetmeliği beni ilgilendirir mi?
 AB'de piyasaya arz, AB Tüzüğüne tabidir. Aynı makineyi Türkiye'de de satıyorsanız Yönetmelik uygulanır; esaslar aynıdır, Türkçe talimat ve beyan tercümesi gibi ayrıntılar farklıdır.
 ### Bağlantılı makinem Siber Dayanıklılık Yasası'na da girer mi?
 Girebilir. (AB) 2024/2847 sayılı Siber Dayanıklılık Yasası'nın yükümlülüklerinin çoğu 11 Aralık 2027'den itibaren uygulanacak (md. 71(2)). Aktif olarak istismar edilen açıkları ve ciddi olayları bildirme yükümlülüğü ise piyasadaki ürünler dahil 11 Eylül 2026'dan beri geçerli (md. 14). Ayrıntılar [CRA sayfamızda](/tr/icgoruler/cra).
 :::
 
-*Bu yazı, yayımlanmış metinlerin 16 Aralık 2026 itibarıyla genel bir analizidir; hukuki tavsiye değildir ve ürünlerinize, sözleşmelerinize veya sevkiyatlarınıza özgü danışmanlığın yerini tutmaz. Ganrich Advisory bir hukuk bürosu değildir.*
+*Bu yazı, yayımlanmış metinlerin 21 Aralık 2026 itibarıyla genel bir analizidir; hukuki tavsiye değildir ve ürünlerinize, sözleşmelerinize veya sevkiyatlarınıza özgü danışmanlığın yerini tutmaz. Ganrich Advisory bir hukuk bürosu değildir.*
 
 ## Daha fazlası
 
 - Geçiş projesinin kapsamı: [Makine Tüzüğüne geçiş](/tr/cozumler/makine-tuzugune-gecis)
 - Diğer AB tarihleri: [AB mevzuat takvimi](/tr/icgoruler/ab-mevzuat-takvimi)
 
-Hepsine 30 Kasım 2026'da (İstanbul saati) erişildi; 5, 10 ve 11 numaralı kaynaklar 15 Aralık 2026'da yeniden kontrol edildi. Ayrıntılar sources_v2.md dosyasında.
+Hepsine 30 Kasım 2026'da (İstanbul saati) erişildi; 5, 10 ve 11 numaralı kaynaklar 15 Aralık 2026'da yeniden kontrol edildi; 12 numaralı kaynak 21 Aralık 2026'da kontrol edildi. Ayrıntılar sources_v2.md dosyasında.
 
 :::sources Kaynaklar
 - 1. (AB) 2023/1230 sayılı Makine Tüzüğü, AB Resmî Gazetesi L 165, 29.6.2023 — https://eur-lex.europa.eu/eli/reg/2023/1230/oj
@@ -121,4 +123,5 @@ Hepsine 30 Kasım 2026'da (İstanbul saati) erişildi; 5, 10 ve 11 numaralı kay
 - 9. 2006/42/AT sayılı Makine Direktifi, md. 12 ve Ek IV — https://eur-lex.europa.eu/eli/dir/2006/42/oj
 - 10. Avrupa Komisyonu, NANDO, (AB) 2023/1230 kapsamında onaylanmış kuruluşlar listesi, 15.12.2026 tarihli — https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies
 - 11. (AB) 2024/2847 sayılı Siber Dayanıklılık Yasası, md. 14 ve 71 — https://eur-lex.europa.eu/eli/reg/2024/2847/oj ; Avrupa Komisyonu, "Cyber Resilience Act – Reporting obligations" — https://digital-strategy.ec.europa.eu/en/policies/cra-reporting
+- 12. Avrupa Komisyonu, "Commission adopts list of harmonised standards to simplify compliance and reduce costs for machinery manufacturers", 17.12.2026 — https://single-market-economy.ec.europa.eu/news/commission-adopts-list-harmonised-standards-simplify-compliance-and-reduce-costs-machinery-2026-12-17_en ; Avrupa Komisyonu, "Machinery (MR)" uyumlaştırılmış standartlar sayfası ve ön liste — https://single-market-economy.ec.europa.eu/single-market/goods/european-standards/harmonised-standards/machinery-mr_en
 :::
