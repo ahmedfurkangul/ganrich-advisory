@@ -3,6 +3,10 @@ import type { Lang } from "./content";
 // A two- or three-sentence answer at the top of each guide. Every claim here is
 // stated, with its source, in the guide body; update both together.
 export const guideShortAnswers: Record<string, Record<Lang, string>> = {
+  guideEudrCertWaste: {
+    en: "A listing in the Commission's new EUDR certification schemes repository, or a certificate from a listed scheme, is information your EU buyer may use in its risk assessment. It does not replace due diligence. Separately, the waste exemption covers only material that is waste in the legal sense. The Commission services' November 2026 working document, which is not legally binding, says sawmill sawdust and chips are by-products, so they stay in scope.",
+    tr: "Komisyon'un yeni EUDR sertifikasyon şemaları deposunda yer almak ya da listedeki bir şemanın sertifikasına sahip olmak, AB'deki alıcınızın risk değerlendirmesinde kullanabileceği bir bilgidir; özen yükümlülüğünün yerine geçmez. Atık muafiyeti ise yalnızca hukuki anlamda atık olan malzemeyi kapsar. Komisyon servislerinin hukuken bağlayıcı olmayan Kasım 2026 çalışma belgesine göre kereste fabrikası talaşı ve yongası yan üründür, dolayısıyla kapsamda kalır.",
+  },
   guideEuMarketEntry2027: {
     en: "For a Turkish manufacturer, the EU question in 2027 is no longer only \"is there demand at our price?\" It is also \"in the entry model we choose, who carries the carbon, product and data obligations, and does the margin survive once they are priced?\" The time to answer that is when the model is chosen, before a distributor is signed or an entity opened, not after the first order.",
     tr: "Türk üretici için 2027'de AB sorusu artık yalnızca \"bu fiyata talep var mı?\" değil. Asıl soru şu: \"Seçeceğimiz giriş modelinde karbon, ürün ve veri yükümlülüklerini kim taşıyacak ve bunlar fiyatlandığında marj ayakta kalıyor mu?\" Bu sorunun yanıtı için en uygun an, ilk siparişten sonrası değil, modelin seçildiği an, yani distribütör sözleşmesi imzalanmadan ya da şirket kurulmadan öncesidir.",

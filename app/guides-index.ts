@@ -4,6 +4,23 @@ import type { Lang } from "./content";
 export type GuideIndexEntry = { key: string; updated: string; solution: string; group?: "strategy"; topic: Record<Lang, string> } & Record<Lang, { h1: string; description: string }>;
 export const guideIndex: GuideIndexEntry[] = [
  {
+  "key": "guideEudrCertWaste",
+  "solution": "solutionEudr",
+  "updated": "2026-12-23",
+  "topic": {
+   "en": "EUDR",
+   "tr": "EUDR"
+  },
+  "en": {
+   "h1": "EUDR certificates and waste exemption: checks for Turkish exporters before 30 December",
+   "description": "The EU announced an EUDR certification schemes repository on 4 Dec 2026 and published a non-binding waste exemption note. What a certificate or sawdust changes."
+  },
+  "tr": {
+   "h1": "EUDR'de sertifika ve atık muafiyeti: Türk ihracatçı için 30 Aralık öncesi kontrol noktaları",
+   "description": "Komisyon 4 Aralık 2026'da EUDR sertifika şemaları deposunu duyurdu; atık muafiyeti için bağlayıcı olmayan belge yayımladı. Sertifika ve talaş neyi değiştirir?"
+  }
+ },
+ {
   "key": "guideEuMarketEntry2027",
   "solution": "serviceMarket",
   "updated": "2026-12-18",
