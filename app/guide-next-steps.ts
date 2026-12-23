@@ -6,6 +6,9 @@ import type { Lang } from "./content";
 export type GuideNextStep = { target: string } & Record<Lang, { title: string; body: string }>;
 
 export const guideNextSteps: Record<string, GuideNextStep> = {
+  guideEudrCertWaste: { target: "solutionEudr",
+    en: { title: "Sort certificates, residues and buyer data before 30 December.", body: "We map which of your products stay in EUDR scope, how a listed certificate can support your buyer's file, and where sawdust, chips or recycled inputs still need origin and legality data." },
+    tr: { title: "Sertifika, artık ve alıcı verisini 30 Aralık'tan önce ayırın.", body: "Hangi ürünlerinizin EUDR kapsamında kaldığını, listedeki bir sertifikanın alıcınızın dosyasını nasıl destekleyebileceğini ve talaş, yonga veya geri dönüştürülmüş girdilerin nerede hâlâ menşe ve yasallık verisi istediğini birlikte çıkarırız." } },
   guideEuMarketEntry2027: { target: "serviceMarket",
     en: { title: "Pricing compliance cost into your EU entry decision?", body: "We compare entry models by who carries the carbon, product and data obligations, test the margin after those costs and set out what to fund before and after the first EU buyer." },
     tr: { title: "AB'ye giriş kararınızda uyum maliyetini fiyatlıyor musunuz?", body: "Giriş modellerini karbon, ürün ve veri yükümlülüklerini kimin taşıdığına göre karşılaştırır, bu maliyetlerden sonra marjı test eder ve ilk AB alıcısından önce ve sonra neye kaynak ayrılacağını ortaya koyarız." } },

@@ -1612,7 +1612,7 @@ test("publishes every guide in both feeds and llms files, and dates only editori
   for (const article of phaseTwoInsightArticles.en) add(`/en/insights/${article.slug}`, article.date);
   for (const article of phaseTwoInsightArticles.tr) add(`/tr/icgoruler/${article.slug}`, article.date);
   // Only guides and legacy articles carry an editorial date; every other page omits lastmod.
-  assert.equal(expected.size, 48);
+  assert.equal(expected.size, 50);
 
   const [enFeed, trFeed, llms, llmsFull, sitemap, greenDeal, cbamGuide, craGuide, home, solution] = await Promise.all([
     render("/en/feed.xml").then(response => response.text()),
@@ -1632,7 +1632,7 @@ test("publishes every guide in both feeds and llms files, and dates only editori
   const reportLinks = (items) => items.filter(item => /<link>[^<]*\/(?:insights\/report|icgoruler\/rapor)\//.test(item)).length;
   assert.equal(enItems.length, notes.en.length + phaseTwoInsightArticles.en.length + guides.length + reportLinks(enItems));
   assert.equal(trItems.length, notes.tr.length + phaseTwoInsightArticles.tr.length + guides.length + reportLinks(trItems));
-  assert.equal(guides.length, 18);
+  assert.equal(guides.length, 19);
 
   const guideNewest = guides.reduce((max, guide) => guideLastmod(guide) > max ? guideLastmod(guide) : max, "0000-00-00");
   const articleNewest = phaseTwoInsightArticles.en.reduce((max, article) => article.date > max ? article.date : max, "0000-00-00");
@@ -1664,7 +1664,7 @@ test("publishes every guide in both feeds and llms files, and dates only editori
   }
 
   const blocks = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(match => match[1]);
-  assert.equal(blocks.length, 154); // +2 EU market entry guide (18 Dec 2026); +2 Machinery Regulation guide (16 Dec 2026); +2 TR ETS free-allocation guide (10 Dec 2026); +2 DPP Registry guide (2 Dec 2026); +2 CBAM declaration guide (25 Nov 2026); +2 supplier data hub, +2 accessibility statement, +2 supplier data guide, +2 rule terms page, +2 PPWR hub, +2 buyer question bank, +2 TR ETS hub, +2 CRA hub, +2 CBAM hub, +2 EUDR hub (22 Nov 2026); 146 until 5 programmes were retired and 6 generic tools set to noindex (22 Nov 2026)
+  assert.equal(blocks.length, 156); // +2 EUDR certificates and waste exemption guide (23 Dec 2026); +2 EU market entry guide (18 Dec 2026); +2 Machinery Regulation guide (16 Dec 2026); +2 TR ETS free-allocation guide (10 Dec 2026); +2 DPP Registry guide (2 Dec 2026); +2 CBAM declaration guide (25 Nov 2026); +2 supplier data hub, +2 accessibility statement, +2 supplier data guide, +2 rule terms page, +2 PPWR hub, +2 buyer question bank, +2 TR ETS hub, +2 CRA hub, +2 CBAM hub, +2 EUDR hub (22 Nov 2026); 146 until 5 programmes were retired and 6 generic tools set to noindex (22 Nov 2026)
   const seen = new Set();
   for (const block of blocks) {
     const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1];
@@ -1682,7 +1682,7 @@ test("publishes every guide in both feeds and llms files, and dates only editori
     assert.equal(value, expected.get(path), `${path} lastmod`);
   }
   for (const path of expected.keys()) assert.ok(seen.has(path), `${path} missing from sitemap`);
-  assert.equal(blocks.filter(block => block.includes("<lastmod>")).length, 48);
+  assert.equal(blocks.filter(block => block.includes("<lastmod>")).length, 50);
   for (const path of ["/en", "/tr", "/en/solutions", "/en/solutions/cbam-data-readiness", "/en/decision-lab", "/en/insights"]) {
     const block = blocks.find(item => item.includes(`https://ganrichadvisory.com${path}</loc>`));
     assert.ok(block, `${path} in sitemap`);
@@ -2426,6 +2426,81 @@ test("publishes the EU Market Entry 2027 guide in both languages with FAQ markup
   assert.match(await (await render("/tr/uzmanlik/pazara-giris")).text(), /href="\/tr\/icgoruler\/avrupa-pazarina-giris-uyum-maliyeti-karari"/);
   assert.match(shown(await (await render("/en/insights")).text()), /EU market entry in 2027: how to put compliance cost into the entry decision/);
   assert.match(shown(await (await render("/tr/icgoruler")).text()), /Avrupa pazarına giriş 2027: Uyum maliyetini giriş kararına katmak/);
+});
+
+test("publishes the EUDR certificates and waste exemption guide in both languages with FAQ markup, sitemap entries and hub links", async () => {
+  const pages = [
+    ["/en/insights/eudr-certification-waste-exemption-turkish-exporters", "EUDR Certificates and Waste Exemption: Turkish Exporters", "The EU announced an EUDR certification schemes repository on 4 Dec 2026 and published a non-binding waste exemption note. What a certificate or sawdust changes.", "/tr/icgoruler/eudr-sertifika-atik-muafiyeti-ihracatci", "EUDR certificates and waste exemption: checks for Turkish exporters before 30 December", /href="\/en\/insights\/eudr-30-december-2026-turkish-exporters"/, /Ganrich is not a law firm; this is not legal advice\./, /Sort certificates, residues and buyer data before 30 December\./, 56, 160],
+    ["/tr/icgoruler/eudr-sertifika-atik-muafiyeti-ihracatci", "EUDR'de Sertifika ve Atık Muafiyeti: Kontrol Noktaları", "Komisyon 4 Aralık 2026'da EUDR sertifika şemaları deposunu duyurdu; atık muafiyeti için bağlayıcı olmayan belge yayımladı. Sertifika ve talaş neyi değiştirir?", "/en/insights/eudr-certification-waste-exemption-turkish-exporters", "EUDR'de sertifika ve atık muafiyeti: Türk ihracatçı için 30 Aralık öncesi kontrol noktaları", /href="\/tr\/icgoruler\/eudr-30-aralik-2026-ihracatci"/, /Ganrich bir hukuk bürosu değildir; bu yazı hukuki tavsiye içermez\./, /Sertifika, artık ve alıcı verisini 30 Aralık'tan önce ayırın\./, 54, 158],
+  ];
+  const [sitemap, enFeed, trFeed, llms] = await Promise.all([
+    render("/sitemap.xml").then(response => response.text()),
+    render("/en/feed.xml").then(response => response.text()),
+    render("/tr/feed.xml").then(response => response.text()),
+    render("/llms.txt").then(response => response.text()),
+  ]);
+  const shown = (html) => html.replace(/&#x27;|&apos;|&#39;/g, "'");
+  const internal = new Set();
+  for (const [path, title, description, pair, h1, link, disclaimer, nextStep, titleLength, descriptionLength] of pages) {
+    const response = await render(path);
+    assert.equal(response.status, 200, path);
+    const html = await response.text();
+    const text = shown(html);
+    assert.equal(shown(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? ""), title, `${path} title`);
+    assert.equal([...title].length, titleLength, `${path} title length`);
+    assert.ok(text.includes(`<meta name="description" content="${description}"`), `${path} description`);
+    assert.equal([...description].length, descriptionLength, `${path} description length`);
+    assert.ok(text.includes(`<h1>${h1}</h1>`), `${path} h1`);
+    assert.ok(html.includes(`href="https://ganrichadvisory.com${pair}"`), `${path} hreflang pair`);
+    assert.match(html, /hrefLang="x-default" href="https:\/\/ganrichadvisory\.com\/en\/insights\/eudr-certification-waste-exemption-turkish-exporters"/);
+    assert.match(html, /"@type":"Article"/);
+    assert.match(html, /"datePublished":"2026-12-23"/);
+    assert.match(html, /"dateModified":"2026-12-23"/);
+    assert.match(html, /"@type":"FAQPage"/);
+    assert.match(html, /property="og:image"[^>]*\/og\/(en|tr)\/guideEudrCertWaste\.png/);
+    assert.match(html, /name="twitter:image"[^>]*\/og\/(en|tr)\/guideEudrCertWaste\.png/);
+    assert.match(html, /\/guides\/guideEudrCertWaste-(en|tr)\.webp/);
+    assert.match(html, link, `${path} internal link`);
+    assert.match(text, disclaimer, `${path} disclaimer`);
+    assert.match(text, nextStep, `${path} next step`);
+    assert.match(text, /22 (December|Aralık) 2026/, `${path} checked date`);
+    assert.match(html, /href="https:\/\/ec\.europa\.eu\/newsroom\/env\/items\/969786\/en"/, `${path} links DG ENV notice`);
+    assert.match(html, /href="https:\/\/eur-lex\.europa\.eu\/eli\/C\/2026\/3896\/oj"/, `${path} links guidance C\/2026\/3896`);
+    assert.match(html, /class="guide-sources"/, `${path} sources list`);
+    assert.match(html, /<table>/, `${path} residue table`);
+    const block = sitemap.split("<url>").find(part => part.includes(`https://ganrichadvisory.com${path}</loc>`));
+    assert.ok(block, `${path} in sitemap`);
+    assert.equal(block.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1], "2026-12-23", `${path} lastmod`);
+    const feed = path.startsWith("/en/") ? enFeed : trFeed;
+    assert.ok(feed.includes(`<link>https://ganrichadvisory.com${path}</link>`), `${path} in feed`);
+    assert.ok(feed.includes(`<title>${escapeFeedXml(title)}</title>`), `${path} feed title`);
+    assert.ok(llms.includes(`https://ganrichadvisory.com${path}`), `${path} in llms.txt`);
+    const article = html.slice(html.indexOf("<article"), html.indexOf("</article>"));
+    for (const match of article.matchAll(/href="(\/(?:en|tr)\/[^"#?]+)"/g)) internal.add(match[1]);
+  }
+  for (const link of [
+    "/en/insights/eudr-30-december-2026-turkish-exporters",
+    "/en/decision-lab/eudr-readiness-check",
+    "/en/solutions/eudr-traceability",
+    "/en/insights/eudr",
+    "/en/expertise/eu-buyer-request-desk",
+    "/tr/icgoruler/eudr-30-aralik-2026-ihracatci",
+    "/tr/karar-laboratuvari/eudr-hazirlik-testi",
+    "/tr/cozumler/eudr-izlenebilirlik",
+    "/tr/icgoruler/eudr",
+    "/tr/uzmanlik/ab-alici-talep-masasi",
+  ]) assert.ok(internal.has(link), `article links ${link}`);
+  for (const link of internal) assert.equal((await render(link)).status, 200, `internal link ${link}`);
+  assert.match(await (await render("/en/insights/eudr")).text(), /href="\/en\/insights\/eudr-certification-waste-exemption-turkish-exporters"/);
+  assert.match(await (await render("/tr/icgoruler/eudr")).text(), /href="\/tr\/icgoruler\/eudr-sertifika-atik-muafiyeti-ihracatci"/);
+  assert.match(await (await render("/en/solutions/eudr-traceability")).text(), /href="\/en\/insights\/eudr-certification-waste-exemption-turkish-exporters"/);
+  assert.match(await (await render("/tr/cozumler/eudr-izlenebilirlik")).text(), /href="\/tr\/icgoruler\/eudr-sertifika-atik-muafiyeti-ihracatci"/);
+  assert.match(shown(await (await render("/en/insights")).text()), /EUDR certificates and waste exemption: checks for Turkish exporters before 30 December/);
+  assert.match(shown(await (await render("/tr/icgoruler")).text()), /EUDR'de sertifika ve atık muafiyeti: Türk ihracatçı için 30 Aralık öncesi kontrol noktaları/);
+  await access(new URL("../public/og/en/guideEudrCertWaste.png", import.meta.url));
+  await access(new URL("../public/og/tr/guideEudrCertWaste.png", import.meta.url));
+  await access(new URL("../public/guides/guideEudrCertWaste-en.webp", import.meta.url));
+  await access(new URL("../public/guides/guideEudrCertWaste-tr.webp", import.meta.url));
 });
 
 test("keeps every guide in content/guides as canonical Markdown listed in order.json", async () => {

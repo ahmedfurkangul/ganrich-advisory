@@ -449,7 +449,7 @@ export const ruleHubs: RuleHub[] = [
     key: "hubEudr",
     solution: "solutionEudr",
     check: "eudrCheck",
-    guides: ["guideEudr2026"],
+    guides: ["guideEudrCertWaste", "guideEudr2026"],
     reports: {
       en: [{ slug: "eudr-checklist-turkish-wood-furniture-204bc82e", title: "EUDR checklist for Turkish wood and furniture exporters" }],
       tr: [{ slug: "eudr-kontrol-listesi-ahsap-mobilya-a607fc4b", title: "Ahşap ve mobilya ihracatçıları için EUDR kontrol listesi" }],
