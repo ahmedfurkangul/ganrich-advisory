@@ -1,3 +1,4 @@
+import { type ReactNode } from "react";
 import { Lang, routeMap } from "./content";
 import { Conversation } from "./advisory";
 import { Arrow } from "./arrow-icon";
@@ -5,6 +6,27 @@ import { guideIndex } from "./guides-index";
 import { ruleHubByKey } from "./rule-hubs-content";
 
 const url = (l: Lang, k: string) => "/" + l + "/" + routeMap[l][k];
+
+// Same inline markup as app/guides.tsx: [label](href) links, **strong**, *emphasis*.
+function inline(text: string): ReactNode[] {
+  const out: ReactNode[] = [];
+  const re = /\[([^\]]+)\]\((<[^>]+>|[^)]+)\)|\*([^*]+)\*|(https:\/\/[^\s)]+)|\*\*([^*]+)\*\*/g;
+  let last = 0, m: RegExpExecArray | null, i = 0;
+  while ((m = re.exec(text))) {
+    if (m.index > last) out.push(text.slice(last, m.index));
+    if (m[1]) {
+      const href = m[2].startsWith("<") && m[2].endsWith(">") ? m[2].slice(1, -1) : m[2];
+      out.push(href.startsWith("https://") ? <a key={i++} href={href} rel="noopener noreferrer" target="_blank">{m[1]}</a> : <a key={i++} href={href}>{m[1]}</a>);
+    }
+    else if (m[3]) out.push(<em key={i++}>{m[3]}</em>);
+    else if (m[5]) out.push(<strong key={i++}>{m[5]}</strong>);
+    else if (m[4]) out.push(<a key={i++} href={m[4]} rel="noopener noreferrer" target="_blank">{m[4].replace(/^https:\/\//, "").replace(/\/$/, "")}</a>);
+    last = re.lastIndex;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out;
+}
+
 // Rule hubs with their own section in the EU Buyer Question Bank (section id = key without "hub", lower case).
 const bankSections = new Set(["hubCbam", "hubEudr", "hubCra", "hubTrEts"]);
 const reportUrl = (l: Lang, slug: string) => (l === "en" ? "/en/insights/report/" : "/tr/icgoruler/rapor/") + slug;
@@ -20,6 +42,7 @@ export function RuleHubPage({ lang, kind }: { lang: Lang; kind: string }) {
     <section className="advisory-hero guide-hero"><p className="kicker">{t.label}</p><h1>{t.h1}</h1><p className="advisory-lead">{t.lead}</p></section>
     <article className="decision-note-body guide-body rule-hub">
       <aside className="guide-short-answer" aria-label={en ? "Short answer" : "Kısa cevap"}><p className="kicker">{en ? "Short answer" : "Kısa cevap"}</p><p>{t.shortAnswer}</p></aside>
+      {t.updateNote && <p>{inline(t.updateNote)}</p>}
       <h2>{t.datesTitle}</h2>
       <ol className="hub-dates">{t.dates.map(([iso, label, what]) => <li key={iso}><time dateTime={iso}>{label}</time><span>{what}</span></li>)}</ol>
       <p className="hub-calendar-link"><a className="text-link" href={url(lang, "regulationCalendar")}>{en ? "All EU rule dates" : "Tüm AB kural tarihleri"} <Arrow/></a></p>
