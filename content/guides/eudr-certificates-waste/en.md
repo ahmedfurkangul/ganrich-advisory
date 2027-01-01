@@ -2,7 +2,7 @@
 path: insights/eudr-certification-waste-exemption-turkish-exporters
 title: EUDR Certificates and Waste Exemption: Turkish Exporters
 description: The EU announced an EUDR certification schemes repository on 4 Dec 2026 and published a non-binding waste exemption note. What a certificate or sawdust changes.
-h1: EUDR certificates and waste exemption: checks for Turkish exporters before 30 December
+h1: EUDR certificates and waste exemption: checks for Turkish exporters now that EUDR applies
 ---
 
 **Short answer.** A listing in the Commission's new EUDR certification schemes repository, or a certificate from a listed scheme, is information your EU buyer may use in its risk assessment. It does not replace due diligence. Separately, the waste exemption covers only material that is waste in the legal sense. The Commission services' November 2026 working document, which is not legally binding, says sawmill sawdust and chips are by-products, so they stay in scope.

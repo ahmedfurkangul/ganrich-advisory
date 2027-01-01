@@ -1,7 +1,7 @@
 ---
 path: icgoruler/skdm-beyani-2027-taslak-uygulama-tuzugu
 title: SKDM Beyanı 2027: Taslak Kurallar ve Türk Tedarikçi
-description: SKDM beyanı uygulama tüzüğü taslağı 17 Aralık 2026'ya kadar görüşe açık. 2027'deki ilk beyanda neler değişiyor, Türk tedarikçi hangi veriyi hazırlamalı?
+description: SKDM beyanı uygulama tüzüğü taslağında görüş süresi 17 Aralık 2026'da kapandı. 2027'deki ilk beyanda ne değişiyor, Türk tedarikçi hangi veriyi hazırlamalı?
 h1: SKDM beyanı 2027: Komisyon'un taslak kuralları Türk tedarikçiye ne söylüyor?
 ---
 

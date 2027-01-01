@@ -1,7 +1,7 @@
 ---
 path: insights/cbam-declaration-draft-rules-2027-turkish-suppliers
 title: CBAM Declaration 2027: Draft Rules for Turkish Suppliers
-description: The Commission's draft rules on CBAM declarations are open for feedback until 17 Dec 2026: what changes for 2027 and the data Turkish suppliers will need.
+description: The feedback period on the Commission's draft CBAM declaration rules closed on 17 Dec 2026: what changes for 2027 and the data Turkish suppliers will need.
 h1: CBAM declaration 2027: what the Commission's draft rules mean for Turkish suppliers
 ---
 

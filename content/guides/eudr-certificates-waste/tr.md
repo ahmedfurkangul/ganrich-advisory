@@ -2,7 +2,7 @@
 path: icgoruler/eudr-sertifika-atik-muafiyeti-ihracatci
 title: EUDR'de Sertifika ve Atık Muafiyeti: Kontrol Noktaları
 description: Komisyon 4 Aralık 2026'da EUDR sertifika şemaları deposunu duyurdu; atık muafiyeti için bağlayıcı olmayan belge yayımladı. Sertifika ve talaş neyi değiştirir?
-h1: EUDR'de sertifika ve atık muafiyeti: Türk ihracatçı için 30 Aralık öncesi kontrol noktaları
+h1: EUDR'de sertifika ve atık muafiyeti: uygulama başladı, Türk ihracatçı neyi kontrol etmeli?
 ---
 
 **Kısa cevap.** Komisyon'un yeni EUDR sertifikasyon şemaları deposunda yer almak ya da listedeki bir şemanın sertifikasına sahip olmak, AB'deki alıcınızın risk değerlendirmesinde kullanabileceği bir bilgidir; özen yükümlülüğünün yerine geçmez. Atık muafiyeti ise yalnızca hukuki anlamda atık olan malzemeyi kapsar. Komisyon servislerinin hukuken bağlayıcı olmayan Kasım 2026 çalışma belgesine göre kereste fabrikası talaşı ve yongası yan üründür, dolayısıyla kapsamda kalır.

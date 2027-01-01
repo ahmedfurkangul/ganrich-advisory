@@ -12,11 +12,11 @@ export const guideIndex: GuideIndexEntry[] = [
    "tr": "EUDR"
   },
   "en": {
-   "h1": "EUDR certificates and waste exemption: checks for Turkish exporters before 30 December",
+   "h1": "EUDR certificates and waste exemption: checks for Turkish exporters now that EUDR applies",
    "description": "The EU announced an EUDR certification schemes repository on 4 Dec 2026 and published a non-binding waste exemption note. What a certificate or sawdust changes."
   },
   "tr": {
-   "h1": "EUDR'de sertifika ve atık muafiyeti: Türk ihracatçı için 30 Aralık öncesi kontrol noktaları",
+   "h1": "EUDR'de sertifika ve atık muafiyeti: uygulama başladı, Türk ihracatçı neyi kontrol etmeli?",
    "description": "Komisyon 4 Aralık 2026'da EUDR sertifika şemaları deposunu duyurdu; atık muafiyeti için bağlayıcı olmayan belge yayımladı. Sertifika ve talaş neyi değiştirir?"
   }
  },
@@ -99,11 +99,11 @@ export const guideIndex: GuideIndexEntry[] = [
   },
   "en": {
    "h1": "CBAM declaration 2027: what the Commission's draft rules mean for Turkish suppliers",
-   "description": "The Commission's draft rules on CBAM declarations are open for feedback until 17 Dec 2026: what changes for 2027 and the data Turkish suppliers will need."
+   "description": "The feedback period on the Commission's draft CBAM declaration rules closed on 17 Dec 2026: what changes for 2027 and the data Turkish suppliers will need."
   },
   "tr": {
    "h1": "SKDM beyanı 2027: Komisyon'un taslak kuralları Türk tedarikçiye ne söylüyor?",
-   "description": "SKDM beyanı uygulama tüzüğü taslağı 17 Aralık 2026'ya kadar görüşe açık. 2027'deki ilk beyanda neler değişiyor, Türk tedarikçi hangi veriyi hazırlamalı?"
+   "description": "SKDM beyanı uygulama tüzüğü taslağında görüş süresi 17 Aralık 2026'da kapandı. 2027'deki ilk beyanda ne değişiyor, Türk tedarikçi hangi veriyi hazırlamalı?"
   }
  },
  {
